@@ -11,7 +11,6 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_questionnaire_1(inst):
-    assert inst.contained[0].id == "vs2"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
@@ -19,423 +18,7 @@ def impl_questionnaire_1(inst):
         ).valueDateTime
     )
     assert inst.experimental is False
-    assert inst.id == "qgen-Person1"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.item[0].item[0].linkId == "Person-display"
-    assert inst.item[0].item[0].type == "display"
-    assert (
-        inst.item[0].item[1].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[1].linkId == "Person-flyover"
-    assert inst.item[0].item[1].text == (
-        "Demographics and administrative information about a person "
-        "independent of a specific health-related context."
-    )
-    assert inst.item[0].item[1].type == "display"
-    assert (
-        inst.item[0].item[2].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[2].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[2].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[2].extension[1].valueString == "string"
-    assert (
-        inst.item[0].item[2].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[2].item[0].linkId == "Person.id-flyover"
-    assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].item[1].linkId == "Person.id.value"
-    assert inst.item[0].item[2].item[1].repeats is False
-    assert inst.item[0].item[2].item[1].required is False
-    assert inst.item[0].item[2].item[1].text == "Logical id of this artifact"
-    assert inst.item[0].item[2].item[1].type == "string"
-    assert inst.item[0].item[2].linkId == "Person.id"
-    assert inst.item[0].item[2].repeats is True
-    assert inst.item[0].item[2].required is False
-    assert inst.item[0].item[2].type == "group"
-    assert (
-        inst.item[0].item[3].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[3].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[3].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[3].item[0].linkId == "Person.meta-flyover"
-    assert inst.item[0].item[3].item[0].text == (
-        "The metadata about the resource. This is content that is "
-        "maintained by the infrastructure. Changes to the content "
-        "might not always be associated with version changes to the "
-        "resource."
-    )
-    assert inst.item[0].item[3].item[0].type == "display"
-    assert inst.item[0].item[3].linkId == "Person.meta"
-    assert inst.item[0].item[3].repeats is True
-    assert inst.item[0].item[3].required is False
-    assert inst.item[0].item[3].text == "Metadata about the resource"
-    assert inst.item[0].item[3].type == "group"
-    assert (
-        inst.item[0].item[4].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[4].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[4].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[4].extension[1].valueString == "uri"
-    assert (
-        inst.item[0].item[4].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[4].item[0].linkId == "Person.implicitRules-flyover"
-    assert inst.item[0].item[4].item[0].type == "display"
-    assert inst.item[0].item[4].item[1].linkId == "Person.implicitRules.value"
-    assert inst.item[0].item[4].item[1].repeats is False
-    assert inst.item[0].item[4].item[1].required is False
-    assert (
-        inst.item[0].item[4].item[1].text
-        == "A set of rules under which this content was created"
-    )
-    assert inst.item[0].item[4].item[1].type == "string"
-    assert inst.item[0].item[4].linkId == "Person.implicitRules"
-    assert inst.item[0].item[4].repeats is True
-    assert inst.item[0].item[4].required is False
-    assert inst.item[0].item[4].type == "group"
-    assert (
-        inst.item[0].item[5].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[5].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[1].valueString == "code"
-    assert (
-        inst.item[0].item[5].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[5].item[0].linkId == "Person.language-flyover"
-    assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[5].item[1].linkId == "Person.language.value"
-    assert inst.item[0].item[5].item[1].repeats is False
-    assert inst.item[0].item[5].item[1].required is False
-    assert inst.item[0].item[5].item[1].text == "language"
-    assert inst.item[0].item[5].item[1].type == "coding"
-    assert inst.item[0].item[5].linkId == "Person.language"
-    assert inst.item[0].item[5].repeats is True
-    assert inst.item[0].item[5].required is False
-    assert inst.item[0].item[5].type == "group"
-    assert (
-        inst.item[0].item[6].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[6].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[6].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[6].item[0].linkId == "Person.text-flyover"
-    assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "Person.text"
-    assert inst.item[0].item[6].repeats is True
-    assert inst.item[0].item[6].required is False
-    assert (
-        inst.item[0].item[6].text
-        == "Text summary of the resource, for human interpretation"
-    )
-    assert inst.item[0].item[6].type == "group"
-    assert (
-        inst.item[0].item[7].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[7].item[0].linkId == "Person.contained-flyover"
-    assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "Person.contained"
-    assert inst.item[0].item[7].repeats is True
-    assert inst.item[0].item[7].required is False
-    assert inst.item[0].item[7].text == "Contained, inline Resources"
-    assert inst.item[0].item[7].type == "group"
-    assert (
-        inst.item[0].item[8].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[8].item[0].linkId == "Person.extension-flyover"
-    assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "Person.extension"
-    assert inst.item[0].item[8].repeats is True
-    assert inst.item[0].item[8].required is False
-    assert inst.item[0].item[8].text == "Additional content defined by implementations"
-    assert inst.item[0].item[8].type == "group"
-    assert (
-        inst.item[0].item[9].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[0].linkId == "Person.modifierExtension-flyover"
-    assert inst.item[0].item[9].item[0].type == "display"
-    assert inst.item[0].item[9].linkId == "Person.modifierExtension"
-    assert inst.item[0].item[9].repeats is True
-    assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].text == "Extensions that cannot be ignored"
-    assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "Person"
-    assert inst.item[0].repeats is True
-    assert inst.item[0].required is False
-    assert inst.item[0].text == "A generic person record"
-    assert inst.item[0].type == "group"
-    assert inst.publisher == "Health Level Seven International (Patient Administration)"
-    assert inst.status == "draft"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-Person1"}
-        ).valueUri
-    )
-    assert inst.version == "5.0.0"
-
-
-def test_questionnaire_1(base_settings):
-    """No. 1 tests collection for Questionnaire.
-    Test File: person-questionnaire.json
-    """
-    filename = base_settings["unittest_data_dir"] / "person-questionnaire.json"
-    inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
-    assert "Questionnaire" == inst.get_resource_type()
-
-    impl_questionnaire_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Questionnaire" == data["resourceType"]
-
-    inst2 = questionnaire.Questionnaire(**data)
-    impl_questionnaire_1(inst2)
-
-
-def impl_questionnaire_2(inst):
-    assert inst.contained[0].id == "vs2"
-    assert inst.contained[1].id == "vs3"
-    assert inst.contained[2].id == "vs4"
-    assert inst.contained[3].id == "vs5"
-    assert inst.contained[4].id == "vs6"
-    assert inst.contained[5].id == "vs7"
-    assert inst.contained[6].id == "vs8"
-    assert inst.contained[7].id == "vs9"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2023-03-26T15:21:02+11:00"}
-        ).valueDateTime
-    )
-    assert inst.experimental is False
-    assert inst.id == "qgen-RequestOrchestration1"
+    assert inst.id == "qgen-Account1"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
@@ -464,11 +47,11 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[0].linkId == "RequestOrchestration-flyover"
+    assert inst.item[0].item[0].linkId == "Account-flyover"
     assert inst.item[0].item[0].text == (
-        "A set of related requests that can be used to capture "
-        "intended activities that have inter-dependencies such as "
-        '"give this medication after that one".'
+        "A financial tool for tracking value accrued for a particular"
+        " purpose.  In the healthcare field, used to track charges "
+        "for a patient, cost centers, etc."
     )
     assert inst.item[0].item[0].type == "display"
     assert (
@@ -511,14 +94,14 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[1].item[0].linkId == "RequestOrchestration.id-flyover"
+    assert inst.item[0].item[1].item[0].linkId == "Account.id-flyover"
     assert inst.item[0].item[1].item[0].type == "display"
-    assert inst.item[0].item[1].item[1].linkId == "RequestOrchestration.id.value"
+    assert inst.item[0].item[1].item[1].linkId == "Account.id.value"
     assert inst.item[0].item[1].item[1].repeats is False
     assert inst.item[0].item[1].item[1].required is False
     assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
     assert inst.item[0].item[1].item[1].type == "string"
-    assert inst.item[0].item[1].linkId == "RequestOrchestration.id"
+    assert inst.item[0].item[1].linkId == "Account.id"
     assert inst.item[0].item[1].repeats is True
     assert inst.item[0].item[1].required is False
     assert inst.item[0].item[1].type == "group"
@@ -553,7 +136,7 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[2].item[0].linkId == "RequestOrchestration.meta-flyover"
+    assert inst.item[0].item[2].item[0].linkId == "Account.meta-flyover"
     assert inst.item[0].item[2].item[0].text == (
         "The metadata about the resource. This is content that is "
         "maintained by the infrastructure. Changes to the content "
@@ -561,7 +144,7 @@ def impl_questionnaire_2(inst):
         "resource."
     )
     assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].linkId == "RequestOrchestration.meta"
+    assert inst.item[0].item[2].linkId == "Account.meta"
     assert inst.item[0].item[2].repeats is True
     assert inst.item[0].item[2].required is False
     assert inst.item[0].item[2].text == "Metadata about the resource"
@@ -606,15 +189,9 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[3].item[0].linkId
-        == "RequestOrchestration.implicitRules-flyover"
-    )
+    assert inst.item[0].item[3].item[0].linkId == "Account.implicitRules-flyover"
     assert inst.item[0].item[3].item[0].type == "display"
-    assert (
-        inst.item[0].item[3].item[1].linkId
-        == "RequestOrchestration.implicitRules.value"
-    )
+    assert inst.item[0].item[3].item[1].linkId == "Account.implicitRules.value"
     assert inst.item[0].item[3].item[1].repeats is False
     assert inst.item[0].item[3].item[1].required is False
     assert (
@@ -622,7 +199,7 @@ def impl_questionnaire_2(inst):
         == "A set of rules under which this content was created"
     )
     assert inst.item[0].item[3].item[1].type == "string"
-    assert inst.item[0].item[3].linkId == "RequestOrchestration.implicitRules"
+    assert inst.item[0].item[3].linkId == "Account.implicitRules"
     assert inst.item[0].item[3].repeats is True
     assert inst.item[0].item[3].required is False
     assert inst.item[0].item[3].type == "group"
@@ -666,17 +243,15 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[4].item[0].linkId == "RequestOrchestration.language-flyover"
-    )
+    assert inst.item[0].item[4].item[0].linkId == "Account.language-flyover"
     assert inst.item[0].item[4].item[0].type == "display"
     assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[4].item[1].linkId == "RequestOrchestration.language.value"
+    assert inst.item[0].item[4].item[1].linkId == "Account.language.value"
     assert inst.item[0].item[4].item[1].repeats is False
     assert inst.item[0].item[4].item[1].required is False
     assert inst.item[0].item[4].item[1].text == "language"
     assert inst.item[0].item[4].item[1].type == "coding"
-    assert inst.item[0].item[4].linkId == "RequestOrchestration.language"
+    assert inst.item[0].item[4].linkId == "Account.language"
     assert inst.item[0].item[4].repeats is True
     assert inst.item[0].item[4].required is False
     assert inst.item[0].item[4].type == "group"
@@ -711,9 +286,9 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[5].item[0].linkId == "RequestOrchestration.text-flyover"
+    assert inst.item[0].item[5].item[0].linkId == "Account.text-flyover"
     assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].linkId == "RequestOrchestration.text"
+    assert inst.item[0].item[5].linkId == "Account.text"
     assert inst.item[0].item[5].repeats is True
     assert inst.item[0].item[5].required is False
     assert (
@@ -743,11 +318,9 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[6].item[0].linkId == "RequestOrchestration.contained-flyover"
-    )
+    assert inst.item[0].item[6].item[0].linkId == "Account.contained-flyover"
     assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "RequestOrchestration.contained"
+    assert inst.item[0].item[6].linkId == "Account.contained"
     assert inst.item[0].item[6].repeats is True
     assert inst.item[0].item[6].required is False
     assert inst.item[0].item[6].text == "Contained, inline Resources"
@@ -774,11 +347,9 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[7].item[0].linkId == "RequestOrchestration.extension-flyover"
-    )
+    assert inst.item[0].item[7].item[0].linkId == "Account.extension-flyover"
     assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "RequestOrchestration.extension"
+    assert inst.item[0].item[7].linkId == "Account.extension"
     assert inst.item[0].item[7].repeats is True
     assert inst.item[0].item[7].required is False
     assert inst.item[0].item[7].text == "Additional content defined by implementations"
@@ -805,12 +376,9 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[8].item[0].linkId
-        == "RequestOrchestration.modifierExtension-flyover"
-    )
+    assert inst.item[0].item[8].item[0].linkId == "Account.modifierExtension-flyover"
     assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "RequestOrchestration.modifierExtension"
+    assert inst.item[0].item[8].linkId == "Account.modifierExtension"
     assert inst.item[0].item[8].repeats is True
     assert inst.item[0].item[8].required is False
     assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
@@ -846,966 +414,68 @@ def impl_questionnaire_2(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[9].item[0].linkId == "RequestOrchestration.identifier-flyover"
-    )
+    assert inst.item[0].item[9].item[0].linkId == "Account.identifier-flyover"
     assert inst.item[0].item[9].item[0].text == (
-        "Allows a service to provide a unique, business identifier " "for the request."
+        "Unique identifier used to reference the account.  Might or "
+        "might not be intended for human use (e.g. credit card "
+        "number)."
     )
     assert inst.item[0].item[9].item[0].type == "display"
-    assert (
-        inst.item[0].item[9].item[1].linkId == "RequestOrchestration.identifier.label"
-    )
+    assert inst.item[0].item[9].item[1].linkId == "Account.identifier.label"
     assert inst.item[0].item[9].item[1].repeats is False
     assert inst.item[0].item[9].item[1].required is False
     assert inst.item[0].item[9].item[1].text == "label:"
     assert inst.item[0].item[9].item[1].type == "string"
-    assert (
-        inst.item[0].item[9].item[2].linkId == "RequestOrchestration.identifier.system"
-    )
+    assert inst.item[0].item[9].item[2].linkId == "Account.identifier.system"
     assert inst.item[0].item[9].item[2].repeats is False
     assert inst.item[0].item[9].item[2].required is False
     assert inst.item[0].item[9].item[2].text == "system:"
     assert inst.item[0].item[9].item[2].type == "string"
-    assert (
-        inst.item[0].item[9].item[3].linkId == "RequestOrchestration.identifier.value"
-    )
+    assert inst.item[0].item[9].item[3].linkId == "Account.identifier.value"
     assert inst.item[0].item[9].item[3].repeats is False
     assert inst.item[0].item[9].item[3].required is False
     assert inst.item[0].item[9].item[3].text == "value:"
     assert inst.item[0].item[9].item[3].type == "string"
-    assert inst.item[0].item[9].linkId == "RequestOrchestration.identifier"
+    assert inst.item[0].item[9].linkId == "Account.identifier"
     assert inst.item[0].item[9].repeats is True
     assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].text == "Business identifier"
+    assert inst.item[0].item[9].text == "Account number"
     assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "RequestOrchestration"
+    assert inst.item[0].linkId == "Account"
     assert inst.item[0].repeats is True
     assert inst.item[0].required is False
-    assert inst.item[0].text == "A set of related requests"
+    assert inst.item[0].text == "Tracks balance, charges, for patient or cost center"
     assert inst.item[0].type == "group"
-    assert (
-        inst.publisher == "Health Level Seven International (Clinical Decision Support)"
-    )
+    assert inst.publisher == "Health Level Seven International (Patient Administration)"
     assert inst.status == "draft"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-RequestOrchestration1"}
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-Account1"}
         ).valueUri
     )
     assert inst.version == "5.0.0"
 
 
-def test_questionnaire_2(base_settings):
-    """No. 2 tests collection for Questionnaire.
-    Test File: requestorchestration-questionnaire.json
+def test_questionnaire_1(base_settings):
+    """No. 1 tests collection for Questionnaire.
+    Test File: account-questionnaire.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "requestorchestration-questionnaire.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "account-questionnaire.json"
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
 
-    impl_questionnaire_2(inst)
+    impl_questionnaire_1(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Questionnaire" == data["resourceType"]
 
     inst2 = questionnaire.Questionnaire(**data)
-    impl_questionnaire_2(inst2)
+    impl_questionnaire_1(inst2)
 
 
-def impl_questionnaire_3(inst):
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2023-03-26T15:21:02+11:00"}
-        ).valueDateTime
-    )
-    assert inst.experimental is False
-    assert inst.id == "qgen-OperationOutcome1"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.item[0].item[0].linkId == "OperationOutcome-display"
-    assert inst.item[0].item[0].text == (
-        "Can result from the failure of a REST call or be part of the"
-        " response message returned from a request message."
-    )
-    assert inst.item[0].item[0].type == "display"
-    assert (
-        inst.item[0].item[1].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[1].linkId == "OperationOutcome-flyover"
-    assert inst.item[0].item[1].text == (
-        "A collection of error, warning, or information messages that"
-        " result from a system action."
-    )
-    assert inst.item[0].item[1].type == "display"
-    assert (
-        inst.item[0].item[2].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[2].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[2].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[2].extension[1].valueString == "string"
-    assert (
-        inst.item[0].item[2].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[2].item[0].linkId == "OperationOutcome.id-flyover"
-    assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].item[1].linkId == "OperationOutcome.id.value"
-    assert inst.item[0].item[2].item[1].repeats is False
-    assert inst.item[0].item[2].item[1].required is False
-    assert inst.item[0].item[2].item[1].text == "Logical id of this artifact"
-    assert inst.item[0].item[2].item[1].type == "string"
-    assert inst.item[0].item[2].linkId == "OperationOutcome.id"
-    assert inst.item[0].item[2].repeats is True
-    assert inst.item[0].item[2].required is False
-    assert inst.item[0].item[2].type == "group"
-    assert (
-        inst.item[0].item[3].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[3].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[3].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[3].item[0].linkId == "OperationOutcome.meta-flyover"
-    assert inst.item[0].item[3].item[0].text == (
-        "The metadata about the resource. This is content that is "
-        "maintained by the infrastructure. Changes to the content "
-        "might not always be associated with version changes to the "
-        "resource."
-    )
-    assert inst.item[0].item[3].item[0].type == "display"
-    assert inst.item[0].item[3].linkId == "OperationOutcome.meta"
-    assert inst.item[0].item[3].repeats is True
-    assert inst.item[0].item[3].required is False
-    assert inst.item[0].item[3].text == "Metadata about the resource"
-    assert inst.item[0].item[3].type == "group"
-    assert (
-        inst.item[0].item[4].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[4].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[4].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[4].extension[1].valueString == "uri"
-    assert (
-        inst.item[0].item[4].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[4].item[0].linkId == "OperationOutcome.implicitRules-flyover"
-    )
-    assert inst.item[0].item[4].item[0].type == "display"
-    assert inst.item[0].item[4].item[1].linkId == "OperationOutcome.implicitRules.value"
-    assert inst.item[0].item[4].item[1].repeats is False
-    assert inst.item[0].item[4].item[1].required is False
-    assert (
-        inst.item[0].item[4].item[1].text
-        == "A set of rules under which this content was created"
-    )
-    assert inst.item[0].item[4].item[1].type == "string"
-    assert inst.item[0].item[4].linkId == "OperationOutcome.implicitRules"
-    assert inst.item[0].item[4].repeats is True
-    assert inst.item[0].item[4].required is False
-    assert inst.item[0].item[4].type == "group"
-    assert (
-        inst.item[0].item[5].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[5].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[1].valueString == "code"
-    assert (
-        inst.item[0].item[5].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[5].item[0].linkId == "OperationOutcome.language-flyover"
-    assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[5].item[1].linkId == "OperationOutcome.language.value"
-    assert inst.item[0].item[5].item[1].repeats is False
-    assert inst.item[0].item[5].item[1].required is False
-    assert inst.item[0].item[5].item[1].text == "language"
-    assert inst.item[0].item[5].item[1].type == "coding"
-    assert inst.item[0].item[5].linkId == "OperationOutcome.language"
-    assert inst.item[0].item[5].repeats is True
-    assert inst.item[0].item[5].required is False
-    assert inst.item[0].item[5].type == "group"
-    assert (
-        inst.item[0].item[6].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[6].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[6].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[6].item[0].linkId == "OperationOutcome.text-flyover"
-    assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "OperationOutcome.text"
-    assert inst.item[0].item[6].repeats is True
-    assert inst.item[0].item[6].required is False
-    assert (
-        inst.item[0].item[6].text
-        == "Text summary of the resource, for human interpretation"
-    )
-    assert inst.item[0].item[6].type == "group"
-    assert (
-        inst.item[0].item[7].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[7].item[0].linkId == "OperationOutcome.contained-flyover"
-    assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "OperationOutcome.contained"
-    assert inst.item[0].item[7].repeats is True
-    assert inst.item[0].item[7].required is False
-    assert inst.item[0].item[7].text == "Contained, inline Resources"
-    assert inst.item[0].item[7].type == "group"
-    assert (
-        inst.item[0].item[8].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[8].item[0].linkId == "OperationOutcome.extension-flyover"
-    assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "OperationOutcome.extension"
-    assert inst.item[0].item[8].repeats is True
-    assert inst.item[0].item[8].required is False
-    assert inst.item[0].item[8].text == "Additional content defined by implementations"
-    assert inst.item[0].item[8].type == "group"
-    assert (
-        inst.item[0].item[9].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[0].linkId
-        == "OperationOutcome.modifierExtension-flyover"
-    )
-    assert inst.item[0].item[9].item[0].type == "display"
-    assert inst.item[0].item[9].linkId == "OperationOutcome.modifierExtension"
-    assert inst.item[0].item[9].repeats is True
-    assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].text == "Extensions that cannot be ignored"
-    assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "OperationOutcome"
-    assert inst.item[0].repeats is True
-    assert inst.item[0].required is False
-    assert inst.item[0].text == "Information about the success/failure of an action"
-    assert inst.item[0].type == "group"
-    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
-    assert inst.status == "active"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-OperationOutcome1"}
-        ).valueUri
-    )
-    assert inst.version == "5.0.0"
-
-
-def test_questionnaire_3(base_settings):
-    """No. 3 tests collection for Questionnaire.
-    Test File: operationoutcome-questionnaire.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "operationoutcome-questionnaire.json"
-    )
-    inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
-    assert "Questionnaire" == inst.get_resource_type()
-
-    impl_questionnaire_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Questionnaire" == data["resourceType"]
-
-    inst2 = questionnaire.Questionnaire(**data)
-    impl_questionnaire_3(inst2)
-
-
-def impl_questionnaire_4(inst):
-    assert inst.contained[0].id == "vs2"
-    assert inst.contained[1].id == "vs3"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2023-03-26T15:21:02+11:00"}
-        ).valueDateTime
-    )
-    assert inst.experimental is False
-    assert inst.id == "qgen-EventDefinition1"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[0].linkId == "EventDefinition-flyover"
-    assert inst.item[0].item[0].text == (
-        "The EventDefinition resource provides a reusable description"
-        " of when a particular event can occur."
-    )
-    assert inst.item[0].item[0].type == "display"
-    assert (
-        inst.item[0].item[1].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[1].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[1].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[1].extension[1].valueString == "string"
-    assert (
-        inst.item[0].item[1].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[1].item[0].linkId == "EventDefinition.id-flyover"
-    assert inst.item[0].item[1].item[0].type == "display"
-    assert inst.item[0].item[1].item[1].linkId == "EventDefinition.id.value"
-    assert inst.item[0].item[1].item[1].repeats is False
-    assert inst.item[0].item[1].item[1].required is False
-    assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
-    assert inst.item[0].item[1].item[1].type == "string"
-    assert inst.item[0].item[1].linkId == "EventDefinition.id"
-    assert inst.item[0].item[1].repeats is True
-    assert inst.item[0].item[1].required is False
-    assert inst.item[0].item[1].type == "group"
-    assert (
-        inst.item[0].item[2].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[2].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[2].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[2].item[0].linkId == "EventDefinition.meta-flyover"
-    assert inst.item[0].item[2].item[0].text == (
-        "The metadata about the resource. This is content that is "
-        "maintained by the infrastructure. Changes to the content "
-        "might not always be associated with version changes to the "
-        "resource."
-    )
-    assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].linkId == "EventDefinition.meta"
-    assert inst.item[0].item[2].repeats is True
-    assert inst.item[0].item[2].required is False
-    assert inst.item[0].item[2].text == "Metadata about the resource"
-    assert inst.item[0].item[2].type == "group"
-    assert (
-        inst.item[0].item[3].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[3].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[3].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[3].extension[1].valueString == "uri"
-    assert (
-        inst.item[0].item[3].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[3].item[0].linkId == "EventDefinition.implicitRules-flyover"
-    )
-    assert inst.item[0].item[3].item[0].type == "display"
-    assert inst.item[0].item[3].item[1].linkId == "EventDefinition.implicitRules.value"
-    assert inst.item[0].item[3].item[1].repeats is False
-    assert inst.item[0].item[3].item[1].required is False
-    assert (
-        inst.item[0].item[3].item[1].text
-        == "A set of rules under which this content was created"
-    )
-    assert inst.item[0].item[3].item[1].type == "string"
-    assert inst.item[0].item[3].linkId == "EventDefinition.implicitRules"
-    assert inst.item[0].item[3].repeats is True
-    assert inst.item[0].item[3].required is False
-    assert inst.item[0].item[3].type == "group"
-    assert (
-        inst.item[0].item[4].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[4].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[4].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[4].extension[1].valueString == "code"
-    assert (
-        inst.item[0].item[4].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[4].item[0].linkId == "EventDefinition.language-flyover"
-    assert inst.item[0].item[4].item[0].type == "display"
-    assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[4].item[1].linkId == "EventDefinition.language.value"
-    assert inst.item[0].item[4].item[1].repeats is False
-    assert inst.item[0].item[4].item[1].required is False
-    assert inst.item[0].item[4].item[1].text == "language"
-    assert inst.item[0].item[4].item[1].type == "coding"
-    assert inst.item[0].item[4].linkId == "EventDefinition.language"
-    assert inst.item[0].item[4].repeats is True
-    assert inst.item[0].item[4].required is False
-    assert inst.item[0].item[4].type == "group"
-    assert (
-        inst.item[0].item[5].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[5].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[5].item[0].linkId == "EventDefinition.text-flyover"
-    assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].linkId == "EventDefinition.text"
-    assert inst.item[0].item[5].repeats is True
-    assert inst.item[0].item[5].required is False
-    assert (
-        inst.item[0].item[5].text
-        == "Text summary of the resource, for human interpretation"
-    )
-    assert inst.item[0].item[5].type == "group"
-    assert (
-        inst.item[0].item[6].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[6].item[0].linkId == "EventDefinition.contained-flyover"
-    assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "EventDefinition.contained"
-    assert inst.item[0].item[6].repeats is True
-    assert inst.item[0].item[6].required is False
-    assert inst.item[0].item[6].text == "Contained, inline Resources"
-    assert inst.item[0].item[6].type == "group"
-    assert (
-        inst.item[0].item[7].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[7].item[0].linkId == "EventDefinition.extension-flyover"
-    assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "EventDefinition.extension"
-    assert inst.item[0].item[7].repeats is True
-    assert inst.item[0].item[7].required is False
-    assert inst.item[0].item[7].text == "Additional content defined by implementations"
-    assert inst.item[0].item[7].type == "group"
-    assert (
-        inst.item[0].item[8].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[8].item[0].linkId
-        == "EventDefinition.modifierExtension-flyover"
-    )
-    assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "EventDefinition.modifierExtension"
-    assert inst.item[0].item[8].repeats is True
-    assert inst.item[0].item[8].required is False
-    assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
-    assert inst.item[0].item[8].type == "group"
-    assert (
-        inst.item[0].item[9].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[9].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].extension[1].valueString == "uri"
-    assert (
-        inst.item[0].item[9].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[0].linkId == "EventDefinition.url-flyover"
-    assert inst.item[0].item[9].item[0].type == "display"
-    assert inst.item[0].item[9].item[1].linkId == "EventDefinition.url.value"
-    assert inst.item[0].item[9].item[1].repeats is False
-    assert inst.item[0].item[9].item[1].required is False
-    assert inst.item[0].item[9].item[1].text == (
-        "Canonical identifier for this event definition, represented "
-        "as a URI (globally unique)"
-    )
-    assert inst.item[0].item[9].item[1].type == "string"
-    assert inst.item[0].item[9].linkId == "EventDefinition.url"
-    assert inst.item[0].item[9].repeats is True
-    assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "EventDefinition"
-    assert inst.item[0].repeats is True
-    assert inst.item[0].required is False
-    assert inst.item[0].text == "A description of when an event can occur"
-    assert inst.item[0].type == "group"
-    assert (
-        inst.publisher == "Health Level Seven International (Clinical Decision Support)"
-    )
-    assert inst.status == "draft"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-EventDefinition1"}
-        ).valueUri
-    )
-    assert inst.version == "5.0.0"
-
-
-def test_questionnaire_4(base_settings):
-    """No. 4 tests collection for Questionnaire.
-    Test File: eventdefinition-questionnaire.json
-    """
-    filename = base_settings["unittest_data_dir"] / "eventdefinition-questionnaire.json"
-    inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
-    assert "Questionnaire" == inst.get_resource_type()
-
-    impl_questionnaire_4(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Questionnaire" == data["resourceType"]
-
-    inst2 = questionnaire.Questionnaire(**data)
-    impl_questionnaire_4(inst2)
-
-
-def impl_questionnaire_5(inst):
+def impl_questionnaire_2(inst):
     assert inst.contained[0].id == "vs2"
     assert inst.contained[1].id == "vs3"
     assert inst.contained[2].id == "vs4"
@@ -2266,8 +936,8 @@ def impl_questionnaire_5(inst):
     assert inst.version == "5.0.0"
 
 
-def test_questionnaire_5(base_settings):
-    """No. 5 tests collection for Questionnaire.
+def test_questionnaire_2(base_settings):
+    """No. 2 tests collection for Questionnaire.
     Test File: activitydefinition-questionnaire.json
     """
     filename = (
@@ -2276,49 +946,32 @@ def test_questionnaire_5(base_settings):
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
 
-    impl_questionnaire_5(inst)
+    impl_questionnaire_2(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Questionnaire" == data["resourceType"]
 
     inst2 = questionnaire.Questionnaire(**data)
-    impl_questionnaire_5(inst2)
+    impl_questionnaire_2(inst2)
 
 
-def impl_questionnaire_6(inst):
+def impl_questionnaire_3(inst):
+    assert inst.contained[0].id == "vs2"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2020-12-28T16:55:11+11:00"}
+            {"valueDateTime": "2023-03-26T15:21:02+11:00"}
         ).valueDateTime
     )
     assert inst.experimental is False
-    assert inst.id == "qgen-cdshooksguidanceresponse1"
+    assert inst.id == "qgen-ActorDefinition1"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "urn:ietf:rfc:3986"}
         ).valueUri
     )
-    assert (
-        inst.item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].extension[1].valueInteger == 1
     assert (
         inst.item[0].item[0].extension[0].url
         == ExternalValidatorModel.model_validate(
@@ -2341,12 +994,11 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[0].linkId == "GuidanceResponse-flyover"
+    assert inst.item[0].item[0].linkId == "ActorDefinition-flyover"
     assert inst.item[0].item[0].text == (
-        "A guidance response is the formal response to a guidance "
-        "request, including any output parameters returned by the "
-        "evaluation, as well as the description of any proposed "
-        "actions to be taken."
+        "Describes an actor - a human or an application that plays a "
+        "role in data exchange, and that may have obligations "
+        "associated with the role the actor plays."
     )
     assert inst.item[0].item[0].type == "display"
     assert (
@@ -2389,14 +1041,14 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[1].item[0].linkId == "GuidanceResponse.id-flyover"
+    assert inst.item[0].item[1].item[0].linkId == "ActorDefinition.id-flyover"
     assert inst.item[0].item[1].item[0].type == "display"
-    assert inst.item[0].item[1].item[1].linkId == "GuidanceResponse.id.value"
+    assert inst.item[0].item[1].item[1].linkId == "ActorDefinition.id.value"
     assert inst.item[0].item[1].item[1].repeats is False
     assert inst.item[0].item[1].item[1].required is False
     assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
     assert inst.item[0].item[1].item[1].type == "string"
-    assert inst.item[0].item[1].linkId == "GuidanceResponse.id"
+    assert inst.item[0].item[1].linkId == "ActorDefinition.id"
     assert inst.item[0].item[1].repeats is True
     assert inst.item[0].item[1].required is False
     assert inst.item[0].item[1].type == "group"
@@ -2431,7 +1083,7 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[2].item[0].linkId == "GuidanceResponse.meta-flyover"
+    assert inst.item[0].item[2].item[0].linkId == "ActorDefinition.meta-flyover"
     assert inst.item[0].item[2].item[0].text == (
         "The metadata about the resource. This is content that is "
         "maintained by the infrastructure. Changes to the content "
@@ -2439,7 +1091,7 @@ def impl_questionnaire_6(inst):
         "resource."
     )
     assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].linkId == "GuidanceResponse.meta"
+    assert inst.item[0].item[2].linkId == "ActorDefinition.meta"
     assert inst.item[0].item[2].repeats is True
     assert inst.item[0].item[2].required is False
     assert inst.item[0].item[2].text == "Metadata about the resource"
@@ -2485,10 +1137,10 @@ def impl_questionnaire_6(inst):
         ).valueUri
     )
     assert (
-        inst.item[0].item[3].item[0].linkId == "GuidanceResponse.implicitRules-flyover"
+        inst.item[0].item[3].item[0].linkId == "ActorDefinition.implicitRules-flyover"
     )
     assert inst.item[0].item[3].item[0].type == "display"
-    assert inst.item[0].item[3].item[1].linkId == "GuidanceResponse.implicitRules.value"
+    assert inst.item[0].item[3].item[1].linkId == "ActorDefinition.implicitRules.value"
     assert inst.item[0].item[3].item[1].repeats is False
     assert inst.item[0].item[3].item[1].required is False
     assert (
@@ -2496,7 +1148,7 @@ def impl_questionnaire_6(inst):
         == "A set of rules under which this content was created"
     )
     assert inst.item[0].item[3].item[1].type == "string"
-    assert inst.item[0].item[3].linkId == "GuidanceResponse.implicitRules"
+    assert inst.item[0].item[3].linkId == "ActorDefinition.implicitRules"
     assert inst.item[0].item[3].repeats is True
     assert inst.item[0].item[3].required is False
     assert inst.item[0].item[3].type == "group"
@@ -2540,15 +1192,15 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[4].item[0].linkId == "GuidanceResponse.language-flyover"
+    assert inst.item[0].item[4].item[0].linkId == "ActorDefinition.language-flyover"
     assert inst.item[0].item[4].item[0].type == "display"
     assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[4].item[1].linkId == "GuidanceResponse.language.value"
+    assert inst.item[0].item[4].item[1].linkId == "ActorDefinition.language.value"
     assert inst.item[0].item[4].item[1].repeats is False
     assert inst.item[0].item[4].item[1].required is False
     assert inst.item[0].item[4].item[1].text == "language"
     assert inst.item[0].item[4].item[1].type == "coding"
-    assert inst.item[0].item[4].linkId == "GuidanceResponse.language"
+    assert inst.item[0].item[4].linkId == "ActorDefinition.language"
     assert inst.item[0].item[4].repeats is True
     assert inst.item[0].item[4].required is False
     assert inst.item[0].item[4].type == "group"
@@ -2583,9 +1235,9 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[5].item[0].linkId == "GuidanceResponse.text-flyover"
+    assert inst.item[0].item[5].item[0].linkId == "ActorDefinition.text-flyover"
     assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].linkId == "GuidanceResponse.text"
+    assert inst.item[0].item[5].linkId == "ActorDefinition.text"
     assert inst.item[0].item[5].repeats is True
     assert inst.item[0].item[5].required is False
     assert (
@@ -2615,9 +1267,9 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[6].item[0].linkId == "GuidanceResponse.contained-flyover"
+    assert inst.item[0].item[6].item[0].linkId == "ActorDefinition.contained-flyover"
     assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "GuidanceResponse.contained"
+    assert inst.item[0].item[6].linkId == "ActorDefinition.contained"
     assert inst.item[0].item[6].repeats is True
     assert inst.item[0].item[6].required is False
     assert inst.item[0].item[6].text == "Contained, inline Resources"
@@ -2644,13 +1296,12 @@ def impl_questionnaire_6(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[7].item[0].linkId == "GuidanceResponse.extension-flyover"
-    assert inst.item[0].item[7].item[0].text == "An Extension"
+    assert inst.item[0].item[7].item[0].linkId == "ActorDefinition.extension-flyover"
     assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "GuidanceResponse.extension"
+    assert inst.item[0].item[7].linkId == "ActorDefinition.extension"
     assert inst.item[0].item[7].repeats is True
     assert inst.item[0].item[7].required is False
-    assert inst.item[0].item[7].text == "Extension"
+    assert inst.item[0].item[7].text == "Additional content defined by implementations"
     assert inst.item[0].item[7].type == "group"
     assert (
         inst.item[0].item[8].item[0].extension[0].url
@@ -2676,10 +1327,10 @@ def impl_questionnaire_6(inst):
     )
     assert (
         inst.item[0].item[8].item[0].linkId
-        == "GuidanceResponse.modifierExtension-flyover"
+        == "ActorDefinition.modifierExtension-flyover"
     )
     assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "GuidanceResponse.modifierExtension"
+    assert inst.item[0].item[8].linkId == "ActorDefinition.modifierExtension"
     assert inst.item[0].item[8].repeats is True
     assert inst.item[0].item[8].required is False
     assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
@@ -2688,7 +1339,7 @@ def impl_questionnaire_6(inst):
         inst.item[0].item[9].extension[0].url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
             }
         ).valueUri
     )
@@ -2697,20 +1348,922 @@ def impl_questionnaire_6(inst):
         inst.item[0].item[9].extension[1].url
         == ExternalValidatorModel.model_validate(
             {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[9].extension[1].valueString == "uri"
+    assert (
+        inst.item[0].item[9].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[9].item[0].linkId == "ActorDefinition.url-flyover"
+    assert inst.item[0].item[9].item[0].type == "display"
+    assert inst.item[0].item[9].item[1].linkId == "ActorDefinition.url.value"
+    assert inst.item[0].item[9].item[1].repeats is False
+    assert inst.item[0].item[9].item[1].required is False
+    assert inst.item[0].item[9].item[1].text == (
+        "Canonical identifier for this actor definition, represented "
+        "as a URI (globally unique)"
+    )
+    assert inst.item[0].item[9].item[1].type == "string"
+    assert inst.item[0].item[9].linkId == "ActorDefinition.url"
+    assert inst.item[0].item[9].repeats is True
+    assert inst.item[0].item[9].required is False
+    assert inst.item[0].item[9].type == "group"
+    assert inst.item[0].linkId == "ActorDefinition"
+    assert inst.item[0].repeats is True
+    assert inst.item[0].required is False
+    assert inst.item[0].text == "An application that exchanges data"
+    assert inst.item[0].type == "group"
+    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
+    assert inst.status == "draft"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-ActorDefinition1"}
+        ).valueUri
+    )
+    assert inst.version == "5.0.0"
+
+
+def test_questionnaire_3(base_settings):
+    """No. 3 tests collection for Questionnaire.
+    Test File: actordefinition-questionnaire.json
+    """
+    filename = base_settings["unittest_data_dir"] / "actordefinition-questionnaire.json"
+    inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
+    assert "Questionnaire" == inst.get_resource_type()
+
+    impl_questionnaire_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Questionnaire" == data["resourceType"]
+
+    inst2 = questionnaire.Questionnaire(**data)
+    impl_questionnaire_3(inst2)
+
+
+def impl_questionnaire_4(inst):
+    assert inst.contained[0].id == "vs2"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2020-12-28T16:55:11+11:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is False
+    assert inst.id == "qgen-actualgroup1"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
                 "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
             }
         ).valueUri
     )
-    assert inst.item[0].item[9].extension[1].valueInteger == 1
+    assert inst.item[0].extension[1].valueInteger == 1
+    assert inst.item[0].item[0].linkId == "Group-display"
+    assert inst.item[0].item[0].type == "display"
     assert (
-        inst.item[0].item[9].extension[2].url
+        inst.item[0].item[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[1].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[1].linkId == "Group-flyover"
+    assert inst.item[0].item[1].type == "display"
+    assert (
+        inst.item[0].item[2].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[2].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[2].extension[1].url
         == ExternalValidatorModel.model_validate(
             {
                 "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
             }
         ).valueUri
     )
-    assert inst.item[0].item[9].extension[2].valueString == "Identifier"
+    assert inst.item[0].item[2].extension[1].valueString == "string"
+    assert (
+        inst.item[0].item[2].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[2].item[0].linkId == "Group.id-flyover"
+    assert inst.item[0].item[2].item[0].type == "display"
+    assert inst.item[0].item[2].item[1].linkId == "Group.id.value"
+    assert inst.item[0].item[2].item[1].repeats is False
+    assert inst.item[0].item[2].item[1].required is False
+    assert inst.item[0].item[2].item[1].text == "Logical id of this artifact"
+    assert inst.item[0].item[2].item[1].type == "string"
+    assert inst.item[0].item[2].linkId == "Group.id"
+    assert inst.item[0].item[2].repeats is True
+    assert inst.item[0].item[2].required is False
+    assert inst.item[0].item[2].type == "group"
+    assert (
+        inst.item[0].item[3].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[3].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[3].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[3].item[0].linkId == "Group.meta-flyover"
+    assert inst.item[0].item[3].item[0].text == (
+        "The metadata about the resource. This is content that is "
+        "maintained by the infrastructure. Changes to the content "
+        "might not always be associated with version changes to the "
+        "resource."
+    )
+    assert inst.item[0].item[3].item[0].type == "display"
+    assert inst.item[0].item[3].linkId == "Group.meta"
+    assert inst.item[0].item[3].repeats is True
+    assert inst.item[0].item[3].required is False
+    assert inst.item[0].item[3].text == "Metadata about the resource"
+    assert inst.item[0].item[3].type == "group"
+    assert (
+        inst.item[0].item[4].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[4].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[4].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[4].extension[1].valueString == "uri"
+    assert (
+        inst.item[0].item[4].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[4].item[0].linkId == "Group.implicitRules-flyover"
+    assert inst.item[0].item[4].item[0].type == "display"
+    assert inst.item[0].item[4].item[1].linkId == "Group.implicitRules.value"
+    assert inst.item[0].item[4].item[1].repeats is False
+    assert inst.item[0].item[4].item[1].required is False
+    assert (
+        inst.item[0].item[4].item[1].text
+        == "A set of rules under which this content was created"
+    )
+    assert inst.item[0].item[4].item[1].type == "string"
+    assert inst.item[0].item[4].linkId == "Group.implicitRules"
+    assert inst.item[0].item[4].repeats is True
+    assert inst.item[0].item[4].required is False
+    assert inst.item[0].item[4].type == "group"
+    assert (
+        inst.item[0].item[5].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[5].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[5].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[5].extension[1].valueString == "code"
+    assert (
+        inst.item[0].item[5].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[5].item[0].linkId == "Group.language-flyover"
+    assert inst.item[0].item[5].item[0].type == "display"
+    assert inst.item[0].item[5].item[1].answerConstraint == "optionsOrType"
+    assert inst.item[0].item[5].item[1].linkId == "Group.language.value"
+    assert inst.item[0].item[5].item[1].repeats is False
+    assert inst.item[0].item[5].item[1].required is False
+    assert inst.item[0].item[5].item[1].text == "language"
+    assert inst.item[0].item[5].item[1].type == "coding"
+    assert inst.item[0].item[5].linkId == "Group.language"
+    assert inst.item[0].item[5].repeats is True
+    assert inst.item[0].item[5].required is False
+    assert inst.item[0].item[5].type == "group"
+    assert (
+        inst.item[0].item[6].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[6].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[6].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[6].item[0].linkId == "Group.text-flyover"
+    assert inst.item[0].item[6].item[0].type == "display"
+    assert inst.item[0].item[6].linkId == "Group.text"
+    assert inst.item[0].item[6].repeats is True
+    assert inst.item[0].item[6].required is False
+    assert (
+        inst.item[0].item[6].text
+        == "Text summary of the resource, for human interpretation"
+    )
+    assert inst.item[0].item[6].type == "group"
+    assert (
+        inst.item[0].item[7].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[7].item[0].linkId == "Group.contained-flyover"
+    assert inst.item[0].item[7].item[0].type == "display"
+    assert inst.item[0].item[7].linkId == "Group.contained"
+    assert inst.item[0].item[7].repeats is True
+    assert inst.item[0].item[7].required is False
+    assert inst.item[0].item[7].text == "Contained, inline Resources"
+    assert inst.item[0].item[7].type == "group"
+    assert (
+        inst.item[0].item[8].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[8].item[0].linkId == "Group.extension-flyover"
+    assert inst.item[0].item[8].item[0].type == "display"
+    assert inst.item[0].item[8].linkId == "Group.extension"
+    assert inst.item[0].item[8].repeats is True
+    assert inst.item[0].item[8].required is False
+    assert inst.item[0].item[8].text == "Additional content defined by implementations"
+    assert inst.item[0].item[8].type == "group"
+    assert (
+        inst.item[0].item[9].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[9].item[0].linkId == "Group.modifierExtension-flyover"
+    assert inst.item[0].item[9].item[0].type == "display"
+    assert inst.item[0].item[9].linkId == "Group.modifierExtension"
+    assert inst.item[0].item[9].repeats is True
+    assert inst.item[0].item[9].required is False
+    assert inst.item[0].item[9].text == "Extensions that cannot be ignored"
+    assert inst.item[0].item[9].type == "group"
+    assert inst.item[0].linkId == "Group"
+    assert inst.item[0].repeats is False
+    assert inst.item[0].required is True
+    assert inst.item[0].text == "Group of multiple entities"
+    assert inst.item[0].type == "group"
+    assert inst.publisher == "HL7"
+    assert inst.status == "draft"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-actualgroup1"}
+        ).valueUri
+    )
+    assert inst.version == "5.0.0"
+
+
+def test_questionnaire_4(base_settings):
+    """No. 4 tests collection for Questionnaire.
+    Test File: actualgroup-questionnaire.json
+    """
+    filename = base_settings["unittest_data_dir"] / "actualgroup-questionnaire.json"
+    inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
+    assert "Questionnaire" == inst.get_resource_type()
+
+    impl_questionnaire_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Questionnaire" == data["resourceType"]
+
+    inst2 = questionnaire.Questionnaire(**data)
+    impl_questionnaire_4(inst2)
+
+
+def impl_questionnaire_5(inst):
+    assert inst.contained[0].id == "vs2"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2023-03-26T15:21:02+11:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is False
+    assert inst.id == "qgen-AdministrableProductDefinition1"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[0].linkId == "AdministrableProductDefinition-flyover"
+    assert inst.item[0].item[0].text == (
+        "A medicinal product in the final form which is suitable for "
+        "administering to a patient (after any mixing of multiple "
+        "components, dissolution etc. has been performed)."
+    )
+    assert inst.item[0].item[0].type == "display"
+    assert (
+        inst.item[0].item[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[1].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[1].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[1].extension[1].valueString == "string"
+    assert (
+        inst.item[0].item[1].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[1].item[0].linkId
+        == "AdministrableProductDefinition.id-flyover"
+    )
+    assert inst.item[0].item[1].item[0].type == "display"
+    assert (
+        inst.item[0].item[1].item[1].linkId == "AdministrableProductDefinition.id.value"
+    )
+    assert inst.item[0].item[1].item[1].repeats is False
+    assert inst.item[0].item[1].item[1].required is False
+    assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
+    assert inst.item[0].item[1].item[1].type == "string"
+    assert inst.item[0].item[1].linkId == "AdministrableProductDefinition.id"
+    assert inst.item[0].item[1].repeats is True
+    assert inst.item[0].item[1].required is False
+    assert inst.item[0].item[1].type == "group"
+    assert (
+        inst.item[0].item[2].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[2].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[2].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[2].item[0].linkId
+        == "AdministrableProductDefinition.meta-flyover"
+    )
+    assert inst.item[0].item[2].item[0].text == (
+        "The metadata about the resource. This is content that is "
+        "maintained by the infrastructure. Changes to the content "
+        "might not always be associated with version changes to the "
+        "resource."
+    )
+    assert inst.item[0].item[2].item[0].type == "display"
+    assert inst.item[0].item[2].linkId == "AdministrableProductDefinition.meta"
+    assert inst.item[0].item[2].repeats is True
+    assert inst.item[0].item[2].required is False
+    assert inst.item[0].item[2].text == "Metadata about the resource"
+    assert inst.item[0].item[2].type == "group"
+    assert (
+        inst.item[0].item[3].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[3].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[3].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[3].extension[1].valueString == "uri"
+    assert (
+        inst.item[0].item[3].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[3].item[0].linkId
+        == "AdministrableProductDefinition.implicitRules-flyover"
+    )
+    assert inst.item[0].item[3].item[0].type == "display"
+    assert (
+        inst.item[0].item[3].item[1].linkId
+        == "AdministrableProductDefinition.implicitRules.value"
+    )
+    assert inst.item[0].item[3].item[1].repeats is False
+    assert inst.item[0].item[3].item[1].required is False
+    assert (
+        inst.item[0].item[3].item[1].text
+        == "A set of rules under which this content was created"
+    )
+    assert inst.item[0].item[3].item[1].type == "string"
+    assert inst.item[0].item[3].linkId == "AdministrableProductDefinition.implicitRules"
+    assert inst.item[0].item[3].repeats is True
+    assert inst.item[0].item[3].required is False
+    assert inst.item[0].item[3].type == "group"
+    assert (
+        inst.item[0].item[4].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[4].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[4].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[4].extension[1].valueString == "code"
+    assert (
+        inst.item[0].item[4].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[4].item[0].linkId
+        == "AdministrableProductDefinition.language-flyover"
+    )
+    assert inst.item[0].item[4].item[0].type == "display"
+    assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
+    assert (
+        inst.item[0].item[4].item[1].linkId
+        == "AdministrableProductDefinition.language.value"
+    )
+    assert inst.item[0].item[4].item[1].repeats is False
+    assert inst.item[0].item[4].item[1].required is False
+    assert inst.item[0].item[4].item[1].text == "language"
+    assert inst.item[0].item[4].item[1].type == "coding"
+    assert inst.item[0].item[4].linkId == "AdministrableProductDefinition.language"
+    assert inst.item[0].item[4].repeats is True
+    assert inst.item[0].item[4].required is False
+    assert inst.item[0].item[4].type == "group"
+    assert (
+        inst.item[0].item[5].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[5].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[5].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[5].item[0].linkId
+        == "AdministrableProductDefinition.text-flyover"
+    )
+    assert inst.item[0].item[5].item[0].type == "display"
+    assert inst.item[0].item[5].linkId == "AdministrableProductDefinition.text"
+    assert inst.item[0].item[5].repeats is True
+    assert inst.item[0].item[5].required is False
+    assert (
+        inst.item[0].item[5].text
+        == "Text summary of the resource, for human interpretation"
+    )
+    assert inst.item[0].item[5].type == "group"
+    assert (
+        inst.item[0].item[6].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[6].item[0].linkId
+        == "AdministrableProductDefinition.contained-flyover"
+    )
+    assert inst.item[0].item[6].item[0].type == "display"
+    assert inst.item[0].item[6].linkId == "AdministrableProductDefinition.contained"
+    assert inst.item[0].item[6].repeats is True
+    assert inst.item[0].item[6].required is False
+    assert inst.item[0].item[6].text == "Contained, inline Resources"
+    assert inst.item[0].item[6].type == "group"
+    assert (
+        inst.item[0].item[7].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[7].item[0].linkId
+        == "AdministrableProductDefinition.extension-flyover"
+    )
+    assert inst.item[0].item[7].item[0].type == "display"
+    assert inst.item[0].item[7].linkId == "AdministrableProductDefinition.extension"
+    assert inst.item[0].item[7].repeats is True
+    assert inst.item[0].item[7].required is False
+    assert inst.item[0].item[7].text == "Additional content defined by implementations"
+    assert inst.item[0].item[7].type == "group"
+    assert (
+        inst.item[0].item[8].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[8].item[0].linkId
+        == "AdministrableProductDefinition.modifierExtension-flyover"
+    )
+    assert inst.item[0].item[8].item[0].type == "display"
+    assert (
+        inst.item[0].item[8].linkId
+        == "AdministrableProductDefinition.modifierExtension"
+    )
+    assert inst.item[0].item[8].repeats is True
+    assert inst.item[0].item[8].required is False
+    assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
+    assert inst.item[0].item[8].type == "group"
+    assert (
+        inst.item[0].item[9].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[9].extension[0].valueString == "Identifier"
     assert (
         inst.item[0].item[9].item[0].extension[0].url
         == ExternalValidatorModel.model_validate(
@@ -2735,12 +2288,16 @@ def impl_questionnaire_6(inst):
     )
     assert (
         inst.item[0].item[9].item[0].linkId
-        == "GuidanceResponse.requestIdentifier-flyover"
+        == "AdministrableProductDefinition.identifier-flyover"
+    )
+    assert (
+        inst.item[0].item[9].item[0].text
+        == "An identifier for the administrable product."
     )
     assert inst.item[0].item[9].item[0].type == "display"
     assert (
         inst.item[0].item[9].item[1].linkId
-        == "GuidanceResponse.requestIdentifier.label"
+        == "AdministrableProductDefinition.identifier.label"
     )
     assert inst.item[0].item[9].item[1].repeats is False
     assert inst.item[0].item[9].item[1].required is False
@@ -2748,7 +2305,7 @@ def impl_questionnaire_6(inst):
     assert inst.item[0].item[9].item[1].type == "string"
     assert (
         inst.item[0].item[9].item[2].linkId
-        == "GuidanceResponse.requestIdentifier.system"
+        == "AdministrableProductDefinition.identifier.system"
     )
     assert inst.item[0].item[9].item[2].repeats is False
     assert inst.item[0].item[9].item[2].required is False
@@ -2756,32 +2313,504 @@ def impl_questionnaire_6(inst):
     assert inst.item[0].item[9].item[2].type == "string"
     assert (
         inst.item[0].item[9].item[3].linkId
-        == "GuidanceResponse.requestIdentifier.value"
+        == "AdministrableProductDefinition.identifier.value"
     )
     assert inst.item[0].item[9].item[3].repeats is False
     assert inst.item[0].item[9].item[3].required is False
     assert inst.item[0].item[9].item[3].text == "value:"
     assert inst.item[0].item[9].item[3].type == "string"
-    assert inst.item[0].item[9].linkId == "GuidanceResponse.requestIdentifier"
+    assert inst.item[0].item[9].linkId == "AdministrableProductDefinition.identifier"
     assert inst.item[0].item[9].repeats is True
-    assert inst.item[0].item[9].required is True
-    assert inst.item[0].item[9].text == (
-        "The identifier of the request associated with this response," " if any"
-    )
+    assert inst.item[0].item[9].required is False
+    assert inst.item[0].item[9].text == "An identifier for the administrable product"
     assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "GuidanceResponse"
-    assert inst.item[0].repeats is False
-    assert inst.item[0].required is True
-    assert inst.item[0].text == "The formal response to a guidance request"
+    assert inst.item[0].linkId == "AdministrableProductDefinition"
+    assert inst.item[0].repeats is True
+    assert inst.item[0].required is False
+    assert inst.item[0].text == (
+        "A medicinal product in the final form, suitable for "
+        "administration - after any mixing of multiple components"
+    )
     assert inst.item[0].type == "group"
-    assert inst.publisher == "HL7"
+    assert inst.publisher == (
+        "Health Level Seven International (Biomedical Research and " "Regulation)"
+    )
     assert inst.status == "draft"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/Questionnaire/qgen-cdshooksguidanceresponse1"
+                "valueUri": "http://hl7.org/fhir/Questionnaire/qgen-AdministrableProductDefinition1"
             }
+        ).valueUri
+    )
+    assert inst.version == "5.0.0"
+
+
+def test_questionnaire_5(base_settings):
+    """No. 5 tests collection for Questionnaire.
+    Test File: administrableproductdefinition-questionnaire.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "administrableproductdefinition-questionnaire.json"
+    )
+    inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
+    assert "Questionnaire" == inst.get_resource_type()
+
+    impl_questionnaire_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Questionnaire" == data["resourceType"]
+
+    inst2 = questionnaire.Questionnaire(**data)
+    impl_questionnaire_5(inst2)
+
+
+def impl_questionnaire_6(inst):
+    assert inst.contained[0].id == "vs2"
+    assert inst.contained[1].id == "vs3"
+    assert inst.contained[2].id == "vs4"
+    assert inst.contained[3].id == "vs5"
+    assert inst.contained[4].id == "vs6"
+    assert inst.contained[5].id == "vs7"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2023-03-26T15:21:02+11:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is False
+    assert inst.id == "qgen-AdverseEvent1"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[0].linkId == "AdverseEvent-flyover"
+    assert inst.item[0].item[0].type == "display"
+    assert (
+        inst.item[0].item[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[1].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[1].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[1].extension[1].valueString == "string"
+    assert (
+        inst.item[0].item[1].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[1].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[1].item[0].linkId == "AdverseEvent.id-flyover"
+    assert inst.item[0].item[1].item[0].type == "display"
+    assert inst.item[0].item[1].item[1].linkId == "AdverseEvent.id.value"
+    assert inst.item[0].item[1].item[1].repeats is False
+    assert inst.item[0].item[1].item[1].required is False
+    assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
+    assert inst.item[0].item[1].item[1].type == "string"
+    assert inst.item[0].item[1].linkId == "AdverseEvent.id"
+    assert inst.item[0].item[1].repeats is True
+    assert inst.item[0].item[1].required is False
+    assert inst.item[0].item[1].type == "group"
+    assert (
+        inst.item[0].item[2].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[2].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[2].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[2].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[2].item[0].linkId == "AdverseEvent.meta-flyover"
+    assert inst.item[0].item[2].item[0].text == (
+        "The metadata about the resource. This is content that is "
+        "maintained by the infrastructure. Changes to the content "
+        "might not always be associated with version changes to the "
+        "resource."
+    )
+    assert inst.item[0].item[2].item[0].type == "display"
+    assert inst.item[0].item[2].linkId == "AdverseEvent.meta"
+    assert inst.item[0].item[2].repeats is True
+    assert inst.item[0].item[2].required is False
+    assert inst.item[0].item[2].text == "Metadata about the resource"
+    assert inst.item[0].item[2].type == "group"
+    assert (
+        inst.item[0].item[3].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[3].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[3].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[3].extension[1].valueString == "uri"
+    assert (
+        inst.item[0].item[3].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[3].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[3].item[0].linkId == "AdverseEvent.implicitRules-flyover"
+    assert inst.item[0].item[3].item[0].type == "display"
+    assert inst.item[0].item[3].item[1].linkId == "AdverseEvent.implicitRules.value"
+    assert inst.item[0].item[3].item[1].repeats is False
+    assert inst.item[0].item[3].item[1].required is False
+    assert (
+        inst.item[0].item[3].item[1].text
+        == "A set of rules under which this content was created"
+    )
+    assert inst.item[0].item[3].item[1].type == "string"
+    assert inst.item[0].item[3].linkId == "AdverseEvent.implicitRules"
+    assert inst.item[0].item[3].repeats is True
+    assert inst.item[0].item[3].required is False
+    assert inst.item[0].item[3].type == "group"
+    assert (
+        inst.item[0].item[4].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[4].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[4].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[4].extension[1].valueString == "code"
+    assert (
+        inst.item[0].item[4].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[4].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[4].item[0].linkId == "AdverseEvent.language-flyover"
+    assert inst.item[0].item[4].item[0].type == "display"
+    assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
+    assert inst.item[0].item[4].item[1].linkId == "AdverseEvent.language.value"
+    assert inst.item[0].item[4].item[1].repeats is False
+    assert inst.item[0].item[4].item[1].required is False
+    assert inst.item[0].item[4].item[1].text == "language"
+    assert inst.item[0].item[4].item[1].type == "coding"
+    assert inst.item[0].item[4].linkId == "AdverseEvent.language"
+    assert inst.item[0].item[4].repeats is True
+    assert inst.item[0].item[4].required is False
+    assert inst.item[0].item[4].type == "group"
+    assert (
+        inst.item[0].item[5].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[5].extension[0].valueInteger == 1
+    assert (
+        inst.item[0].item[5].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[5].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[5].item[0].linkId == "AdverseEvent.text-flyover"
+    assert inst.item[0].item[5].item[0].type == "display"
+    assert inst.item[0].item[5].linkId == "AdverseEvent.text"
+    assert inst.item[0].item[5].repeats is True
+    assert inst.item[0].item[5].required is False
+    assert (
+        inst.item[0].item[5].text
+        == "Text summary of the resource, for human interpretation"
+    )
+    assert inst.item[0].item[5].type == "group"
+    assert (
+        inst.item[0].item[6].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[6].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[6].item[0].linkId == "AdverseEvent.contained-flyover"
+    assert inst.item[0].item[6].item[0].type == "display"
+    assert inst.item[0].item[6].linkId == "AdverseEvent.contained"
+    assert inst.item[0].item[6].repeats is True
+    assert inst.item[0].item[6].required is False
+    assert inst.item[0].item[6].text == "Contained, inline Resources"
+    assert inst.item[0].item[6].type == "group"
+    assert (
+        inst.item[0].item[7].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[7].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[7].item[0].linkId == "AdverseEvent.extension-flyover"
+    assert inst.item[0].item[7].item[0].type == "display"
+    assert inst.item[0].item[7].linkId == "AdverseEvent.extension"
+    assert inst.item[0].item[7].repeats is True
+    assert inst.item[0].item[7].required is False
+    assert inst.item[0].item[7].text == "Additional content defined by implementations"
+    assert inst.item[0].item[7].type == "group"
+    assert (
+        inst.item[0].item[8].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[8].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[8].item[0].linkId == "AdverseEvent.modifierExtension-flyover"
+    )
+    assert inst.item[0].item[8].item[0].type == "display"
+    assert inst.item[0].item[8].linkId == "AdverseEvent.modifierExtension"
+    assert inst.item[0].item[8].repeats is True
+    assert inst.item[0].item[8].required is False
+    assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
+    assert inst.item[0].item[8].type == "group"
+    assert (
+        inst.item[0].item[9].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[9].extension[0].valueString == "Identifier"
+    assert (
+        inst.item[0].item[9].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert inst.item[0].item[9].item[0].linkId == "AdverseEvent.identifier-flyover"
+    assert inst.item[0].item[9].item[0].type == "display"
+    assert inst.item[0].item[9].item[1].linkId == "AdverseEvent.identifier.label"
+    assert inst.item[0].item[9].item[1].repeats is False
+    assert inst.item[0].item[9].item[1].required is False
+    assert inst.item[0].item[9].item[1].text == "label:"
+    assert inst.item[0].item[9].item[1].type == "string"
+    assert inst.item[0].item[9].item[2].linkId == "AdverseEvent.identifier.system"
+    assert inst.item[0].item[9].item[2].repeats is False
+    assert inst.item[0].item[9].item[2].required is False
+    assert inst.item[0].item[9].item[2].text == "system:"
+    assert inst.item[0].item[9].item[2].type == "string"
+    assert inst.item[0].item[9].item[3].linkId == "AdverseEvent.identifier.value"
+    assert inst.item[0].item[9].item[3].repeats is False
+    assert inst.item[0].item[9].item[3].required is False
+    assert inst.item[0].item[9].item[3].text == "value:"
+    assert inst.item[0].item[9].item[3].type == "string"
+    assert inst.item[0].item[9].linkId == "AdverseEvent.identifier"
+    assert inst.item[0].item[9].repeats is True
+    assert inst.item[0].item[9].required is False
+    assert inst.item[0].item[9].text == "Business identifier for the event"
+    assert inst.item[0].item[9].type == "group"
+    assert inst.item[0].linkId == "AdverseEvent"
+    assert inst.item[0].repeats is True
+    assert inst.item[0].required is False
+    assert inst.item[0].text == (
+        "An event that may be related to unintended effects on a "
+        "patient or research participant"
+    )
+    assert inst.item[0].type == "group"
+    assert inst.publisher == "Health Level Seven International (Patient Care)"
+    assert inst.status == "draft"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-AdverseEvent1"}
         ).valueUri
     )
     assert inst.version == "5.0.0"
@@ -2789,12 +2818,9 @@ def impl_questionnaire_6(inst):
 
 def test_questionnaire_6(base_settings):
     """No. 6 tests collection for Questionnaire.
-    Test File: cdshooksguidanceresponse-questionnaire.json
+    Test File: adverseevent-questionnaire.json
     """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "cdshooksguidanceresponse-questionnaire.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "adverseevent-questionnaire.json"
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
 
@@ -2817,19 +2843,14 @@ def impl_questionnaire_7(inst):
         ).valueDateTime
     )
     assert inst.experimental is False
-    assert inst.id == "qgen-SearchParameter1"
+    assert inst.id == "qgen-AllergyIntolerance1"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "urn:ietf:rfc:3986"}
         ).valueUri
     )
-    assert inst.item[0].item[0].linkId == "SearchParameter-display"
-    assert inst.item[0].item[0].text == (
-        "In FHIR, search is not performed directly on a resource (by "
-        "XML or JSON path), but on a named parameter that maps into "
-        "the resource content."
-    )
+    assert inst.item[0].item[0].linkId == "AllergyIntolerance-display"
     assert inst.item[0].item[0].type == "display"
     assert (
         inst.item[0].item[1].extension[0].url
@@ -2853,10 +2874,11 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[1].linkId == "SearchParameter-flyover"
+    assert inst.item[0].item[1].linkId == "AllergyIntolerance-flyover"
     assert inst.item[0].item[1].text == (
-        "A search parameter that defines a named search item that can"
-        " be used to search/filter on a resource."
+        "Risk of harmful or undesirable physiological response which "
+        "is specific to an individual and associated with exposure to"
+        " a substance."
     )
     assert inst.item[0].item[1].type == "display"
     assert (
@@ -2899,14 +2921,14 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[2].item[0].linkId == "SearchParameter.id-flyover"
+    assert inst.item[0].item[2].item[0].linkId == "AllergyIntolerance.id-flyover"
     assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].item[1].linkId == "SearchParameter.id.value"
+    assert inst.item[0].item[2].item[1].linkId == "AllergyIntolerance.id.value"
     assert inst.item[0].item[2].item[1].repeats is False
     assert inst.item[0].item[2].item[1].required is False
     assert inst.item[0].item[2].item[1].text == "Logical id of this artifact"
     assert inst.item[0].item[2].item[1].type == "string"
-    assert inst.item[0].item[2].linkId == "SearchParameter.id"
+    assert inst.item[0].item[2].linkId == "AllergyIntolerance.id"
     assert inst.item[0].item[2].repeats is True
     assert inst.item[0].item[2].required is False
     assert inst.item[0].item[2].type == "group"
@@ -2941,7 +2963,7 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[3].item[0].linkId == "SearchParameter.meta-flyover"
+    assert inst.item[0].item[3].item[0].linkId == "AllergyIntolerance.meta-flyover"
     assert inst.item[0].item[3].item[0].text == (
         "The metadata about the resource. This is content that is "
         "maintained by the infrastructure. Changes to the content "
@@ -2949,7 +2971,7 @@ def impl_questionnaire_7(inst):
         "resource."
     )
     assert inst.item[0].item[3].item[0].type == "display"
-    assert inst.item[0].item[3].linkId == "SearchParameter.meta"
+    assert inst.item[0].item[3].linkId == "AllergyIntolerance.meta"
     assert inst.item[0].item[3].repeats is True
     assert inst.item[0].item[3].required is False
     assert inst.item[0].item[3].text == "Metadata about the resource"
@@ -2995,10 +3017,13 @@ def impl_questionnaire_7(inst):
         ).valueUri
     )
     assert (
-        inst.item[0].item[4].item[0].linkId == "SearchParameter.implicitRules-flyover"
+        inst.item[0].item[4].item[0].linkId
+        == "AllergyIntolerance.implicitRules-flyover"
     )
     assert inst.item[0].item[4].item[0].type == "display"
-    assert inst.item[0].item[4].item[1].linkId == "SearchParameter.implicitRules.value"
+    assert (
+        inst.item[0].item[4].item[1].linkId == "AllergyIntolerance.implicitRules.value"
+    )
     assert inst.item[0].item[4].item[1].repeats is False
     assert inst.item[0].item[4].item[1].required is False
     assert (
@@ -3006,7 +3031,7 @@ def impl_questionnaire_7(inst):
         == "A set of rules under which this content was created"
     )
     assert inst.item[0].item[4].item[1].type == "string"
-    assert inst.item[0].item[4].linkId == "SearchParameter.implicitRules"
+    assert inst.item[0].item[4].linkId == "AllergyIntolerance.implicitRules"
     assert inst.item[0].item[4].repeats is True
     assert inst.item[0].item[4].required is False
     assert inst.item[0].item[4].type == "group"
@@ -3050,15 +3075,15 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[5].item[0].linkId == "SearchParameter.language-flyover"
+    assert inst.item[0].item[5].item[0].linkId == "AllergyIntolerance.language-flyover"
     assert inst.item[0].item[5].item[0].type == "display"
     assert inst.item[0].item[5].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[5].item[1].linkId == "SearchParameter.language.value"
+    assert inst.item[0].item[5].item[1].linkId == "AllergyIntolerance.language.value"
     assert inst.item[0].item[5].item[1].repeats is False
     assert inst.item[0].item[5].item[1].required is False
     assert inst.item[0].item[5].item[1].text == "language"
     assert inst.item[0].item[5].item[1].type == "coding"
-    assert inst.item[0].item[5].linkId == "SearchParameter.language"
+    assert inst.item[0].item[5].linkId == "AllergyIntolerance.language"
     assert inst.item[0].item[5].repeats is True
     assert inst.item[0].item[5].required is False
     assert inst.item[0].item[5].type == "group"
@@ -3093,9 +3118,9 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[6].item[0].linkId == "SearchParameter.text-flyover"
+    assert inst.item[0].item[6].item[0].linkId == "AllergyIntolerance.text-flyover"
     assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "SearchParameter.text"
+    assert inst.item[0].item[6].linkId == "AllergyIntolerance.text"
     assert inst.item[0].item[6].repeats is True
     assert inst.item[0].item[6].required is False
     assert (
@@ -3125,9 +3150,9 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[7].item[0].linkId == "SearchParameter.contained-flyover"
+    assert inst.item[0].item[7].item[0].linkId == "AllergyIntolerance.contained-flyover"
     assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "SearchParameter.contained"
+    assert inst.item[0].item[7].linkId == "AllergyIntolerance.contained"
     assert inst.item[0].item[7].repeats is True
     assert inst.item[0].item[7].required is False
     assert inst.item[0].item[7].text == "Contained, inline Resources"
@@ -3154,9 +3179,9 @@ def impl_questionnaire_7(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[8].item[0].linkId == "SearchParameter.extension-flyover"
+    assert inst.item[0].item[8].item[0].linkId == "AllergyIntolerance.extension-flyover"
     assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "SearchParameter.extension"
+    assert inst.item[0].item[8].linkId == "AllergyIntolerance.extension"
     assert inst.item[0].item[8].repeats is True
     assert inst.item[0].item[8].required is False
     assert inst.item[0].item[8].text == "Additional content defined by implementations"
@@ -3185,25 +3210,27 @@ def impl_questionnaire_7(inst):
     )
     assert (
         inst.item[0].item[9].item[0].linkId
-        == "SearchParameter.modifierExtension-flyover"
+        == "AllergyIntolerance.modifierExtension-flyover"
     )
     assert inst.item[0].item[9].item[0].type == "display"
-    assert inst.item[0].item[9].linkId == "SearchParameter.modifierExtension"
+    assert inst.item[0].item[9].linkId == "AllergyIntolerance.modifierExtension"
     assert inst.item[0].item[9].repeats is True
     assert inst.item[0].item[9].required is False
     assert inst.item[0].item[9].text == "Extensions that cannot be ignored"
     assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "SearchParameter"
+    assert inst.item[0].linkId == "AllergyIntolerance"
     assert inst.item[0].repeats is True
     assert inst.item[0].required is False
-    assert inst.item[0].text == "Search parameter for a resource"
+    assert inst.item[0].text == (
+        "Allergy or Intolerance (generally: Risk of adverse reaction " "to a substance)"
+    )
     assert inst.item[0].type == "group"
-    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
+    assert inst.publisher == "Health Level Seven International (Patient Care)"
     assert inst.status == "draft"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-SearchParameter1"}
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-AllergyIntolerance1"}
         ).valueUri
     )
     assert inst.version == "5.0.0"
@@ -3211,9 +3238,11 @@ def impl_questionnaire_7(inst):
 
 def test_questionnaire_7(base_settings):
     """No. 7 tests collection for Questionnaire.
-    Test File: searchparameter-questionnaire.json
+    Test File: allergyintolerance-questionnaire.json
     """
-    filename = base_settings["unittest_data_dir"] / "searchparameter-questionnaire.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "allergyintolerance-questionnaire.json"
+    )
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
 
@@ -3228,16 +3257,6 @@ def test_questionnaire_7(base_settings):
 
 
 def impl_questionnaire_8(inst):
-    assert inst.contained[0].id == "vs2"
-    assert inst.contained[1].id == "vs3"
-    assert inst.contained[2].id == "vs4"
-    assert inst.contained[3].id == "vs5"
-    assert inst.contained[4].id == "vs6"
-    assert inst.contained[5].id == "vs7"
-    assert inst.contained[6].id == "vs8"
-    assert inst.contained[7].id == "vs9"
-    assert inst.contained[8].id == "vs10"
-    assert inst.contained[9].id == "vs11"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
@@ -3245,7 +3264,7 @@ def impl_questionnaire_8(inst):
         ).valueDateTime
     )
     assert inst.experimental is False
-    assert inst.id == "qgen-ExplanationOfBenefit1"
+    assert inst.id == "qgen-Appointment1"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
@@ -3274,12 +3293,12 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[0].linkId == "ExplanationOfBenefit-flyover"
+    assert inst.item[0].item[0].linkId == "Appointment-flyover"
     assert inst.item[0].item[0].text == (
-        "This resource provides: the claim details; adjudication "
-        "details from the processing of a Claim; and optionally "
-        "account balance information, for informing the subscriber of"
-        " the benefits provided."
+        "A booking of a healthcare event among patient(s), "
+        "practitioner(s), related person(s) and/or device(s) for a "
+        "specific date/time. This may result in one or more "
+        "Encounter(s)."
     )
     assert inst.item[0].item[0].type == "display"
     assert (
@@ -3322,14 +3341,14 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[1].item[0].linkId == "ExplanationOfBenefit.id-flyover"
+    assert inst.item[0].item[1].item[0].linkId == "Appointment.id-flyover"
     assert inst.item[0].item[1].item[0].type == "display"
-    assert inst.item[0].item[1].item[1].linkId == "ExplanationOfBenefit.id.value"
+    assert inst.item[0].item[1].item[1].linkId == "Appointment.id.value"
     assert inst.item[0].item[1].item[1].repeats is False
     assert inst.item[0].item[1].item[1].required is False
     assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
     assert inst.item[0].item[1].item[1].type == "string"
-    assert inst.item[0].item[1].linkId == "ExplanationOfBenefit.id"
+    assert inst.item[0].item[1].linkId == "Appointment.id"
     assert inst.item[0].item[1].repeats is True
     assert inst.item[0].item[1].required is False
     assert inst.item[0].item[1].type == "group"
@@ -3364,7 +3383,7 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[2].item[0].linkId == "ExplanationOfBenefit.meta-flyover"
+    assert inst.item[0].item[2].item[0].linkId == "Appointment.meta-flyover"
     assert inst.item[0].item[2].item[0].text == (
         "The metadata about the resource. This is content that is "
         "maintained by the infrastructure. Changes to the content "
@@ -3372,7 +3391,7 @@ def impl_questionnaire_8(inst):
         "resource."
     )
     assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].linkId == "ExplanationOfBenefit.meta"
+    assert inst.item[0].item[2].linkId == "Appointment.meta"
     assert inst.item[0].item[2].repeats is True
     assert inst.item[0].item[2].required is False
     assert inst.item[0].item[2].text == "Metadata about the resource"
@@ -3417,15 +3436,9 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[3].item[0].linkId
-        == "ExplanationOfBenefit.implicitRules-flyover"
-    )
+    assert inst.item[0].item[3].item[0].linkId == "Appointment.implicitRules-flyover"
     assert inst.item[0].item[3].item[0].type == "display"
-    assert (
-        inst.item[0].item[3].item[1].linkId
-        == "ExplanationOfBenefit.implicitRules.value"
-    )
+    assert inst.item[0].item[3].item[1].linkId == "Appointment.implicitRules.value"
     assert inst.item[0].item[3].item[1].repeats is False
     assert inst.item[0].item[3].item[1].required is False
     assert (
@@ -3433,7 +3446,7 @@ def impl_questionnaire_8(inst):
         == "A set of rules under which this content was created"
     )
     assert inst.item[0].item[3].item[1].type == "string"
-    assert inst.item[0].item[3].linkId == "ExplanationOfBenefit.implicitRules"
+    assert inst.item[0].item[3].linkId == "Appointment.implicitRules"
     assert inst.item[0].item[3].repeats is True
     assert inst.item[0].item[3].required is False
     assert inst.item[0].item[3].type == "group"
@@ -3477,17 +3490,15 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[4].item[0].linkId == "ExplanationOfBenefit.language-flyover"
-    )
+    assert inst.item[0].item[4].item[0].linkId == "Appointment.language-flyover"
     assert inst.item[0].item[4].item[0].type == "display"
     assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[4].item[1].linkId == "ExplanationOfBenefit.language.value"
+    assert inst.item[0].item[4].item[1].linkId == "Appointment.language.value"
     assert inst.item[0].item[4].item[1].repeats is False
     assert inst.item[0].item[4].item[1].required is False
     assert inst.item[0].item[4].item[1].text == "language"
     assert inst.item[0].item[4].item[1].type == "coding"
-    assert inst.item[0].item[4].linkId == "ExplanationOfBenefit.language"
+    assert inst.item[0].item[4].linkId == "Appointment.language"
     assert inst.item[0].item[4].repeats is True
     assert inst.item[0].item[4].required is False
     assert inst.item[0].item[4].type == "group"
@@ -3522,9 +3533,9 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[5].item[0].linkId == "ExplanationOfBenefit.text-flyover"
+    assert inst.item[0].item[5].item[0].linkId == "Appointment.text-flyover"
     assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].linkId == "ExplanationOfBenefit.text"
+    assert inst.item[0].item[5].linkId == "Appointment.text"
     assert inst.item[0].item[5].repeats is True
     assert inst.item[0].item[5].required is False
     assert (
@@ -3554,11 +3565,9 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[6].item[0].linkId == "ExplanationOfBenefit.contained-flyover"
-    )
+    assert inst.item[0].item[6].item[0].linkId == "Appointment.contained-flyover"
     assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "ExplanationOfBenefit.contained"
+    assert inst.item[0].item[6].linkId == "Appointment.contained"
     assert inst.item[0].item[6].repeats is True
     assert inst.item[0].item[6].required is False
     assert inst.item[0].item[6].text == "Contained, inline Resources"
@@ -3585,11 +3594,9 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[7].item[0].linkId == "ExplanationOfBenefit.extension-flyover"
-    )
+    assert inst.item[0].item[7].item[0].linkId == "Appointment.extension-flyover"
     assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "ExplanationOfBenefit.extension"
+    assert inst.item[0].item[7].linkId == "Appointment.extension"
     assert inst.item[0].item[7].repeats is True
     assert inst.item[0].item[7].required is False
     assert inst.item[0].item[7].text == "Additional content defined by implementations"
@@ -3617,11 +3624,10 @@ def impl_questionnaire_8(inst):
         ).valueUri
     )
     assert (
-        inst.item[0].item[8].item[0].linkId
-        == "ExplanationOfBenefit.modifierExtension-flyover"
+        inst.item[0].item[8].item[0].linkId == "Appointment.modifierExtension-flyover"
     )
     assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "ExplanationOfBenefit.modifierExtension"
+    assert inst.item[0].item[8].linkId == "Appointment.modifierExtension"
     assert inst.item[0].item[8].repeats is True
     assert inst.item[0].item[8].required is False
     assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
@@ -3657,51 +3663,44 @@ def impl_questionnaire_8(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[9].item[0].linkId == "ExplanationOfBenefit.identifier-flyover"
-    )
-    assert (
-        inst.item[0].item[9].item[0].text
-        == "A unique identifier assigned to this explanation of benefit."
-    )
+    assert inst.item[0].item[9].item[0].linkId == "Appointment.identifier-flyover"
     assert inst.item[0].item[9].item[0].type == "display"
-    assert (
-        inst.item[0].item[9].item[1].linkId == "ExplanationOfBenefit.identifier.label"
-    )
+    assert inst.item[0].item[9].item[1].linkId == "Appointment.identifier.label"
     assert inst.item[0].item[9].item[1].repeats is False
     assert inst.item[0].item[9].item[1].required is False
     assert inst.item[0].item[9].item[1].text == "label:"
     assert inst.item[0].item[9].item[1].type == "string"
-    assert (
-        inst.item[0].item[9].item[2].linkId == "ExplanationOfBenefit.identifier.system"
-    )
+    assert inst.item[0].item[9].item[2].linkId == "Appointment.identifier.system"
     assert inst.item[0].item[9].item[2].repeats is False
     assert inst.item[0].item[9].item[2].required is False
     assert inst.item[0].item[9].item[2].text == "system:"
     assert inst.item[0].item[9].item[2].type == "string"
-    assert (
-        inst.item[0].item[9].item[3].linkId == "ExplanationOfBenefit.identifier.value"
-    )
+    assert inst.item[0].item[9].item[3].linkId == "Appointment.identifier.value"
     assert inst.item[0].item[9].item[3].repeats is False
     assert inst.item[0].item[9].item[3].required is False
     assert inst.item[0].item[9].item[3].text == "value:"
     assert inst.item[0].item[9].item[3].type == "string"
-    assert inst.item[0].item[9].linkId == "ExplanationOfBenefit.identifier"
+    assert inst.item[0].item[9].linkId == "Appointment.identifier"
     assert inst.item[0].item[9].repeats is True
     assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].text == "Business Identifier for the resource"
+    assert inst.item[0].item[9].text == "External Ids for this item"
     assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "ExplanationOfBenefit"
+    assert inst.item[0].linkId == "Appointment"
     assert inst.item[0].repeats is True
     assert inst.item[0].required is False
-    assert inst.item[0].text == "Explanation of Benefit resource"
+    assert inst.item[0].text == (
+        "A booking of a healthcare event among patient(s), "
+        "practitioner(s), related person(s) and/or device(s) for a "
+        "specific date/time. This may result in one or more "
+        "Encounter(s)"
+    )
     assert inst.item[0].type == "group"
-    assert inst.publisher == "Health Level Seven International (Financial Management)"
+    assert inst.publisher == "Health Level Seven International (Patient Administration)"
     assert inst.status == "draft"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-ExplanationOfBenefit1"}
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-Appointment1"}
         ).valueUri
     )
     assert inst.version == "5.0.0"
@@ -3709,11 +3708,9 @@ def impl_questionnaire_8(inst):
 
 def test_questionnaire_8(base_settings):
     """No. 8 tests collection for Questionnaire.
-    Test File: explanationofbenefit-questionnaire.json
+    Test File: appointment-questionnaire.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "explanationofbenefit-questionnaire.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "appointment-questionnaire.json"
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
 
@@ -3735,7 +3732,7 @@ def impl_questionnaire_9(inst):
         ).valueDateTime
     )
     assert inst.experimental is False
-    assert inst.id == "qgen-ImmunizationEvaluation1"
+    assert inst.id == "qgen-AppointmentResponse1"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
@@ -3764,11 +3761,10 @@ def impl_questionnaire_9(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[0].linkId == "ImmunizationEvaluation-flyover"
+    assert inst.item[0].item[0].linkId == "AppointmentResponse-flyover"
     assert inst.item[0].item[0].text == (
-        "Describes a comparison of an immunization event against "
-        "published recommendations to determine if the administration"
-        ' is "valid" in relation to those  recommendations.'
+        "A reply to an appointment request for a patient and/or "
+        "practitioner(s), such as a confirmation or rejection."
     )
     assert inst.item[0].item[0].type == "display"
     assert (
@@ -3811,14 +3807,14 @@ def impl_questionnaire_9(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[1].item[0].linkId == "ImmunizationEvaluation.id-flyover"
+    assert inst.item[0].item[1].item[0].linkId == "AppointmentResponse.id-flyover"
     assert inst.item[0].item[1].item[0].type == "display"
-    assert inst.item[0].item[1].item[1].linkId == "ImmunizationEvaluation.id.value"
+    assert inst.item[0].item[1].item[1].linkId == "AppointmentResponse.id.value"
     assert inst.item[0].item[1].item[1].repeats is False
     assert inst.item[0].item[1].item[1].required is False
     assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
     assert inst.item[0].item[1].item[1].type == "string"
-    assert inst.item[0].item[1].linkId == "ImmunizationEvaluation.id"
+    assert inst.item[0].item[1].linkId == "AppointmentResponse.id"
     assert inst.item[0].item[1].repeats is True
     assert inst.item[0].item[1].required is False
     assert inst.item[0].item[1].type == "group"
@@ -3853,7 +3849,7 @@ def impl_questionnaire_9(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[2].item[0].linkId == "ImmunizationEvaluation.meta-flyover"
+    assert inst.item[0].item[2].item[0].linkId == "AppointmentResponse.meta-flyover"
     assert inst.item[0].item[2].item[0].text == (
         "The metadata about the resource. This is content that is "
         "maintained by the infrastructure. Changes to the content "
@@ -3861,7 +3857,7 @@ def impl_questionnaire_9(inst):
         "resource."
     )
     assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].linkId == "ImmunizationEvaluation.meta"
+    assert inst.item[0].item[2].linkId == "AppointmentResponse.meta"
     assert inst.item[0].item[2].repeats is True
     assert inst.item[0].item[2].required is False
     assert inst.item[0].item[2].text == "Metadata about the resource"
@@ -3908,12 +3904,11 @@ def impl_questionnaire_9(inst):
     )
     assert (
         inst.item[0].item[3].item[0].linkId
-        == "ImmunizationEvaluation.implicitRules-flyover"
+        == "AppointmentResponse.implicitRules-flyover"
     )
     assert inst.item[0].item[3].item[0].type == "display"
     assert (
-        inst.item[0].item[3].item[1].linkId
-        == "ImmunizationEvaluation.implicitRules.value"
+        inst.item[0].item[3].item[1].linkId == "AppointmentResponse.implicitRules.value"
     )
     assert inst.item[0].item[3].item[1].repeats is False
     assert inst.item[0].item[3].item[1].required is False
@@ -3922,7 +3917,7 @@ def impl_questionnaire_9(inst):
         == "A set of rules under which this content was created"
     )
     assert inst.item[0].item[3].item[1].type == "string"
-    assert inst.item[0].item[3].linkId == "ImmunizationEvaluation.implicitRules"
+    assert inst.item[0].item[3].linkId == "AppointmentResponse.implicitRules"
     assert inst.item[0].item[3].repeats is True
     assert inst.item[0].item[3].required is False
     assert inst.item[0].item[3].type == "group"
@@ -3966,19 +3961,15 @@ def impl_questionnaire_9(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert (
-        inst.item[0].item[4].item[0].linkId == "ImmunizationEvaluation.language-flyover"
-    )
+    assert inst.item[0].item[4].item[0].linkId == "AppointmentResponse.language-flyover"
     assert inst.item[0].item[4].item[0].type == "display"
     assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
-    assert (
-        inst.item[0].item[4].item[1].linkId == "ImmunizationEvaluation.language.value"
-    )
+    assert inst.item[0].item[4].item[1].linkId == "AppointmentResponse.language.value"
     assert inst.item[0].item[4].item[1].repeats is False
     assert inst.item[0].item[4].item[1].required is False
     assert inst.item[0].item[4].item[1].text == "language"
     assert inst.item[0].item[4].item[1].type == "coding"
-    assert inst.item[0].item[4].linkId == "ImmunizationEvaluation.language"
+    assert inst.item[0].item[4].linkId == "AppointmentResponse.language"
     assert inst.item[0].item[4].repeats is True
     assert inst.item[0].item[4].required is False
     assert inst.item[0].item[4].type == "group"
@@ -4013,9 +4004,9 @@ def impl_questionnaire_9(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[5].item[0].linkId == "ImmunizationEvaluation.text-flyover"
+    assert inst.item[0].item[5].item[0].linkId == "AppointmentResponse.text-flyover"
     assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].linkId == "ImmunizationEvaluation.text"
+    assert inst.item[0].item[5].linkId == "AppointmentResponse.text"
     assert inst.item[0].item[5].repeats is True
     assert inst.item[0].item[5].required is False
     assert (
@@ -4046,11 +4037,10 @@ def impl_questionnaire_9(inst):
         ).valueUri
     )
     assert (
-        inst.item[0].item[6].item[0].linkId
-        == "ImmunizationEvaluation.contained-flyover"
+        inst.item[0].item[6].item[0].linkId == "AppointmentResponse.contained-flyover"
     )
     assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].linkId == "ImmunizationEvaluation.contained"
+    assert inst.item[0].item[6].linkId == "AppointmentResponse.contained"
     assert inst.item[0].item[6].repeats is True
     assert inst.item[0].item[6].required is False
     assert inst.item[0].item[6].text == "Contained, inline Resources"
@@ -4078,11 +4068,10 @@ def impl_questionnaire_9(inst):
         ).valueUri
     )
     assert (
-        inst.item[0].item[7].item[0].linkId
-        == "ImmunizationEvaluation.extension-flyover"
+        inst.item[0].item[7].item[0].linkId == "AppointmentResponse.extension-flyover"
     )
     assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].linkId == "ImmunizationEvaluation.extension"
+    assert inst.item[0].item[7].linkId == "AppointmentResponse.extension"
     assert inst.item[0].item[7].repeats is True
     assert inst.item[0].item[7].required is False
     assert inst.item[0].item[7].text == "Additional content defined by implementations"
@@ -4111,10 +4100,10 @@ def impl_questionnaire_9(inst):
     )
     assert (
         inst.item[0].item[8].item[0].linkId
-        == "ImmunizationEvaluation.modifierExtension-flyover"
+        == "AppointmentResponse.modifierExtension-flyover"
     )
     assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].linkId == "ImmunizationEvaluation.modifierExtension"
+    assert inst.item[0].item[8].linkId == "AppointmentResponse.modifierExtension"
     assert inst.item[0].item[8].repeats is True
     assert inst.item[0].item[8].required is False
     assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
@@ -4151,55 +4140,45 @@ def impl_questionnaire_9(inst):
         ).valueUri
     )
     assert (
-        inst.item[0].item[9].item[0].linkId
-        == "ImmunizationEvaluation.identifier-flyover"
-    )
-    assert inst.item[0].item[9].item[0].text == (
-        "A unique identifier assigned to this immunization evaluation" " record."
+        inst.item[0].item[9].item[0].linkId == "AppointmentResponse.identifier-flyover"
     )
     assert inst.item[0].item[9].item[0].type == "display"
-    assert (
-        inst.item[0].item[9].item[1].linkId == "ImmunizationEvaluation.identifier.label"
-    )
+    assert inst.item[0].item[9].item[1].linkId == "AppointmentResponse.identifier.label"
     assert inst.item[0].item[9].item[1].repeats is False
     assert inst.item[0].item[9].item[1].required is False
     assert inst.item[0].item[9].item[1].text == "label:"
     assert inst.item[0].item[9].item[1].type == "string"
     assert (
-        inst.item[0].item[9].item[2].linkId
-        == "ImmunizationEvaluation.identifier.system"
+        inst.item[0].item[9].item[2].linkId == "AppointmentResponse.identifier.system"
     )
     assert inst.item[0].item[9].item[2].repeats is False
     assert inst.item[0].item[9].item[2].required is False
     assert inst.item[0].item[9].item[2].text == "system:"
     assert inst.item[0].item[9].item[2].type == "string"
-    assert (
-        inst.item[0].item[9].item[3].linkId == "ImmunizationEvaluation.identifier.value"
-    )
+    assert inst.item[0].item[9].item[3].linkId == "AppointmentResponse.identifier.value"
     assert inst.item[0].item[9].item[3].repeats is False
     assert inst.item[0].item[9].item[3].required is False
     assert inst.item[0].item[9].item[3].text == "value:"
     assert inst.item[0].item[9].item[3].type == "string"
-    assert inst.item[0].item[9].linkId == "ImmunizationEvaluation.identifier"
+    assert inst.item[0].item[9].linkId == "AppointmentResponse.identifier"
     assert inst.item[0].item[9].repeats is True
     assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].text == "Business identifier"
+    assert inst.item[0].item[9].text == "External Ids for this item"
     assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "ImmunizationEvaluation"
+    assert inst.item[0].linkId == "AppointmentResponse"
     assert inst.item[0].repeats is True
     assert inst.item[0].required is False
-    assert inst.item[0].text == "Immunization evaluation information"
-    assert inst.item[0].type == "group"
-    assert inst.publisher == (
-        "Health Level Seven International (Public Health and " "Emergency Response)"
+    assert inst.item[0].text == (
+        "A reply to an appointment request for a patient and/or "
+        "practitioner(s), such as a confirmation or rejection"
     )
+    assert inst.item[0].type == "group"
+    assert inst.publisher == "Health Level Seven International (Patient Administration)"
     assert inst.status == "draft"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/Questionnaire/qgen-ImmunizationEvaluation1"
-            }
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-AppointmentResponse1"}
         ).valueUri
     )
     assert inst.version == "5.0.0"
@@ -4207,10 +4186,10 @@ def impl_questionnaire_9(inst):
 
 def test_questionnaire_9(base_settings):
     """No. 9 tests collection for Questionnaire.
-    Test File: immunizationevaluation-questionnaire.json
+    Test File: appointmentresponse-questionnaire.json
     """
     filename = (
-        base_settings["unittest_data_dir"] / "immunizationevaluation-questionnaire.json"
+        base_settings["unittest_data_dir"] / "appointmentresponse-questionnaire.json"
     )
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
@@ -4226,6 +4205,8 @@ def test_questionnaire_9(base_settings):
 
 
 def impl_questionnaire_10(inst):
+    assert inst.contained[0].id == "vs2"
+    assert inst.contained[1].id == "vs3"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
@@ -4233,7 +4214,7 @@ def impl_questionnaire_10(inst):
         ).valueDateTime
     )
     assert inst.experimental is False
-    assert inst.id == "qgen-document-bundle1"
+    assert inst.id == "qgen-ArtifactAssessment1"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
@@ -4262,8 +4243,12 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[0].linkId == "Bundle-flyover"
-    assert inst.item[0].item[0].text == "A container the resources of a FHIR document."
+    assert inst.item[0].item[0].linkId == "ArtifactAssessment-flyover"
+    assert inst.item[0].item[0].text == (
+        "This Resource provides one or more comments, classifiers or "
+        "ratings about a Resource and supports attribution and rights"
+        " management metadata for the added content."
+    )
     assert inst.item[0].item[0].type == "display"
     assert (
         inst.item[0].item[1].extension[0].url
@@ -4305,14 +4290,14 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[1].item[0].linkId == "Bundle.id-flyover"
+    assert inst.item[0].item[1].item[0].linkId == "ArtifactAssessment.id-flyover"
     assert inst.item[0].item[1].item[0].type == "display"
-    assert inst.item[0].item[1].item[1].linkId == "Bundle.id.value"
+    assert inst.item[0].item[1].item[1].linkId == "ArtifactAssessment.id.value"
     assert inst.item[0].item[1].item[1].repeats is False
     assert inst.item[0].item[1].item[1].required is False
     assert inst.item[0].item[1].item[1].text == "Logical id of this artifact"
     assert inst.item[0].item[1].item[1].type == "string"
-    assert inst.item[0].item[1].linkId == "Bundle.id"
+    assert inst.item[0].item[1].linkId == "ArtifactAssessment.id"
     assert inst.item[0].item[1].repeats is True
     assert inst.item[0].item[1].required is False
     assert inst.item[0].item[1].type == "group"
@@ -4347,7 +4332,7 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[2].item[0].linkId == "Bundle.meta-flyover"
+    assert inst.item[0].item[2].item[0].linkId == "ArtifactAssessment.meta-flyover"
     assert inst.item[0].item[2].item[0].text == (
         "The metadata about the resource. This is content that is "
         "maintained by the infrastructure. Changes to the content "
@@ -4355,7 +4340,7 @@ def impl_questionnaire_10(inst):
         "resource."
     )
     assert inst.item[0].item[2].item[0].type == "display"
-    assert inst.item[0].item[2].linkId == "Bundle.meta"
+    assert inst.item[0].item[2].linkId == "ArtifactAssessment.meta"
     assert inst.item[0].item[2].repeats is True
     assert inst.item[0].item[2].required is False
     assert inst.item[0].item[2].text == "Metadata about the resource"
@@ -4400,9 +4385,14 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[3].item[0].linkId == "Bundle.implicitRules-flyover"
+    assert (
+        inst.item[0].item[3].item[0].linkId
+        == "ArtifactAssessment.implicitRules-flyover"
+    )
     assert inst.item[0].item[3].item[0].type == "display"
-    assert inst.item[0].item[3].item[1].linkId == "Bundle.implicitRules.value"
+    assert (
+        inst.item[0].item[3].item[1].linkId == "ArtifactAssessment.implicitRules.value"
+    )
     assert inst.item[0].item[3].item[1].repeats is False
     assert inst.item[0].item[3].item[1].required is False
     assert (
@@ -4410,7 +4400,7 @@ def impl_questionnaire_10(inst):
         == "A set of rules under which this content was created"
     )
     assert inst.item[0].item[3].item[1].type == "string"
-    assert inst.item[0].item[3].linkId == "Bundle.implicitRules"
+    assert inst.item[0].item[3].linkId == "ArtifactAssessment.implicitRules"
     assert inst.item[0].item[3].repeats is True
     assert inst.item[0].item[3].required is False
     assert inst.item[0].item[3].type == "group"
@@ -4454,15 +4444,15 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[4].item[0].linkId == "Bundle.language-flyover"
+    assert inst.item[0].item[4].item[0].linkId == "ArtifactAssessment.language-flyover"
     assert inst.item[0].item[4].item[0].type == "display"
     assert inst.item[0].item[4].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[4].item[1].linkId == "Bundle.language.value"
+    assert inst.item[0].item[4].item[1].linkId == "ArtifactAssessment.language.value"
     assert inst.item[0].item[4].item[1].repeats is False
     assert inst.item[0].item[4].item[1].required is False
     assert inst.item[0].item[4].item[1].text == "language"
     assert inst.item[0].item[4].item[1].type == "coding"
-    assert inst.item[0].item[4].linkId == "Bundle.language"
+    assert inst.item[0].item[4].linkId == "ArtifactAssessment.language"
     assert inst.item[0].item[4].repeats is True
     assert inst.item[0].item[4].required is False
     assert inst.item[0].item[4].type == "group"
@@ -4470,29 +4460,11 @@ def impl_questionnaire_10(inst):
         inst.item[0].item[5].extension[0].url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[5].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
                 "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
             }
         ).valueUri
     )
-    assert inst.item[0].item[5].extension[1].valueInteger == 1
-    assert (
-        inst.item[0].item[5].extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[5].extension[2].valueString == "Identifier"
+    assert inst.item[0].item[5].extension[0].valueInteger == 1
     assert (
         inst.item[0].item[5].item[0].extension[0].url
         == ExternalValidatorModel.model_validate(
@@ -4515,55 +4487,16 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[5].item[0].linkId == "Bundle.identifier-flyover"
+    assert inst.item[0].item[5].item[0].linkId == "ArtifactAssessment.text-flyover"
     assert inst.item[0].item[5].item[0].type == "display"
-    assert inst.item[0].item[5].item[1].linkId == "Bundle.identifier.label"
-    assert inst.item[0].item[5].item[1].repeats is False
-    assert inst.item[0].item[5].item[1].required is False
-    assert inst.item[0].item[5].item[1].text == "label:"
-    assert inst.item[0].item[5].item[1].type == "string"
-    assert inst.item[0].item[5].item[2].linkId == "Bundle.identifier.system"
-    assert inst.item[0].item[5].item[2].repeats is False
-    assert inst.item[0].item[5].item[2].required is False
-    assert inst.item[0].item[5].item[2].text == "system:"
-    assert inst.item[0].item[5].item[2].type == "string"
-    assert inst.item[0].item[5].item[3].linkId == "Bundle.identifier.value"
-    assert inst.item[0].item[5].item[3].repeats is False
-    assert inst.item[0].item[5].item[3].required is False
-    assert inst.item[0].item[5].item[3].text == "value:"
-    assert inst.item[0].item[5].item[3].type == "string"
-    assert inst.item[0].item[5].linkId == "Bundle.identifier"
+    assert inst.item[0].item[5].linkId == "ArtifactAssessment.text"
     assert inst.item[0].item[5].repeats is True
-    assert inst.item[0].item[5].required is True
-    assert inst.item[0].item[5].text == "Persistent identifier for the bundle"
+    assert inst.item[0].item[5].required is False
+    assert (
+        inst.item[0].item[5].text
+        == "Text summary of the resource, for human interpretation"
+    )
     assert inst.item[0].item[5].type == "group"
-    assert (
-        inst.item[0].item[6].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[6].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[6].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[6].extension[1].valueInteger == 1
-    assert (
-        inst.item[0].item[6].extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[6].extension[2].valueString == "code"
     assert (
         inst.item[0].item[6].item[0].extension[0].url
         == ExternalValidatorModel.model_validate(
@@ -4586,45 +4519,13 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[6].item[0].linkId == "Bundle.type-flyover"
+    assert inst.item[0].item[6].item[0].linkId == "ArtifactAssessment.contained-flyover"
     assert inst.item[0].item[6].item[0].type == "display"
-    assert inst.item[0].item[6].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[6].item[1].linkId == "Bundle.type.value"
-    assert inst.item[0].item[6].item[1].repeats is False
-    assert inst.item[0].item[6].item[1].required is False
-    assert inst.item[0].item[6].item[1].text == "type"
-    assert inst.item[0].item[6].item[1].type == "coding"
-    assert inst.item[0].item[6].linkId == "Bundle.type"
+    assert inst.item[0].item[6].linkId == "ArtifactAssessment.contained"
     assert inst.item[0].item[6].repeats is True
-    assert inst.item[0].item[6].required is True
+    assert inst.item[0].item[6].required is False
+    assert inst.item[0].item[6].text == "Contained, inline Resources"
     assert inst.item[0].item[6].type == "group"
-    assert (
-        inst.item[0].item[7].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[7].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[7].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[7].extension[1].valueInteger == 1
-    assert (
-        inst.item[0].item[7].extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[7].extension[2].valueString == "instant"
     assert (
         inst.item[0].item[7].item[0].extension[0].url
         == ExternalValidatorModel.model_validate(
@@ -4647,35 +4548,13 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[7].item[0].linkId == "Bundle.timestamp-flyover"
+    assert inst.item[0].item[7].item[0].linkId == "ArtifactAssessment.extension-flyover"
     assert inst.item[0].item[7].item[0].type == "display"
-    assert inst.item[0].item[7].item[1].linkId == "Bundle.timestamp.value"
-    assert inst.item[0].item[7].item[1].repeats is False
-    assert inst.item[0].item[7].item[1].required is False
-    assert inst.item[0].item[7].item[1].text == "When the bundle was assembled"
-    assert inst.item[0].item[7].item[1].type == "dateTime"
-    assert inst.item[0].item[7].linkId == "Bundle.timestamp"
+    assert inst.item[0].item[7].linkId == "ArtifactAssessment.extension"
     assert inst.item[0].item[7].repeats is True
-    assert inst.item[0].item[7].required is True
+    assert inst.item[0].item[7].required is False
+    assert inst.item[0].item[7].text == "Additional content defined by implementations"
     assert inst.item[0].item[7].type == "group"
-    assert (
-        inst.item[0].item[8].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[8].extension[0].valueInteger == 0
-    assert (
-        inst.item[0].item[8].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[8].extension[1].valueString == "integer"
     assert (
         inst.item[0].item[8].item[0].extension[0].url
         == ExternalValidatorModel.model_validate(
@@ -4698,405 +4577,89 @@ def impl_questionnaire_10(inst):
             {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
         ).valueUri
     )
-    assert inst.item[0].item[8].item[0].linkId == "Bundle.total-flyover"
+    assert (
+        inst.item[0].item[8].item[0].linkId
+        == "ArtifactAssessment.modifierExtension-flyover"
+    )
     assert inst.item[0].item[8].item[0].type == "display"
-    assert inst.item[0].item[8].item[1].linkId == "Bundle.total.value"
-    assert inst.item[0].item[8].item[1].repeats is False
-    assert inst.item[0].item[8].item[1].required is False
-    assert inst.item[0].item[8].item[1].text == "If search, the total number of matches"
-    assert inst.item[0].item[8].item[1].type == "integer"
-    assert inst.item[0].item[8].linkId == "Bundle.total"
+    assert inst.item[0].item[8].linkId == "ArtifactAssessment.modifierExtension"
     assert inst.item[0].item[8].repeats is True
     assert inst.item[0].item[8].required is False
+    assert inst.item[0].item[8].text == "Extensions that cannot be ignored"
     assert inst.item[0].item[8].type == "group"
-    assert inst.item[0].item[9].item[0].linkId == "Bundle.link-display"
+    assert (
+        inst.item[0].item[9].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
+            }
+        ).valueUri
+    )
+    assert inst.item[0].item[9].extension[0].valueString == "Identifier"
+    assert (
+        inst.item[0].item[9].item[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].code
+        == "flyover"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].display
+        == "Fly-over"
+    )
+    assert (
+        inst.item[0].item[9].item[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
+        ).valueUri
+    )
+    assert (
+        inst.item[0].item[9].item[0].linkId == "ArtifactAssessment.identifier-flyover"
+    )
     assert inst.item[0].item[9].item[0].type == "display"
-    assert (
-        inst.item[0].item[9].item[1].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[1].extension[0].valueCodeableConcept.coding[0].code
-        == "flyover"
-    )
-    assert (
-        inst.item[0].item[9].item[1].extension[0].valueCodeableConcept.coding[0].display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0].item[9].item[1].extension[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[1].linkId == "Bundle.link-flyover"
-    assert (
-        inst.item[0].item[9].item[1].text
-        == "A series of links that provide context to this bundle."
-    )
-    assert inst.item[0].item[9].item[1].type == "display"
-    assert (
-        inst.item[0].item[9].item[2].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[2].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[9].item[2].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[2].extension[1].valueString == "string"
-    assert (
-        inst.item[0].item[9].item[2].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[2]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "flyover"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[2]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[2]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[2].item[0].linkId == "Bundle.link.id-flyover"
-    assert inst.item[0].item[9].item[2].item[0].text == (
-        "Unique id for the element within a resource (for internal "
-        "references). This may be any string value that does not "
-        "contain spaces."
-    )
-    assert inst.item[0].item[9].item[2].item[0].type == "display"
-    assert inst.item[0].item[9].item[2].item[1].linkId == "Bundle.link.id.value"
-    assert inst.item[0].item[9].item[2].item[1].repeats is False
-    assert inst.item[0].item[9].item[2].item[1].required is False
-    assert (
-        inst.item[0].item[9].item[2].item[1].text
-        == "Unique id for inter-element referencing"
-    )
-    assert inst.item[0].item[9].item[2].item[1].type == "string"
-    assert inst.item[0].item[9].item[2].linkId == "Bundle.link.id"
-    assert inst.item[0].item[9].item[2].repeats is True
+    assert inst.item[0].item[9].item[1].linkId == "ArtifactAssessment.identifier.label"
+    assert inst.item[0].item[9].item[1].repeats is False
+    assert inst.item[0].item[9].item[1].required is False
+    assert inst.item[0].item[9].item[1].text == "label:"
+    assert inst.item[0].item[9].item[1].type == "string"
+    assert inst.item[0].item[9].item[2].linkId == "ArtifactAssessment.identifier.system"
+    assert inst.item[0].item[9].item[2].repeats is False
     assert inst.item[0].item[9].item[2].required is False
-    assert inst.item[0].item[9].item[2].type == "group"
-    assert (
-        inst.item[0].item[9].item[3].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[3]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "flyover"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[3]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[3]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[3].item[0].linkId == "Bundle.link.extension-flyover"
-    )
-    assert inst.item[0].item[9].item[3].item[0].type == "display"
-    assert inst.item[0].item[9].item[3].linkId == "Bundle.link.extension"
-    assert inst.item[0].item[9].item[3].repeats is True
+    assert inst.item[0].item[9].item[2].text == "system:"
+    assert inst.item[0].item[9].item[2].type == "string"
+    assert inst.item[0].item[9].item[3].linkId == "ArtifactAssessment.identifier.value"
+    assert inst.item[0].item[9].item[3].repeats is False
     assert inst.item[0].item[9].item[3].required is False
-    assert (
-        inst.item[0].item[9].item[3].text
-        == "Additional content defined by implementations"
-    )
-    assert inst.item[0].item[9].item[3].type == "group"
-    assert (
-        inst.item[0].item[9].item[4].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[4]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "flyover"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[4]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[4]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert (
-        inst.item[0].item[9].item[4].item[0].linkId
-        == "Bundle.link.modifierExtension-flyover"
-    )
-    assert inst.item[0].item[9].item[4].item[0].type == "display"
-    assert inst.item[0].item[9].item[4].linkId == "Bundle.link.modifierExtension"
-    assert inst.item[0].item[9].item[4].repeats is True
-    assert inst.item[0].item[9].item[4].required is False
-    assert (
-        inst.item[0].item[9].item[4].text
-        == "Extensions that cannot be ignored even if unrecognized"
-    )
-    assert inst.item[0].item[9].item[4].type == "group"
-    assert (
-        inst.item[0].item[9].item[5].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[5].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[9].item[5].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[5].extension[1].valueInteger == 1
-    assert (
-        inst.item[0].item[9].item[5].extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[5].extension[2].valueString == "code"
-    assert (
-        inst.item[0].item[9].item[5].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[5]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "flyover"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[5]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[5]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[5].item[0].linkId == "Bundle.link.relation-flyover"
-    assert inst.item[0].item[9].item[5].item[0].type == "display"
-    assert inst.item[0].item[9].item[5].item[1].answerConstraint == "optionsOrType"
-    assert inst.item[0].item[9].item[5].item[1].linkId == "Bundle.link.relation.value"
-    assert inst.item[0].item[9].item[5].item[1].repeats is False
-    assert inst.item[0].item[9].item[5].item[1].required is False
-    assert inst.item[0].item[9].item[5].item[1].text == "relation"
-    assert inst.item[0].item[9].item[5].item[1].type == "coding"
-    assert inst.item[0].item[9].item[5].linkId == "Bundle.link.relation"
-    assert inst.item[0].item[9].item[5].repeats is True
-    assert inst.item[0].item[9].item[5].required is True
-    assert inst.item[0].item[9].item[5].type == "group"
-    assert (
-        inst.item[0].item[9].item[6].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-minOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[6].extension[0].valueInteger == 1
-    assert (
-        inst.item[0].item[9].item[6].extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-maxOccurs"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[6].extension[1].valueInteger == 1
-    assert (
-        inst.item[0].item[9].item[6].extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-fhirType"
-            }
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[6].extension[2].valueString == "uri"
-    assert (
-        inst.item[0].item[9].item[6].item[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[6]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "flyover"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[6]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Fly-over"
-    )
-    assert (
-        inst.item[0]
-        .item[9]
-        .item[6]
-        .item[0]
-        .extension[0]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/questionnaire-item-control"}
-        ).valueUri
-    )
-    assert inst.item[0].item[9].item[6].item[0].linkId == "Bundle.link.url-flyover"
-    assert (
-        inst.item[0].item[9].item[6].item[0].text
-        == "The reference details for the link."
-    )
-    assert inst.item[0].item[9].item[6].item[0].type == "display"
-    assert inst.item[0].item[9].item[6].item[1].linkId == "Bundle.link.url.value"
-    assert inst.item[0].item[9].item[6].item[1].repeats is False
-    assert inst.item[0].item[9].item[6].item[1].required is False
-    assert inst.item[0].item[9].item[6].item[1].text == "Reference details for the link"
-    assert inst.item[0].item[9].item[6].item[1].type == "string"
-    assert inst.item[0].item[9].item[6].linkId == "Bundle.link.url"
-    assert inst.item[0].item[9].item[6].repeats is True
-    assert inst.item[0].item[9].item[6].required is True
-    assert inst.item[0].item[9].item[6].type == "group"
-    assert inst.item[0].item[9].linkId == "Bundle.link"
+    assert inst.item[0].item[9].item[3].text == "value:"
+    assert inst.item[0].item[9].item[3].type == "string"
+    assert inst.item[0].item[9].linkId == "ArtifactAssessment.identifier"
     assert inst.item[0].item[9].repeats is True
     assert inst.item[0].item[9].required is False
-    assert inst.item[0].item[9].text == "Links related to this Bundle"
+    assert (
+        inst.item[0].item[9].text == "Additional identifier for the artifact assessment"
+    )
     assert inst.item[0].item[9].type == "group"
-    assert inst.item[0].linkId == "Bundle"
+    assert inst.item[0].linkId == "ArtifactAssessment"
     assert inst.item[0].repeats is True
     assert inst.item[0].required is False
-    assert inst.item[0].text == "Represents a FHIR document"
+    assert inst.item[0].text == (
+        "Adds metadata-supported comments, classifiers or ratings "
+        "related to a Resource"
+    )
     assert inst.item[0].type == "group"
-    assert inst.status == "active"
+    assert (
+        inst.publisher == "Health Level Seven International (Clinical Decision Support)"
+    )
+    assert inst.status == "draft"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-document-bundle1"}
+            {"valueUri": "http://hl7.org/fhir/Questionnaire/qgen-ArtifactAssessment1"}
         ).valueUri
     )
     assert inst.version == "5.0.0"
@@ -5104,9 +4667,11 @@ def impl_questionnaire_10(inst):
 
 def test_questionnaire_10(base_settings):
     """No. 10 tests collection for Questionnaire.
-    Test File: document-bundle-questionnaire.json
+    Test File: artifactassessment-questionnaire.json
     """
-    filename = base_settings["unittest_data_dir"] / "document-bundle-questionnaire.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "artifactassessment-questionnaire.json"
+    )
     inst = questionnaire.Questionnaire.model_validate_json(filename.read_bytes())
     assert "Questionnaire" == inst.get_resource_type()
 

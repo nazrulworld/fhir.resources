@@ -7,12 +7,12 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import operationdefinition
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_operationdefinition_1(inst):
     assert inst.affectsState is False
-    assert inst.code == "data-requirements"
+    assert inst.code == "apply"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -24,9 +24,7 @@ def impl_operationdefinition_1(inst):
         ).valueDateTime
     )
     assert inst.description == (
-        "The data-requirements operation aggregates and returns the "
-        "parameters and data requirements for the measure and all its"
-        " dependencies as a single module definition"
+        "The apply operation applies a definition in a specific " "context"
     )
     assert inst.experimental is False
     assert (
@@ -47,48 +45,101 @@ def impl_operationdefinition_1(inst):
         ).valueUri
     )
     assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Measure-data-requirements"
+    assert inst.id == "ActivityDefinition-apply"
     assert inst.instance is True
     assert inst.kind == "operation"
-    assert inst.name == "DataRequirements"
+    assert inst.name == "Apply"
+    assert inst.parameter[0].documentation == (
+        "The activity definition to apply. If the operation is "
+        "invoked on an instance, this parameter is not allowed. If "
+        "the operation is invoked at the type level, this parameter "
+        "is required"
+    )
     assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "periodStart"
-    assert inst.parameter[0].type == "date"
+    assert inst.parameter[0].min == 0
+    assert inst.parameter[0].name == "activityDefinition"
+    assert inst.parameter[0].type == "ActivityDefinition"
     assert inst.parameter[0].use == "in"
-    assert inst.parameter[1].documentation == (
-        "The end of the measurement period. The period will end at "
-        "the end of the period implied by the supplied timestamp. "
-        "E.g. a value of 2014 would set the period end to be "
-        "2014-12-31T23:59:59 inclusive"
-    )
-    assert inst.parameter[1].max == "1"
+    assert inst.parameter[1].max == "*"
     assert inst.parameter[1].min == 1
-    assert inst.parameter[1].name == "periodEnd"
-    assert inst.parameter[1].type == "date"
+    assert inst.parameter[1].name == "subject"
+    assert inst.parameter[1].searchType == "reference"
+    assert inst.parameter[1].type == "string"
     assert inst.parameter[1].use == "in"
-    assert inst.parameter[2].documentation == (
-        "The result of the requirements gathering is a module-"
-        "definition Library that describes the aggregate parameters, "
-        "data requirements, and dependencies of the measure"
-    )
+    assert inst.parameter[2].documentation == "The encounter in context, if any"
     assert inst.parameter[2].max == "1"
-    assert inst.parameter[2].min == 1
-    assert inst.parameter[2].name == "return"
-    assert inst.parameter[2].type == "Library"
-    assert inst.parameter[2].use == "out"
+    assert inst.parameter[2].min == 0
+    assert inst.parameter[2].name == "encounter"
+    assert inst.parameter[2].searchType == "reference"
+    assert inst.parameter[2].type == "string"
+    assert inst.parameter[2].use == "in"
+    assert inst.parameter[3].documentation == "The practitioner in context"
+    assert inst.parameter[3].max == "1"
+    assert inst.parameter[3].min == 0
+    assert inst.parameter[3].name == "practitioner"
+    assert inst.parameter[3].searchType == "reference"
+    assert inst.parameter[3].type == "string"
+    assert inst.parameter[3].use == "in"
+    assert inst.parameter[4].documentation == "The organization in context"
+    assert inst.parameter[4].max == "1"
+    assert inst.parameter[4].min == 0
+    assert inst.parameter[4].name == "organization"
+    assert inst.parameter[4].searchType == "reference"
+    assert inst.parameter[4].type == "string"
+    assert inst.parameter[4].use == "in"
+    assert inst.parameter[5].documentation == (
+        "The type of user initiating the request, e.g. patient, "
+        "healthcare provider, or specific type of healthcare provider"
+        " (physician, nurse, etc.)"
+    )
+    assert inst.parameter[5].max == "1"
+    assert inst.parameter[5].min == 0
+    assert inst.parameter[5].name == "userType"
+    assert inst.parameter[5].type == "CodeableConcept"
+    assert inst.parameter[5].use == "in"
+    assert (
+        inst.parameter[6].documentation
+        == "Preferred language of the person using the system"
+    )
+    assert inst.parameter[6].max == "1"
+    assert inst.parameter[6].min == 0
+    assert inst.parameter[6].name == "userLanguage"
+    assert inst.parameter[6].type == "CodeableConcept"
+    assert inst.parameter[6].use == "in"
+    assert inst.parameter[7].max == "1"
+    assert inst.parameter[7].min == 0
+    assert inst.parameter[7].name == "userTaskContext"
+    assert inst.parameter[7].type == "CodeableConcept"
+    assert inst.parameter[7].use == "in"
+    assert inst.parameter[8].documentation == (
+        "The current setting of the request (inpatient, outpatient, " "etc.)"
+    )
+    assert inst.parameter[8].max == "1"
+    assert inst.parameter[8].min == 0
+    assert inst.parameter[8].name == "setting"
+    assert inst.parameter[8].type == "CodeableConcept"
+    assert inst.parameter[8].use == "in"
+    assert (
+        inst.parameter[9].documentation
+        == "Additional detail about the setting of the request, if any"
+    )
+    assert inst.parameter[9].max == "1"
+    assert inst.parameter[9].min == 0
+    assert inst.parameter[9].name == "settingContext"
+    assert inst.parameter[9].type == "CodeableConcept"
+    assert inst.parameter[9].use == "in"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Measure"
+    assert inst.resource[0] == "ActivityDefinition"
     assert inst.status == "draft"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Data Requirements"
-    assert inst.type is False
+    assert inst.title == "Apply"
+    assert inst.type is True
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/OperationDefinition/Measure-data-requirements"
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/ActivityDefinition-apply"
             }
         ).valueUri
     )
@@ -97,10 +148,10 @@ def impl_operationdefinition_1(inst):
 
 def test_operationdefinition_1(base_settings):
     """No. 1 tests collection for OperationDefinition.
-    Test File: operation-measure-data-requirements.json
+    Test File: operation-activitydefinition-apply.json
     """
     filename = (
-        base_settings["unittest_data_dir"] / "operation-measure-data-requirements.json"
+        base_settings["unittest_data_dir"] / "operation-activitydefinition-apply.json"
     )
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
@@ -119,7 +170,7 @@ def test_operationdefinition_1(base_settings):
 
 def impl_operationdefinition_2(inst):
     assert inst.affectsState is False
-    assert inst.code == "translate"
+    assert inst.code == "data-requirements"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -129,6 +180,12 @@ def impl_operationdefinition_2(inst):
         == ExternalValidatorModel.model_validate(
             {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
+    )
+    assert inst.description == (
+        "The data-requirements operation aggregates and returns the "
+        "parameters and data requirements for the activity definition"
+        " and all its dependencies as a single module definition "
+        "library"
     )
     assert inst.experimental is False
     assert (
@@ -149,93 +206,34 @@ def impl_operationdefinition_2(inst):
         ).valueUri
     )
     assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "ConceptMap-translate"
+    assert inst.id == "ActivityDefinition-data-requirements"
     assert inst.instance is True
     assert inst.kind == "operation"
-    assert inst.name == "Translate"
+    assert inst.name == "DataRequirements"
+    assert inst.parameter[0].documentation == (
+        "The result of the requirements gathering represented as a "
+        "module-definition Library that describes the aggregate "
+        "parameters, data requirements, and dependencies of the "
+        "activity definition"
+    )
     assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 0
-    assert inst.parameter[0].name == "url"
-    assert inst.parameter[0].type == "uri"
-    assert inst.parameter[0].use == "in"
-    assert inst.parameter[1].documentation == (
-        "The concept map is provided directly as part of the request."
-        " Servers may choose not to accept concept maps in this "
-        "fashion."
-    )
-    assert inst.parameter[1].max == "1"
-    assert inst.parameter[1].min == 0
-    assert inst.parameter[1].name == "conceptMap"
-    assert inst.parameter[1].type == "ConceptMap"
-    assert inst.parameter[1].use == "in"
-    assert inst.parameter[2].max == "1"
-    assert inst.parameter[2].min == 0
-    assert inst.parameter[2].name == "conceptMapVersion"
-    assert inst.parameter[2].type == "string"
-    assert inst.parameter[2].use == "in"
-    assert inst.parameter[3].documentation == (
-        "The code that is to be translated. If a code is provided, a "
-        "system must be provided"
-    )
-    assert inst.parameter[3].max == "1"
-    assert inst.parameter[3].min == 0
-    assert inst.parameter[3].name == "code"
-    assert inst.parameter[3].type == "code"
-    assert inst.parameter[3].use == "in"
-    assert (
-        inst.parameter[4].documentation
-        == "The system for the code that is to be translated"
-    )
-    assert inst.parameter[4].max == "1"
-    assert inst.parameter[4].min == 0
-    assert inst.parameter[4].name == "system"
-    assert inst.parameter[4].type == "uri"
-    assert inst.parameter[4].use == "in"
-    assert inst.parameter[5].documentation == (
-        "The version of the system, if one was provided in the source" " data"
-    )
-    assert inst.parameter[5].max == "1"
-    assert inst.parameter[5].min == 0
-    assert inst.parameter[5].name == "version"
-    assert inst.parameter[5].type == "string"
-    assert inst.parameter[5].use == "in"
-    assert inst.parameter[6].max == "1"
-    assert inst.parameter[6].min == 0
-    assert inst.parameter[6].name == "source"
-    assert inst.parameter[6].type == "uri"
-    assert inst.parameter[6].use == "in"
-    assert inst.parameter[7].documentation == "A coding to translate"
-    assert inst.parameter[7].max == "1"
-    assert inst.parameter[7].min == 0
-    assert inst.parameter[7].name == "coding"
-    assert inst.parameter[7].type == "Coding"
-    assert inst.parameter[7].use == "in"
-    assert inst.parameter[8].documentation == (
-        "A full codeableConcept to validate. The server can translate"
-        " any of the coding values (e.g. existing translations) as it"
-        " chooses"
-    )
-    assert inst.parameter[8].max == "1"
-    assert inst.parameter[8].min == 0
-    assert inst.parameter[8].name == "codeableConcept"
-    assert inst.parameter[8].type == "CodeableConcept"
-    assert inst.parameter[8].use == "in"
-    assert inst.parameter[9].max == "1"
-    assert inst.parameter[9].min == 0
-    assert inst.parameter[9].name == "target"
-    assert inst.parameter[9].type == "uri"
-    assert inst.parameter[9].use == "in"
+    assert inst.parameter[0].min == 1
+    assert inst.parameter[0].name == "return"
+    assert inst.parameter[0].type == "Library"
+    assert inst.parameter[0].use == "out"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "ConceptMap"
+    assert inst.resource[0] == "ActivityDefinition"
     assert inst.status == "draft"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Concept Translation"
-    assert inst.type is True
+    assert inst.title == "Data Requirements"
+    assert inst.type is False
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/ConceptMap-translate"}
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/ActivityDefinition-data-requirements"
+            }
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -243,10 +241,11 @@ def impl_operationdefinition_2(inst):
 
 def test_operationdefinition_2(base_settings):
     """No. 2 tests collection for OperationDefinition.
-    Test File: operation-conceptmap-translate.json
+    Test File: operation-activitydefinition-data-requirements.json
     """
     filename = (
-        base_settings["unittest_data_dir"] / "operation-conceptmap-translate.json"
+        base_settings["unittest_data_dir"]
+        / "operation-activitydefinition-data-requirements.json"
     )
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
@@ -265,7 +264,7 @@ def test_operationdefinition_2(base_settings):
 
 def impl_operationdefinition_3(inst):
     assert inst.affectsState is False
-    assert inst.code == "expand"
+    assert inst.code == "conforms"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -294,91 +293,74 @@ def impl_operationdefinition_3(inst):
             }
         ).valueUri
     )
-    assert inst.extension[1].valueCode == "normative"
-    assert inst.id == "ValueSet-expand"
-    assert inst.instance is True
+    assert inst.extension[1].valueCode == "trial-use"
+    assert inst.id == "CapabilityStatement-conforms"
+    assert inst.instance is False
     assert inst.kind == "operation"
-    assert inst.name == "Expand"
+    assert inst.name == "Conforms"
     assert inst.parameter[0].documentation == (
-        "A canonical reference to a value set. The server must know "
-        "the value set (e.g. it is defined explicitly in the server's"
-        " value sets, or it is defined implicitly by some code system"
-        " known to the server"
+        "A canonical reference to the left-hand system's capability " "statement"
     )
     assert inst.parameter[0].max == "1"
     assert inst.parameter[0].min == 0
-    assert inst.parameter[0].name == "url"
-    assert inst.parameter[0].type == "uri"
+    assert inst.parameter[0].name == "left"
+    assert inst.parameter[0].type == "canonical"
     assert inst.parameter[0].use == "in"
     assert inst.parameter[1].documentation == (
-        "The value set is provided directly as part of the request. "
-        "Servers may choose not to accept value sets in this fashion"
+        "A canonical reference to the right-hand system's capability " "statement"
     )
     assert inst.parameter[1].max == "1"
     assert inst.parameter[1].min == 0
-    assert inst.parameter[1].name == "valueSet"
-    assert inst.parameter[1].type == "ValueSet"
+    assert inst.parameter[1].name == "right"
+    assert inst.parameter[1].type == "canonical"
     assert inst.parameter[1].use == "in"
+    assert inst.parameter[2].documentation == (
+        "What kind of comparison to perform - server to server, or "
+        "client to server (use the codes 'server/server' or "
+        "'client/server')"
+    )
     assert inst.parameter[2].max == "1"
     assert inst.parameter[2].min == 0
-    assert inst.parameter[2].name == "valueSetVersion"
-    assert inst.parameter[2].type == "string"
+    assert inst.parameter[2].name == "mode"
+    assert inst.parameter[2].type == "code"
     assert inst.parameter[2].use == "in"
+    assert inst.parameter[3].documentation == "Outcome of the CapabilityStatement test"
     assert inst.parameter[3].max == "1"
-    assert inst.parameter[3].min == 0
-    assert inst.parameter[3].name == "context"
-    assert inst.parameter[3].type == "uri"
-    assert inst.parameter[3].use == "in"
+    assert inst.parameter[3].min == 1
+    assert inst.parameter[3].name == "issues"
+    assert inst.parameter[3].type == "OperationOutcome"
+    assert inst.parameter[3].use == "out"
+    assert inst.parameter[4].documentation == (
+        "The intersection of the functionality described by the "
+        "CapabilityStatement resources"
+    )
     assert inst.parameter[4].max == "1"
     assert inst.parameter[4].min == 0
-    assert inst.parameter[4].name == "contextDirection"
-    assert inst.parameter[4].type == "code"
-    assert inst.parameter[4].use == "in"
+    assert inst.parameter[4].name == "union"
+    assert inst.parameter[4].type == "CapabilityStatement"
+    assert inst.parameter[4].use == "out"
+    assert inst.parameter[5].documentation == (
+        "The union of the functionality described by the "
+        "CapabilityStatement resources"
+    )
     assert inst.parameter[5].max == "1"
     assert inst.parameter[5].min == 0
-    assert inst.parameter[5].name == "filter"
-    assert inst.parameter[5].type == "string"
-    assert inst.parameter[5].use == "in"
-    assert inst.parameter[6].max == "1"
-    assert inst.parameter[6].min == 0
-    assert inst.parameter[6].name == "date"
-    assert inst.parameter[6].type == "dateTime"
-    assert inst.parameter[6].use == "in"
-    assert inst.parameter[7].documentation == (
-        "Paging support - where to start if a subset is desired "
-        "(default = 0). Offset is number of records (not number of "
-        "pages)"
-    )
-    assert inst.parameter[7].max == "1"
-    assert inst.parameter[7].min == 0
-    assert inst.parameter[7].name == "offset"
-    assert inst.parameter[7].type == "integer"
-    assert inst.parameter[7].use == "in"
-    assert inst.parameter[8].max == "1"
-    assert inst.parameter[8].min == 0
-    assert inst.parameter[8].name == "count"
-    assert inst.parameter[8].type == "integer"
-    assert inst.parameter[8].use == "in"
-    assert inst.parameter[9].documentation == (
-        "Controls whether concept designations are to be included or "
-        "excluded in value set expansions"
-    )
-    assert inst.parameter[9].max == "1"
-    assert inst.parameter[9].min == 0
-    assert inst.parameter[9].name == "includeDesignations"
-    assert inst.parameter[9].type == "boolean"
-    assert inst.parameter[9].use == "in"
+    assert inst.parameter[5].name == "intersection"
+    assert inst.parameter[5].type == "CapabilityStatement"
+    assert inst.parameter[5].use == "out"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "ValueSet"
-    assert inst.status == "active"
+    assert inst.resource[0] == "CapabilityStatement"
+    assert inst.status == "draft"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Value Set Expansion"
+    assert inst.title == "Test if a server implements a client's required operations"
     assert inst.type is True
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/ValueSet-expand"}
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/CapabilityStatement-conforms"
+            }
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -386,9 +368,12 @@ def impl_operationdefinition_3(inst):
 
 def test_operationdefinition_3(base_settings):
     """No. 3 tests collection for OperationDefinition.
-    Test File: operation-valueset-expand.json
+    Test File: operation-capabilitystatement-conforms.json
     """
-    filename = base_settings["unittest_data_dir"] / "operation-valueset-expand.json"
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "operation-capabilitystatement-conforms.json"
+    )
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
     )
@@ -405,8 +390,8 @@ def test_operationdefinition_3(base_settings):
 
 
 def impl_operationdefinition_4(inst):
-    assert inst.affectsState is True
-    assert inst.code == "meta-add"
+    assert inst.affectsState is False
+    assert inst.code == "implements"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -417,10 +402,6 @@ def impl_operationdefinition_4(inst):
             {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        "This operation takes a meta, and adds the profiles, tags, "
-        "and security labels found in it to the nominated resource"
-    )
     assert inst.experimental is False
     assert (
         inst.extension[0].url
@@ -430,7 +411,7 @@ def impl_operationdefinition_4(inst):
             }
         ).valueUri
     )
-    assert inst.extension[0].valueInteger == 3
+    assert inst.extension[0].valueInteger == 5
     assert (
         inst.extension[1].url
         == ExternalValidatorModel.model_validate(
@@ -440,32 +421,58 @@ def impl_operationdefinition_4(inst):
         ).valueUri
     )
     assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Resource-meta-add"
+    assert inst.id == "CapabilityStatement-implements"
     assert inst.instance is True
     assert inst.kind == "operation"
-    assert inst.name == "MetaAdd"
+    assert inst.name == "Implements"
+    assert inst.parameter[0].documentation == (
+        "A canonical reference to the server capability statement - "
+        "use this if the implements is not invoked on an instance (or"
+        " on the /metadata end-point)"
+    )
     assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "meta"
-    assert inst.parameter[0].type == "Meta"
+    assert inst.parameter[0].min == 0
+    assert inst.parameter[0].name == "server"
+    assert inst.parameter[0].type == "canonical"
     assert inst.parameter[0].use == "in"
-    assert inst.parameter[1].documentation == "Resulting meta for the resource"
+    assert inst.parameter[1].documentation == (
+        "A canonical reference to the client capability statement - "
+        "use this if the implements is not invoked on an instance (or"
+        " on the /metadata end-point)"
+    )
     assert inst.parameter[1].max == "1"
-    assert inst.parameter[1].min == 1
-    assert inst.parameter[1].name == "return"
-    assert inst.parameter[1].type == "Meta"
-    assert inst.parameter[1].use == "out"
+    assert inst.parameter[1].min == 0
+    assert inst.parameter[1].name == "client"
+    assert inst.parameter[1].type == "canonical"
+    assert inst.parameter[1].use == "in"
+    assert (
+        inst.parameter[2].documentation
+        == "The client capability statement, provided inline"
+    )
+    assert inst.parameter[2].max == "1"
+    assert inst.parameter[2].min == 0
+    assert inst.parameter[2].name == "resource"
+    assert inst.parameter[2].type == "CapabilityStatement"
+    assert inst.parameter[2].use == "in"
+    assert inst.parameter[3].documentation == "Outcome of the CapabilityStatement test"
+    assert inst.parameter[3].max == "1"
+    assert inst.parameter[3].min == 1
+    assert inst.parameter[3].name == "return"
+    assert inst.parameter[3].type == "OperationOutcome"
+    assert inst.parameter[3].use == "out"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Resource"
+    assert inst.resource[0] == "CapabilityStatement"
     assert inst.status == "draft"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Add profiles, tags, and security labels to a resource"
-    assert inst.type is False
+    assert inst.title == "Test if a server implements a client's required operations"
+    assert inst.type is True
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Resource-meta-add"}
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/CapabilityStatement-implements"
+            }
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -473,9 +480,12 @@ def impl_operationdefinition_4(inst):
 
 def test_operationdefinition_4(base_settings):
     """No. 4 tests collection for OperationDefinition.
-    Test File: operation-resource-meta-add.json
+    Test File: operation-capabilitystatement-implements.json
     """
-    filename = base_settings["unittest_data_dir"] / "operation-resource-meta-add.json"
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "operation-capabilitystatement-implements.json"
+    )
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
     )
@@ -493,7 +503,319 @@ def test_operationdefinition_4(base_settings):
 
 def impl_operationdefinition_5(inst):
     assert inst.affectsState is False
-    assert inst.code == "everything"
+    assert inst.code == "subset"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
+        ).valueDateTime
+    )
+    assert inst.description == (
+        "This operation asks the server to return a subset of the "
+        "CapabilityStatement resource - just the REST parts that "
+        "relate to a set of nominated resources - the resources that "
+        "the client is interested in"
+    )
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueInteger == 5
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert inst.id == "CapabilityStatement-subset"
+    assert inst.instance is True
+    assert inst.kind == "operation"
+    assert inst.name == "Subset"
+    assert inst.parameter[0].documentation == (
+        "The canonical URL - use this if the subset is not invoked on"
+        " an instance (or on the /metadata end-point)"
+    )
+    assert inst.parameter[0].max == "1"
+    assert inst.parameter[0].min == 0
+    assert inst.parameter[0].name == "server"
+    assert inst.parameter[0].type == "uri"
+    assert inst.parameter[0].use == "in"
+    assert inst.parameter[1].documentation == (
+        "A resource that the client would like to include in the " "return"
+    )
+    assert inst.parameter[1].max == "*"
+    assert inst.parameter[1].min == 1
+    assert inst.parameter[1].name == "resource"
+    assert inst.parameter[1].type == "code"
+    assert inst.parameter[1].use == "in"
+    assert inst.parameter[2].documentation == (
+        "The subsetted CapabilityStatement resource that is returned."
+        " This should be tagged with the SUBSETTED code"
+    )
+    assert inst.parameter[2].max == "1"
+    assert inst.parameter[2].min == 1
+    assert inst.parameter[2].name == "return"
+    assert inst.parameter[2].type == "CapabilityStatement"
+    assert inst.parameter[2].use == "out"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.resource[0] == "CapabilityStatement"
+    assert inst.status == "draft"
+    assert inst.system is False
+    assert inst.text.status == "extensions"
+    assert inst.title == "Fetch a subset of the CapabilityStatement resource"
+    assert inst.type is True
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/CapabilityStatement-subset"
+            }
+        ).valueUri
+    )
+    assert inst.version == "4.3.0"
+
+
+def test_operationdefinition_5(base_settings):
+    """No. 5 tests collection for OperationDefinition.
+    Test File: operation-capabilitystatement-subset.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "operation-capabilitystatement-subset.json"
+    )
+    inst = operationdefinition.OperationDefinition.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "OperationDefinition" == inst.get_resource_type()
+
+    impl_operationdefinition_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "OperationDefinition" == data["resourceType"]
+
+    inst2 = operationdefinition.OperationDefinition(**data)
+    impl_operationdefinition_5(inst2)
+
+
+def impl_operationdefinition_6(inst):
+    assert inst.affectsState is False
+    assert inst.code == "versions"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueInteger == 5
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert inst.id == "CapabilityStatement-versions"
+    assert inst.instance is False
+    assert inst.kind == "operation"
+    assert inst.name == "Versions"
+    assert inst.parameter[0].documentation == (
+        "A version supported by the server. Use the major.minor " "version like 3.0"
+    )
+    assert inst.parameter[0].max == "*"
+    assert inst.parameter[0].min == 1
+    assert inst.parameter[0].name == "version"
+    assert inst.parameter[0].type == "code"
+    assert inst.parameter[0].use == "out"
+    assert inst.parameter[1].documentation == (
+        "The default version for the server. Use the major.minor " "version like 3.0"
+    )
+    assert inst.parameter[1].max == "1"
+    assert inst.parameter[1].min == 1
+    assert inst.parameter[1].name == "default"
+    assert inst.parameter[1].type == "code"
+    assert inst.parameter[1].use == "out"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.resource[0] == "CapabilityStatement"
+    assert inst.status == "draft"
+    assert inst.system is True
+    assert inst.text.status == "extensions"
+    assert inst.title == "Discover what versions a server supports"
+    assert inst.type is False
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/CapabilityStatement-versions"
+            }
+        ).valueUri
+    )
+    assert inst.version == "4.3.0"
+
+
+def test_operationdefinition_6(base_settings):
+    """No. 6 tests collection for OperationDefinition.
+    Test File: operation-capabilitystatement-versions.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "operation-capabilitystatement-versions.json"
+    )
+    inst = operationdefinition.OperationDefinition.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "OperationDefinition" == inst.get_resource_type()
+
+    impl_operationdefinition_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "OperationDefinition" == data["resourceType"]
+
+    inst2 = operationdefinition.OperationDefinition(**data)
+    impl_operationdefinition_6(inst2)
+
+
+def impl_operationdefinition_7(inst):
+    assert inst.affectsState is True
+    assert inst.code == "apply"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
+        ).valueDateTime
+    )
+    assert inst.description == (
+        "The apply operation applies a definition in a specific " "context"
+    )
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueInteger == 0
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert inst.id == "ChargeItemDefinition-apply"
+    assert inst.instance is True
+    assert inst.kind == "operation"
+    assert inst.name == "Apply"
+    assert (
+        inst.parameter[0].documentation
+        == "The ChargeItem on which the definition is to ba applies"
+    )
+    assert inst.parameter[0].max == "1"
+    assert inst.parameter[0].min == 1
+    assert inst.parameter[0].name == "chargeItem"
+    assert (
+        inst.parameter[0].targetProfile[0]
+        == "http://hl7.org/fhir/StructureDefinition/ChargeItem"
+    )
+    assert inst.parameter[0].type == "Reference"
+    assert inst.parameter[0].use == "in"
+    assert inst.parameter[1].documentation == "The account in context, if any"
+    assert inst.parameter[1].max == "1"
+    assert inst.parameter[1].min == 0
+    assert inst.parameter[1].name == "account"
+    assert (
+        inst.parameter[1].targetProfile[0]
+        == "http://hl7.org/fhir/StructureDefinition/Account"
+    )
+    assert inst.parameter[1].type == "Reference"
+    assert inst.parameter[1].use == "in"
+    assert (
+        inst.parameter[2].documentation
+        == "The resource that is the result of applying the definition"
+    )
+    assert inst.parameter[2].max == "1"
+    assert inst.parameter[2].min == 1
+    assert inst.parameter[2].name == "return"
+    assert inst.parameter[2].type == "Any"
+    assert inst.parameter[2].use == "out"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.resource[0] == "ChargeItemDefinition"
+    assert inst.status == "draft"
+    assert inst.system is False
+    assert inst.text.status == "extensions"
+    assert inst.title == "Apply"
+    assert inst.type is False
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/ChargeItemDefinition-apply"
+            }
+        ).valueUri
+    )
+    assert inst.version == "4.3.0"
+
+
+def test_operationdefinition_7(base_settings):
+    """No. 7 tests collection for OperationDefinition.
+    Test File: operation-chargeitemdefinition-apply.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "operation-chargeitemdefinition-apply.json"
+    )
+    inst = operationdefinition.OperationDefinition.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "OperationDefinition" == inst.get_resource_type()
+
+    impl_operationdefinition_7(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "OperationDefinition" == data["resourceType"]
+
+    inst2 = operationdefinition.OperationDefinition(**data)
+    impl_operationdefinition_7(inst2)
+
+
+def impl_operationdefinition_8(inst):
+    assert inst.affectsState is True
+    assert inst.code == "submit"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -523,340 +845,42 @@ def impl_operationdefinition_5(inst):
         ).valueUri
     )
     assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Encounter-everything"
-    assert inst.instance is True
-    assert inst.kind == "operation"
-    assert inst.name == "Everything"
-    assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 0
-    assert inst.parameter[0].name == "_since"
-    assert inst.parameter[0].type == "instant"
-    assert inst.parameter[0].use == "in"
-    assert inst.parameter[1].documentation == (
-        "One or more parameters, each containing one or more comma-"
-        "delimited FHIR resource types to include in the return "
-        "resources. In the absense of any specified types, the server"
-        " returns all resource types"
-    )
-    assert inst.parameter[1].max == "*"
-    assert inst.parameter[1].min == 0
-    assert inst.parameter[1].name == "_type"
-    assert inst.parameter[1].type == "code"
-    assert inst.parameter[1].use == "in"
-    assert inst.parameter[2].documentation == (
-        "See discussion below on the utility of paging through the "
-        "results of the $everything operation"
-    )
-    assert inst.parameter[2].max == "1"
-    assert inst.parameter[2].min == 0
-    assert inst.parameter[2].name == "_count"
-    assert inst.parameter[2].type == "integer"
-    assert inst.parameter[2].use == "in"
-    assert inst.parameter[3].documentation == 'The bundle type is "searchset"'
-    assert inst.parameter[3].max == "1"
-    assert inst.parameter[3].min == 1
-    assert inst.parameter[3].name == "return"
-    assert inst.parameter[3].type == "Bundle"
-    assert inst.parameter[3].use == "out"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Encounter"
-    assert inst.status == "draft"
-    assert inst.system is False
-    assert inst.text.status == "extensions"
-    assert inst.title == "Fetch Encounter Record"
-    assert inst.type is False
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Encounter-everything"}
-        ).valueUri
-    )
-    assert inst.version == "4.3.0"
-
-
-def test_operationdefinition_5(base_settings):
-    """No. 5 tests collection for OperationDefinition.
-    Test File: operation-encounter-everything.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "operation-encounter-everything.json"
-    )
-    inst = operationdefinition.OperationDefinition.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "OperationDefinition" == inst.get_resource_type()
-
-    impl_operationdefinition_5(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "OperationDefinition" == data["resourceType"]
-
-    inst2 = operationdefinition.OperationDefinition(**data)
-    impl_operationdefinition_5(inst2)
-
-
-def impl_operationdefinition_6(inst):
-    assert inst.affectsState is False
-    assert inst.code == "graph"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
-        ).valueDateTime
-    )
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueInteger == 1
-    assert (
-        inst.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
-            }
-        ).valueUri
-    )
-    assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Resource-graph"
-    assert inst.instance is True
-    assert inst.kind == "operation"
-    assert inst.name == "Graph"
-    assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "graph"
-    assert inst.parameter[0].type == "uri"
-    assert inst.parameter[0].use == "in"
-    assert inst.parameter[1].documentation == (
-        "The set of resources that were in the graph based on the "
-        "provided definition"
-    )
-    assert inst.parameter[1].max == "1"
-    assert inst.parameter[1].min == 1
-    assert inst.parameter[1].name == "result"
-    assert inst.parameter[1].type == "Bundle"
-    assert inst.parameter[1].use == "out"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Resource"
-    assert inst.status == "draft"
-    assert inst.system is False
-    assert inst.text.status == "extensions"
-    assert inst.title == "Return a graph of resources"
-    assert inst.type is False
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Resource-graph"}
-        ).valueUri
-    )
-    assert inst.version == "4.3.0"
-
-
-def test_operationdefinition_6(base_settings):
-    """No. 6 tests collection for OperationDefinition.
-    Test File: operation-resource-graph.json
-    """
-    filename = base_settings["unittest_data_dir"] / "operation-resource-graph.json"
-    inst = operationdefinition.OperationDefinition.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "OperationDefinition" == inst.get_resource_type()
-
-    impl_operationdefinition_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "OperationDefinition" == data["resourceType"]
-
-    inst2 = operationdefinition.OperationDefinition(**data)
-    impl_operationdefinition_6(inst2)
-
-
-def impl_operationdefinition_7(inst):
-    assert inst.affectsState is False
-    assert inst.code == "meta"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
-        ).valueDateTime
-    )
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueInteger == 3
-    assert (
-        inst.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
-            }
-        ).valueUri
-    )
-    assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Resource-meta"
-    assert inst.instance is True
-    assert inst.kind == "operation"
-    assert inst.name == "Meta"
-    assert inst.parameter[0].documentation == "The meta returned by the operation"
-    assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "return"
-    assert inst.parameter[0].type == "Meta"
-    assert inst.parameter[0].use == "out"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Resource"
-    assert inst.status == "draft"
-    assert inst.system is True
-    assert inst.text.status == "extensions"
-    assert inst.title == "Access a list of profiles, tags, and security labels"
-    assert inst.type is True
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Resource-meta"}
-        ).valueUri
-    )
-    assert inst.version == "4.3.0"
-
-
-def test_operationdefinition_7(base_settings):
-    """No. 7 tests collection for OperationDefinition.
-    Test File: operation-resource-meta.json
-    """
-    filename = base_settings["unittest_data_dir"] / "operation-resource-meta.json"
-    inst = operationdefinition.OperationDefinition.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "OperationDefinition" == inst.get_resource_type()
-
-    impl_operationdefinition_7(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "OperationDefinition" == data["resourceType"]
-
-    inst2 = operationdefinition.OperationDefinition(**data)
-    impl_operationdefinition_7(inst2)
-
-
-def impl_operationdefinition_8(inst):
-    assert inst.affectsState is False
-    assert inst.code == "care-gaps"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
-        ).valueDateTime
-    )
-    assert inst.description == (
-        "The care-gaps operation is used to determine gaps-in-care "
-        "based on the results of quality measures"
-    )
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueInteger == 3
-    assert (
-        inst.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
-            }
-        ).valueUri
-    )
-    assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Measure-care-gaps"
+    assert inst.id == "Claim-submit"
     assert inst.instance is False
     assert inst.kind == "operation"
-    assert inst.name == "CareGaps"
+    assert inst.name == "Submit"
+    assert inst.parameter[0].documentation == (
+        "A Claim resource or Bundle of claims, either as individual "
+        "Claim resources or as Bundles each containing a single Claim"
+        " plus referenced resources."
+    )
     assert inst.parameter[0].max == "1"
     assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "periodStart"
-    assert inst.parameter[0].type == "date"
+    assert inst.parameter[0].name == "resource"
+    assert inst.parameter[0].type == "Resource"
     assert inst.parameter[0].use == "in"
     assert inst.parameter[1].documentation == (
-        "The end of the measurement period. The period will end at "
-        "the end of the period implied by the supplied timestamp. "
-        "E.g. a value of 2014 would set the period end to be "
-        "2014-12-31T23:59:59 inclusive"
+        "A ClaimResponse resource or Bundle of claim responses, "
+        "either as individual ClaimResponse resources or as Bundles "
+        "each containing a single ClaimResponse plus referenced "
+        "resources."
     )
     assert inst.parameter[1].max == "1"
     assert inst.parameter[1].min == 1
-    assert inst.parameter[1].name == "periodEnd"
-    assert inst.parameter[1].type == "date"
-    assert inst.parameter[1].use == "in"
-    assert inst.parameter[2].documentation == (
-        "The topic to be used to determine which measures are "
-        "considered for the care gaps report. Any measure with the "
-        "given topic will be included in the report"
-    )
-    assert inst.parameter[2].max == "1"
-    assert inst.parameter[2].min == 1
-    assert inst.parameter[2].name == "topic"
-    assert inst.parameter[2].type == "string"
-    assert inst.parameter[2].use == "in"
-    assert (
-        inst.parameter[3].documentation
-        == "Subject for which the care gaps report will be produced"
-    )
-    assert inst.parameter[3].max == "1"
-    assert inst.parameter[3].min == 1
-    assert inst.parameter[3].name == "subject"
-    assert inst.parameter[3].searchType == "reference"
-    assert inst.parameter[3].type == "string"
-    assert inst.parameter[3].use == "in"
-    assert inst.parameter[4].documentation == (
-        "The result of the care gaps report will be returned as a "
-        "document bundle with a MeasureReport entry for each included"
-        " measure"
-    )
-    assert inst.parameter[4].max == "1"
-    assert inst.parameter[4].min == 1
-    assert inst.parameter[4].name == "return"
-    assert inst.parameter[4].type == "Bundle"
-    assert inst.parameter[4].use == "out"
+    assert inst.parameter[1].name == "return"
+    assert inst.parameter[1].type == "Resource"
+    assert inst.parameter[1].use == "out"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Measure"
+    assert inst.resource[0] == "Claim"
     assert inst.status == "draft"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Care Gaps"
+    assert inst.title == "Submit a Claim resource for adjudication"
     assert inst.type is True
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Measure-care-gaps"}
+            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Claim-submit"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -864,9 +888,9 @@ def impl_operationdefinition_8(inst):
 
 def test_operationdefinition_8(base_settings):
     """No. 8 tests collection for OperationDefinition.
-    Test File: operation-measure-care-gaps.json
+    Test File: operation-claim-submit.json
     """
-    filename = base_settings["unittest_data_dir"] / "operation-measure-care-gaps.json"
+    filename = base_settings["unittest_data_dir"] / "operation-claim-submit.json"
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
     )
@@ -884,7 +908,7 @@ def test_operationdefinition_8(base_settings):
 
 def impl_operationdefinition_9(inst):
     assert inst.affectsState is False
-    assert inst.code == "submit-data"
+    assert inst.code == "find-matches"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -904,7 +928,7 @@ def impl_operationdefinition_9(inst):
             }
         ).valueUri
     )
-    assert inst.extension[0].valueInteger == 3
+    assert inst.extension[0].valueInteger == 0
     assert (
         inst.extension[1].url
         == ExternalValidatorModel.model_validate(
@@ -914,35 +938,467 @@ def impl_operationdefinition_9(inst):
         ).valueUri
     )
     assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Measure-submit-data"
+    assert inst.id == "CodeSystem-find-matches"
     assert inst.instance is True
     assert inst.kind == "operation"
-    assert inst.name == "SubmitData"
-    assert inst.parameter[0].documentation == "The measure report being submitted"
+    assert inst.name == "FindMatches"
+    assert inst.parameter[0].documentation == (
+        "The system in which composition is to be performed. This "
+        "must be provided unless the operation is invoked on a code "
+        "system instance"
+    )
     assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "measureReport"
-    assert inst.parameter[0].type == "MeasureReport"
+    assert inst.parameter[0].min == 0
+    assert inst.parameter[0].name == "system"
+    assert inst.parameter[0].type == "uri"
     assert inst.parameter[0].use == "in"
     assert inst.parameter[1].documentation == (
-        "The individual resources that make up the data-of-interest " "being submitted"
+        "The version of the system for the inferencing to be " "performed"
     )
-    assert inst.parameter[1].max == "*"
+    assert inst.parameter[1].max == "1"
     assert inst.parameter[1].min == 0
-    assert inst.parameter[1].name == "resource"
-    assert inst.parameter[1].type == "Resource"
+    assert inst.parameter[1].name == "version"
+    assert inst.parameter[1].type == "string"
     assert inst.parameter[1].use == "in"
+    assert inst.parameter[2].documentation == (
+        "One or more properties that contain information to be "
+        "composed into the code"
+    )
+    assert inst.parameter[2].max == "*"
+    assert inst.parameter[2].min == 0
+    assert inst.parameter[2].name == "property"
+    assert inst.parameter[2].part[0].documentation == "Identifies the property provided"
+    assert inst.parameter[2].part[0].max == "1"
+    assert inst.parameter[2].part[0].min == 1
+    assert inst.parameter[2].part[0].name == "code"
+    assert inst.parameter[2].part[0].type == "code"
+    assert inst.parameter[2].part[0].use == "in"
+    assert (
+        inst.parameter[2].part[1].documentation == "The value of the property provided"
+    )
+    assert (
+        inst.parameter[2].part[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[0].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "code"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[1].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Coding"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[2].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "string"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[3].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[3].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "integer"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[4].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[4].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "boolean"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[5].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[1].extension[5].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "dateTime"}).valueUri
+    )
+    assert inst.parameter[2].part[1].max == "1"
+    assert inst.parameter[2].part[1].min == 0
+    assert inst.parameter[2].part[1].name == "value"
+    assert inst.parameter[2].part[1].type == "Element"
+    assert inst.parameter[2].part[1].use == "in"
+    assert inst.parameter[2].part[2].documentation == (
+        "Nested Properties (mainly used for SNOMED CT composition, "
+        "for relationship Groups)"
+    )
+    assert inst.parameter[2].part[2].max == "*"
+    assert inst.parameter[2].part[2].min == 0
+    assert inst.parameter[2].part[2].name == "subproperty"
+    assert (
+        inst.parameter[2].part[2].part[0].documentation
+        == "Identifies the sub-property provided"
+    )
+    assert inst.parameter[2].part[2].part[0].max == "1"
+    assert inst.parameter[2].part[2].part[0].min == 1
+    assert inst.parameter[2].part[2].part[0].name == "code"
+    assert inst.parameter[2].part[2].part[0].type == "code"
+    assert inst.parameter[2].part[2].part[0].use == "in"
+    assert (
+        inst.parameter[2].part[2].part[1].documentation
+        == "The value of the sub-property provided"
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[0].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "code"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[1].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Coding"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[2].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "string"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[3].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[3].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "integer"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[4].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[4].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "boolean"}).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[5].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[2].part[2].part[1].extension[5].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "dateTime"}).valueUri
+    )
+    assert inst.parameter[2].part[2].part[1].max == "1"
+    assert inst.parameter[2].part[2].part[1].min == 1
+    assert inst.parameter[2].part[2].part[1].name == "value"
+    assert inst.parameter[2].part[2].part[1].type == "Element"
+    assert inst.parameter[2].part[2].part[1].use == "in"
+    assert inst.parameter[2].part[2].use == "in"
+    assert inst.parameter[2].use == "in"
+    assert inst.parameter[3].max == "1"
+    assert inst.parameter[3].min == 1
+    assert inst.parameter[3].name == "exact"
+    assert inst.parameter[3].type == "boolean"
+    assert inst.parameter[3].use == "in"
+    assert inst.parameter[4].documentation == (
+        "Post-coordinated expressions are allowed to be returned in "
+        "the matching codes (mainly for SNOMED CT). Default = false"
+    )
+    assert inst.parameter[4].max == "1"
+    assert inst.parameter[4].min == 0
+    assert inst.parameter[4].name == "compositional"
+    assert inst.parameter[4].type == "boolean"
+    assert inst.parameter[4].use == "in"
+    assert inst.parameter[5].documentation == (
+        "Concepts returned by the server as a result of the " "inferencing operation"
+    )
+    assert inst.parameter[5].max == "*"
+    assert inst.parameter[5].min == 0
+    assert inst.parameter[5].name == "match"
+    assert (
+        inst.parameter[5].part[0].documentation
+        == "A code that matches the properties provided"
+    )
+    assert inst.parameter[5].part[0].max == "1"
+    assert inst.parameter[5].part[0].min == 1
+    assert inst.parameter[5].part[0].name == "code"
+    assert inst.parameter[5].part[0].type == "Coding"
+    assert inst.parameter[5].part[0].use == "out"
+    assert inst.parameter[5].part[1].documentation == (
+        "One or more properties that contain properties that could "
+        "not be matched into the code"
+    )
+    assert inst.parameter[5].part[1].max == "*"
+    assert inst.parameter[5].part[1].min == 0
+    assert inst.parameter[5].part[1].name == "unmatched"
+    assert (
+        inst.parameter[5].part[1].part[0].documentation
+        == "Identifies the property provided"
+    )
+    assert inst.parameter[5].part[1].part[0].max == "1"
+    assert inst.parameter[5].part[1].part[0].min == 1
+    assert inst.parameter[5].part[1].part[0].name == "code"
+    assert inst.parameter[5].part[1].part[0].type == "code"
+    assert inst.parameter[5].part[1].part[0].use == "out"
+    assert (
+        inst.parameter[5].part[1].part[1].documentation
+        == "The value of the property provided"
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[0].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "code"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[1].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Coding"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[2].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "string"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[3].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[3].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "integer"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[4].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[4].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "boolean"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[5].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[1].extension[5].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "dateTime"}).valueUri
+    )
+    assert inst.parameter[5].part[1].part[1].max == "1"
+    assert inst.parameter[5].part[1].part[1].min == 1
+    assert inst.parameter[5].part[1].part[1].name == "value"
+    assert inst.parameter[5].part[1].part[1].type == "Element"
+    assert inst.parameter[5].part[1].part[1].use == "out"
+    assert inst.parameter[5].part[1].part[2].documentation == (
+        "Nested Properties (mainly used for SNOMED CT composition, "
+        "for relationship Groups)"
+    )
+    assert inst.parameter[5].part[1].part[2].max == "*"
+    assert inst.parameter[5].part[1].part[2].min == 0
+    assert inst.parameter[5].part[1].part[2].name == "property"
+    assert (
+        inst.parameter[5].part[1].part[2].part[0].documentation
+        == "Identifies the sub-property provided"
+    )
+    assert inst.parameter[5].part[1].part[2].part[0].max == "1"
+    assert inst.parameter[5].part[1].part[2].part[0].min == 1
+    assert inst.parameter[5].part[1].part[2].part[0].name == "code"
+    assert inst.parameter[5].part[1].part[2].part[0].type == "code"
+    assert inst.parameter[5].part[1].part[2].part[0].use == "out"
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].documentation
+        == "The value of the sub-property provided"
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[0].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "code"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[1].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Coding"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[2].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "string"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[3].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[3].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "integer"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[4].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[4].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "boolean"}).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[5].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/operationdefinition-allowed-type"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.parameter[5].part[1].part[2].part[1].extension[5].valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "dateTime"}).valueUri
+    )
+    assert inst.parameter[5].part[1].part[2].part[1].max == "1"
+    assert inst.parameter[5].part[1].part[2].part[1].min == 1
+    assert inst.parameter[5].part[1].part[2].part[1].name == "value"
+    assert inst.parameter[5].part[1].part[2].part[1].type == "Element"
+    assert inst.parameter[5].part[1].part[2].part[1].use == "out"
+    assert inst.parameter[5].part[1].part[2].use == "out"
+    assert inst.parameter[5].part[1].use == "out"
+    assert inst.parameter[5].part[2].documentation == (
+        "Information about the quality of the match, if operation is " "for a human"
+    )
+    assert inst.parameter[5].part[2].max == "1"
+    assert inst.parameter[5].part[2].min == 0
+    assert inst.parameter[5].part[2].name == "comment"
+    assert inst.parameter[5].part[2].type == "string"
+    assert inst.parameter[5].part[2].use == "out"
+    assert inst.parameter[5].use == "out"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Measure"
+    assert inst.resource[0] == "CodeSystem"
     assert inst.status == "draft"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Submit Data"
+    assert inst.title == "Finding codes based on supplied properties"
     assert inst.type is True
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/OperationDefinition/Measure-submit-data"}
+            {
+                "valueUri": "http://hl7.org/fhir/OperationDefinition/CodeSystem-find-matches"
+            }
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -950,9 +1406,11 @@ def impl_operationdefinition_9(inst):
 
 def test_operationdefinition_9(base_settings):
     """No. 9 tests collection for OperationDefinition.
-    Test File: operation-measure-submit-data.json
+    Test File: operation-codesystem-find-matches.json
     """
-    filename = base_settings["unittest_data_dir"] / "operation-measure-submit-data.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "operation-codesystem-find-matches.json"
+    )
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
     )
@@ -970,7 +1428,13 @@ def test_operationdefinition_9(base_settings):
 
 def impl_operationdefinition_10(inst):
     assert inst.affectsState is False
-    assert inst.code == "evaluate-measure"
+    assert inst.code == "lookup"
+    assert inst.comment == (
+        "Note that the $lookup operation is more than just a code "
+        "system search  - the server finds the concept, and gathers "
+        "the return information from the underlying code system "
+        "definitions."
+    )
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -981,10 +1445,6 @@ def impl_operationdefinition_10(inst):
             {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        "The evaluate-measure operation is used to calculate an "
-        "eMeasure and obtain the results"
-    )
     assert inst.experimental is False
     assert (
         inst.extension[0].url
@@ -994,7 +1454,7 @@ def impl_operationdefinition_10(inst):
             }
         ).valueUri
     )
-    assert inst.extension[0].valueInteger == 3
+    assert inst.extension[0].valueInteger == 5
     assert (
         inst.extension[1].url
         == ExternalValidatorModel.model_validate(
@@ -1003,90 +1463,92 @@ def impl_operationdefinition_10(inst):
             }
         ).valueUri
     )
-    assert inst.extension[1].valueCode == "trial-use"
-    assert inst.id == "Measure-evaluate-measure"
-    assert inst.instance is True
+    assert inst.extension[1].valueCode == "normative"
+    assert inst.id == "CodeSystem-lookup"
+    assert inst.instance is False
     assert inst.kind == "operation"
-    assert inst.name == "EvaluateMeasure"
+    assert inst.name == "Lookup"
+    assert inst.parameter[0].documentation == (
+        "The code that is to be located. If a code is provided, a "
+        "system must be provided"
+    )
     assert inst.parameter[0].max == "1"
-    assert inst.parameter[0].min == 1
-    assert inst.parameter[0].name == "periodStart"
-    assert inst.parameter[0].type == "date"
+    assert inst.parameter[0].min == 0
+    assert inst.parameter[0].name == "code"
+    assert inst.parameter[0].type == "code"
     assert inst.parameter[0].use == "in"
-    assert inst.parameter[1].documentation == (
-        "The end of the measurement period. The period will end at "
-        "the end of the period implied by the supplied timestamp. "
-        "E.g. a value of 2014 would set the period end to be "
-        "2014-12-31T23:59:59 inclusive"
+    assert (
+        inst.parameter[1].documentation
+        == "The system for the code that is to be located"
     )
     assert inst.parameter[1].max == "1"
-    assert inst.parameter[1].min == 1
-    assert inst.parameter[1].name == "periodEnd"
-    assert inst.parameter[1].type == "date"
+    assert inst.parameter[1].min == 0
+    assert inst.parameter[1].name == "system"
+    assert inst.parameter[1].type == "uri"
     assert inst.parameter[1].use == "in"
     assert inst.parameter[2].documentation == (
-        "The measure to evaluate. This parameter is only required "
-        "when the operation is invoked on the resource type, it is "
-        "not used when invoking the operation on a Measure instance"
+        "The version of the system, if one was provided in the source" " data"
     )
     assert inst.parameter[2].max == "1"
     assert inst.parameter[2].min == 0
-    assert inst.parameter[2].name == "measure"
-    assert inst.parameter[2].searchType == "reference"
+    assert inst.parameter[2].name == "version"
     assert inst.parameter[2].type == "string"
     assert inst.parameter[2].use == "in"
-    assert inst.parameter[3].documentation == (
-        "The type of measure report: subject, subject-list, or "
-        "population. If not specified, a default value of subject "
-        "will be used if the subject parameter is supplied, "
-        "otherwise, population will be used"
-    )
+    assert inst.parameter[3].documentation == "A coding to look up"
     assert inst.parameter[3].max == "1"
     assert inst.parameter[3].min == 0
-    assert inst.parameter[3].name == "reportType"
-    assert inst.parameter[3].type == "code"
+    assert inst.parameter[3].name == "coding"
+    assert inst.parameter[3].type == "Coding"
     assert inst.parameter[3].use == "in"
     assert inst.parameter[4].max == "1"
     assert inst.parameter[4].min == 0
-    assert inst.parameter[4].name == "subject"
-    assert inst.parameter[4].searchType == "reference"
-    assert inst.parameter[4].type == "string"
+    assert inst.parameter[4].name == "date"
+    assert inst.parameter[4].type == "dateTime"
     assert inst.parameter[4].use == "in"
     assert inst.parameter[5].documentation == (
-        "Practitioner for which the measure will be calculated. If "
-        "specified, the measure will be calculated only for subjects "
-        "that have a primary relationship to the identified "
-        "practitioner"
+        "The requested language for display (see " "$expand.displayLanguage)"
     )
     assert inst.parameter[5].max == "1"
     assert inst.parameter[5].min == 0
-    assert inst.parameter[5].name == "practitioner"
-    assert inst.parameter[5].searchType == "reference"
-    assert inst.parameter[5].type == "string"
+    assert inst.parameter[5].name == "displayLanguage"
+    assert inst.parameter[5].type == "code"
     assert inst.parameter[5].use == "in"
-    assert inst.parameter[6].max == "1"
+    assert inst.parameter[6].max == "*"
     assert inst.parameter[6].min == 0
-    assert inst.parameter[6].name == "lastReceivedOn"
-    assert inst.parameter[6].type == "dateTime"
+    assert inst.parameter[6].name == "property"
+    assert inst.parameter[6].type == "code"
     assert inst.parameter[6].use == "in"
+    assert inst.parameter[7].documentation == "A display name for the code system"
     assert inst.parameter[7].max == "1"
     assert inst.parameter[7].min == 1
-    assert inst.parameter[7].name == "return"
-    assert inst.parameter[7].type == "MeasureReport"
+    assert inst.parameter[7].name == "name"
+    assert inst.parameter[7].type == "string"
     assert inst.parameter[7].use == "out"
+    assert (
+        inst.parameter[8].documentation == "The version that these details are based on"
+    )
+    assert inst.parameter[8].max == "1"
+    assert inst.parameter[8].min == 0
+    assert inst.parameter[8].name == "version"
+    assert inst.parameter[8].type == "string"
+    assert inst.parameter[8].use == "out"
+    assert inst.parameter[9].documentation == "The preferred display for this concept"
+    assert inst.parameter[9].max == "1"
+    assert inst.parameter[9].min == 1
+    assert inst.parameter[9].name == "display"
+    assert inst.parameter[9].type == "string"
+    assert inst.parameter[9].use == "out"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.resource[0] == "Measure"
-    assert inst.status == "draft"
+    assert inst.resource[0] == "CodeSystem"
+    assert inst.status == "active"
     assert inst.system is False
     assert inst.text.status == "extensions"
-    assert inst.title == "Evaluate Measure"
+    assert inst.title == "Concept Look Up & Decomposition"
     assert inst.type is True
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/OperationDefinition/Measure-evaluate-measure"
-            }
+            {"valueUri": "http://hl7.org/fhir/OperationDefinition/CodeSystem-lookup"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -1094,11 +1556,9 @@ def impl_operationdefinition_10(inst):
 
 def test_operationdefinition_10(base_settings):
     """No. 10 tests collection for OperationDefinition.
-    Test File: operation-measure-evaluate-measure.json
+    Test File: operation-codesystem-lookup.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "operation-measure-evaluate-measure.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "operation-codesystem-lookup.json"
     inst = operationdefinition.OperationDefinition.model_validate_json(
         filename.read_bytes()
     )

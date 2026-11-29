@@ -7,7 +7,7 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import activitydefinition
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_activitydefinition_1(inst):
@@ -88,61 +88,94 @@ def test_activitydefinition_1(base_settings):
 
 
 def impl_activitydefinition_2(inst):
-    assert inst.code.text == "Provide Mosquito Prevention Advice"
-    assert inst.description == "Provide mosquito prevention advice"
+    assert inst.code.coding[0].code == "1155608"
+    assert inst.code.coding[0].display == "alteplase injectable product"
+    assert (
+        inst.code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.nlm.nih.gov/research/umls/rxnorm"}
+        ).valueUri
+    )
+    assert inst.dosage[0].doseAndRate[0].doseQuantity.code == "mg/kg"
+    assert (
+        inst.dosage[0].doseAndRate[0].doseQuantity.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert float(inst.dosage[0].doseAndRate[0].doseQuantity.value) == float(0.9)
+    assert inst.dosage[0].doseAndRate[0].type.coding[0].code == "calculated"
+    assert inst.dosage[0].doseAndRate[0].type.coding[0].display == "Calculated"
+    assert (
+        inst.dosage[0].doseAndRate[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/dose-rate-type"}
+        ).valueUri
+    )
+    assert inst.dosage[0].maxDosePerAdministration.code == "mg"
+    assert (
+        inst.dosage[0].maxDosePerAdministration.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert float(inst.dosage[0].maxDosePerAdministration.value) == float(90)
+    assert inst.dosage[0].route.coding[0].code == "47625008"
+    assert inst.dosage[0].route.coding[0].display == "Intravenous use"
+    assert (
+        inst.dosage[0].route.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.dosage[0].sequence == 1
+    assert inst.dosage[0].text == "give 10% of dose over 1 minute"
+    assert inst.dosage[1].doseAndRate[0].doseQuantity.code == "mg/kg"
+    assert (
+        inst.dosage[1].doseAndRate[0].doseQuantity.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert float(inst.dosage[1].doseAndRate[0].doseQuantity.value) == float(0.9)
+    assert inst.dosage[1].doseAndRate[0].type.coding[0].code == "calculated"
+    assert inst.dosage[1].doseAndRate[0].type.coding[0].display == "Calculated"
+    assert (
+        inst.dosage[1].doseAndRate[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/dose-rate-type"}
+        ).valueUri
+    )
+    assert inst.dosage[1].maxDosePerAdministration.code == "mg"
+    assert (
+        inst.dosage[1].maxDosePerAdministration.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert float(inst.dosage[1].maxDosePerAdministration.value) == float(90)
+    assert inst.dosage[1].route.coding[0].code == "47625008"
+    assert inst.dosage[1].route.coding[0].display == "Intravenous use"
+    assert (
+        inst.dosage[1].route.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.dosage[1].sequence == 2
+    assert inst.dosage[1].text == "give remaining 90% of dose over 1 hour"
     assert inst.experimental is True
-    assert inst.id == "provide-mosquito-prevention-advice"
-    assert inst.kind == "CommunicationRequest"
-    assert inst.library[0] == (
-        "http://example.org/fhir/Library/zika-virus-intervention-" "logic"
-    )
-    assert inst.participant[0].type == "practitioner"
-    assert (
-        inst.relatedArtifact[0].display
-        == "Advice for patients about how to avoid Mosquito bites."
-    )
-    assert (
-        inst.relatedArtifact[0].document.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.cdc.gov/zika/prevention/index.html"}
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[0].type == "documentation"
-    assert (
-        inst.relatedArtifact[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.cdc.gov/zika/prevention/index.html"}
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[1].display == (
-        "Advice for patients about which mosquito repellents are "
-        "effective and safe to use in pregnancy. [DEET, IF3535 and "
-        "Picardin are safe during]"
-    )
-    assert (
-        inst.relatedArtifact[1].document.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "https://www.epa.gov/insect-repellents/find-insect-repellent-right-you"
-            }
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[1].type == "documentation"
-    assert (
-        inst.relatedArtifact[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "https://www.epa.gov/insect-repellents/find-insect-repellent-right-you"
-            }
-        ).valueUrl
-    )
+    assert inst.id == "example-alteplase-dosing"
+    assert inst.intent == "order"
+    assert inst.kind == "MedicationRequest"
+    assert inst.name == "Alteplase Dosing for Stroke"
     assert inst.status == "draft"
     assert inst.text.status == "generated"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://example.org/ActivityDefinition/provide-mosquito-prevention-advice"
+                "valueUri": "http://example.org/fhir/ActivityDefinition/example-alteplase-dosing"
             }
         ).valueUri
     )
@@ -150,11 +183,11 @@ def impl_activitydefinition_2(inst):
 
 def test_activitydefinition_2(base_settings):
     """No. 2 tests collection for ActivityDefinition.
-    Test File: activitydefinition-provide-mosquito-prevention-advice.json
+    Test File: activitydefinition-example-alteplase-dosing.json
     """
     filename = (
         base_settings["unittest_data_dir"]
-        / "activitydefinition-provide-mosquito-prevention-advice.json"
+        / "activitydefinition-example-alteplase-dosing.json"
     )
     inst = activitydefinition.ActivityDefinition.model_validate_json(
         filename.read_bytes()
@@ -174,7 +207,7 @@ def test_activitydefinition_2(base_settings):
 def impl_activitydefinition_3(inst):
     assert (
         inst.approvalDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2016-03-12"}).valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2017-03-01"}).valueDate
     )
     assert inst.author[0].name == "Motive Medical Intelligence"
     assert inst.author[0].telecom[0].system == "phone"
@@ -219,11 +252,11 @@ def impl_activitydefinition_3(inst):
     assert (
         inst.effectivePeriod.start
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2016-01-01"}
+            {"valueDateTime": "2017-03-01"}
         ).valueDateTime
     )
     assert inst.experimental is True
-    assert inst.id == "referralPrimaryCareMentalHealth-initial"
+    assert inst.id == "referralPrimaryCareMentalHealth"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
@@ -242,7 +275,7 @@ def impl_activitydefinition_3(inst):
     assert inst.kind == "ServiceRequest"
     assert (
         inst.lastReviewDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2016-08-15"}).valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2017-03-01"}).valueDate
     )
     assert inst.name == "ReferralPrimaryCareMentalHealth"
     assert inst.participant[0].type == "practitioner"
@@ -269,10 +302,11 @@ def impl_activitydefinition_3(inst):
         ).valueUrl
     )
     assert inst.relatedArtifact[1].resource == (
-        "http://example.org/fhir/ActivityDefinition/referralPrimaryCa" "reMentalHealth"
+        "http://example.org/fhir/ActivityDefinition/referralPrimaryCa"
+        "reMentalHealth-initial"
     )
-    assert inst.relatedArtifact[1].type == "successor"
-    assert inst.status == "retired"
+    assert inst.relatedArtifact[1].type == "predecessor"
+    assert inst.status == "active"
     assert inst.text.status == "generated"
     assert inst.title == "Referral to Primary Care Mental Health"
     assert inst.topic[0].text == "Mental Health Referral"
@@ -404,17 +438,14 @@ def impl_activitydefinition_3(inst):
             {"valueUri": "http://snomed.info/sct"}
         ).valueUri
     )
-    assert inst.version == "1.0.0"
+    assert inst.version == "1.1.0"
 
 
 def test_activitydefinition_3(base_settings):
     """No. 3 tests collection for ActivityDefinition.
-    Test File: activitydefinition-predecessor-example.json
+    Test File: activitydefinition-example.json
     """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "activitydefinition-predecessor-example.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "activitydefinition-example.json"
     inst = activitydefinition.ActivityDefinition.model_validate_json(
         filename.read_bytes()
     )
@@ -431,72 +462,6 @@ def test_activitydefinition_3(base_settings):
 
 
 def impl_activitydefinition_4(inst):
-    assert inst.code.text == "Serum Zika and Dengue Virus IgM"
-    assert inst.description == "Order Serum Zika and Dengue Virus IgM"
-    assert inst.experimental is True
-    assert inst.id == "serum-zika-dengue-virus-igm"
-    assert inst.kind == "ServiceRequest"
-    assert inst.library[0] == (
-        "http://example.org/fhir/Library/zika-virus-intervention-" "logic"
-    )
-    assert inst.participant[0].type == "practitioner"
-    assert inst.relatedArtifact[0].display == (
-        "Explanation of diagnostic tests for Zika virus and which to "
-        "use based on the patient’s clinical and exposure history."
-    )
-    assert (
-        inst.relatedArtifact[0].document.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.cdc.gov/zika/hc-providers/diagnostic.html"}
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[0].type == "documentation"
-    assert (
-        inst.relatedArtifact[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.cdc.gov/zika/hc-providers/diagnostic.html"}
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[1].resource == (
-        "http://example.org/fhir/ActivityDefinition/serum-dengue-" "virus-igm"
-    )
-    assert inst.relatedArtifact[1].type == "derived-from"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://example.org/ActivityDefinition/serum-zika-dengue-virus-igm"
-            }
-        ).valueUri
-    )
-
-
-def test_activitydefinition_4(base_settings):
-    """No. 4 tests collection for ActivityDefinition.
-    Test File: activitydefinition-order-serum-zika-dengue-virus-igm.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "activitydefinition-order-serum-zika-dengue-virus-igm.json"
-    )
-    inst = activitydefinition.ActivityDefinition.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "ActivityDefinition" == inst.get_resource_type()
-
-    impl_activitydefinition_4(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "ActivityDefinition" == data["resourceType"]
-
-    inst2 = activitydefinition.ActivityDefinition(**data)
-    impl_activitydefinition_4(inst2)
-
-
-def impl_activitydefinition_5(inst):
     assert (
         inst.approvalDate
         == ExternalValidatorModel.model_validate({"valueDate": "2016-03-12"}).valueDate
@@ -761,13 +726,58 @@ def impl_activitydefinition_5(inst):
     assert inst.version == "1.0.0"
 
 
-def test_activitydefinition_5(base_settings):
-    """No. 5 tests collection for ActivityDefinition.
+def test_activitydefinition_4(base_settings):
+    """No. 4 tests collection for ActivityDefinition.
     Test File: activitydefinition-medicationorder-example.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "activitydefinition-medicationorder-example.json"
+    )
+    inst = activitydefinition.ActivityDefinition.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "ActivityDefinition" == inst.get_resource_type()
+
+    impl_activitydefinition_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "ActivityDefinition" == data["resourceType"]
+
+    inst2 = activitydefinition.ActivityDefinition(**data)
+    impl_activitydefinition_4(inst2)
+
+
+def impl_activitydefinition_5(inst):
+    assert inst.code.text == "Serum Dengue Virus IgM"
+    assert inst.description == "Order Serum Dengue Virus IgM"
+    assert inst.experimental is True
+    assert inst.id == "serum-dengue-virus-igm"
+    assert inst.kind == "ServiceRequest"
+    assert inst.participant[0].type == "practitioner"
+    assert inst.relatedArtifact[0].display == (
+        "Explanation of diagnostic tests for Dengue virus and which "
+        "to use based on the patient’s clinical and exposure history."
+    )
+    assert inst.relatedArtifact[0].type == "documentation"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/ActivityDefinition/serum-dengue-virus-igm"}
+        ).valueUri
+    )
+
+
+def test_activitydefinition_5(base_settings):
+    """No. 5 tests collection for ActivityDefinition.
+    Test File: activitydefinition-order-serum-dengue-virus-igm.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "activitydefinition-order-serum-dengue-virus-igm.json"
     )
     inst = activitydefinition.ActivityDefinition.model_validate_json(
         filename.read_bytes()
@@ -785,94 +795,43 @@ def test_activitydefinition_5(base_settings):
 
 
 def impl_activitydefinition_6(inst):
-    assert inst.code.coding[0].code == "1155608"
-    assert inst.code.coding[0].display == "alteplase injectable product"
-    assert (
-        inst.code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.nlm.nih.gov/research/umls/rxnorm"}
-        ).valueUri
-    )
-    assert inst.dosage[0].doseAndRate[0].doseQuantity.code == "mg/kg"
-    assert (
-        inst.dosage[0].doseAndRate[0].doseQuantity.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert float(inst.dosage[0].doseAndRate[0].doseQuantity.value) == float(0.9)
-    assert inst.dosage[0].doseAndRate[0].type.coding[0].code == "calculated"
-    assert inst.dosage[0].doseAndRate[0].type.coding[0].display == "Calculated"
-    assert (
-        inst.dosage[0].doseAndRate[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/dose-rate-type"}
-        ).valueUri
-    )
-    assert inst.dosage[0].maxDosePerAdministration.code == "mg"
-    assert (
-        inst.dosage[0].maxDosePerAdministration.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert float(inst.dosage[0].maxDosePerAdministration.value) == float(90)
-    assert inst.dosage[0].route.coding[0].code == "47625008"
-    assert inst.dosage[0].route.coding[0].display == "Intravenous use"
-    assert (
-        inst.dosage[0].route.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.dosage[0].sequence == 1
-    assert inst.dosage[0].text == "give 10% of dose over 1 minute"
-    assert inst.dosage[1].doseAndRate[0].doseQuantity.code == "mg/kg"
-    assert (
-        inst.dosage[1].doseAndRate[0].doseQuantity.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert float(inst.dosage[1].doseAndRate[0].doseQuantity.value) == float(0.9)
-    assert inst.dosage[1].doseAndRate[0].type.coding[0].code == "calculated"
-    assert inst.dosage[1].doseAndRate[0].type.coding[0].display == "Calculated"
-    assert (
-        inst.dosage[1].doseAndRate[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/dose-rate-type"}
-        ).valueUri
-    )
-    assert inst.dosage[1].maxDosePerAdministration.code == "mg"
-    assert (
-        inst.dosage[1].maxDosePerAdministration.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert float(inst.dosage[1].maxDosePerAdministration.value) == float(90)
-    assert inst.dosage[1].route.coding[0].code == "47625008"
-    assert inst.dosage[1].route.coding[0].display == "Intravenous use"
-    assert (
-        inst.dosage[1].route.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.dosage[1].sequence == 2
-    assert inst.dosage[1].text == "give remaining 90% of dose over 1 hour"
+    assert inst.code.text == "Serum Zika and Dengue Virus IgM"
+    assert inst.description == "Order Serum Zika and Dengue Virus IgM"
     assert inst.experimental is True
-    assert inst.id == "example-alteplase-dosing"
-    assert inst.intent == "order"
-    assert inst.kind == "MedicationRequest"
-    assert inst.name == "Alteplase Dosing for Stroke"
+    assert inst.id == "serum-zika-dengue-virus-igm"
+    assert inst.kind == "ServiceRequest"
+    assert inst.library[0] == (
+        "http://example.org/fhir/Library/zika-virus-intervention-" "logic"
+    )
+    assert inst.participant[0].type == "practitioner"
+    assert inst.relatedArtifact[0].display == (
+        "Explanation of diagnostic tests for Zika virus and which to "
+        "use based on the patient’s clinical and exposure history."
+    )
+    assert (
+        inst.relatedArtifact[0].document.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "http://www.cdc.gov/zika/hc-providers/diagnostic.html"}
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[0].type == "documentation"
+    assert (
+        inst.relatedArtifact[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "http://www.cdc.gov/zika/hc-providers/diagnostic.html"}
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[1].resource == (
+        "http://example.org/fhir/ActivityDefinition/serum-dengue-" "virus-igm"
+    )
+    assert inst.relatedArtifact[1].type == "derived-from"
     assert inst.status == "draft"
     assert inst.text.status == "generated"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://example.org/fhir/ActivityDefinition/example-alteplase-dosing"
+                "valueUri": "http://example.org/ActivityDefinition/serum-zika-dengue-virus-igm"
             }
         ).valueUri
     )
@@ -880,11 +839,11 @@ def impl_activitydefinition_6(inst):
 
 def test_activitydefinition_6(base_settings):
     """No. 6 tests collection for ActivityDefinition.
-    Test File: activitydefinition-example-alteplase-dosing.json
+    Test File: activitydefinition-order-serum-zika-dengue-virus-igm.json
     """
     filename = (
         base_settings["unittest_data_dir"]
-        / "activitydefinition-example-alteplase-dosing.json"
+        / "activitydefinition-order-serum-zika-dengue-virus-igm.json"
     )
     inst = activitydefinition.ActivityDefinition.model_validate_json(
         filename.read_bytes()
@@ -904,7 +863,7 @@ def test_activitydefinition_6(base_settings):
 def impl_activitydefinition_7(inst):
     assert (
         inst.approvalDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2017-03-01"}).valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2016-03-12"}).valueDate
     )
     assert inst.author[0].name == "Motive Medical Intelligence"
     assert inst.author[0].telecom[0].system == "phone"
@@ -949,11 +908,11 @@ def impl_activitydefinition_7(inst):
     assert (
         inst.effectivePeriod.start
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-03-01"}
+            {"valueDateTime": "2016-01-01"}
         ).valueDateTime
     )
     assert inst.experimental is True
-    assert inst.id == "referralPrimaryCareMentalHealth"
+    assert inst.id == "referralPrimaryCareMentalHealth-initial"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
@@ -972,7 +931,7 @@ def impl_activitydefinition_7(inst):
     assert inst.kind == "ServiceRequest"
     assert (
         inst.lastReviewDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2017-03-01"}).valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2016-08-15"}).valueDate
     )
     assert inst.name == "ReferralPrimaryCareMentalHealth"
     assert inst.participant[0].type == "practitioner"
@@ -999,11 +958,10 @@ def impl_activitydefinition_7(inst):
         ).valueUrl
     )
     assert inst.relatedArtifact[1].resource == (
-        "http://example.org/fhir/ActivityDefinition/referralPrimaryCa"
-        "reMentalHealth-initial"
+        "http://example.org/fhir/ActivityDefinition/referralPrimaryCa" "reMentalHealth"
     )
-    assert inst.relatedArtifact[1].type == "predecessor"
-    assert inst.status == "active"
+    assert inst.relatedArtifact[1].type == "successor"
+    assert inst.status == "retired"
     assert inst.text.status == "generated"
     assert inst.title == "Referral to Primary Care Mental Health"
     assert inst.topic[0].text == "Mental Health Referral"
@@ -1135,14 +1093,17 @@ def impl_activitydefinition_7(inst):
             {"valueUri": "http://snomed.info/sct"}
         ).valueUri
     )
-    assert inst.version == "1.1.0"
+    assert inst.version == "1.0.0"
 
 
 def test_activitydefinition_7(base_settings):
     """No. 7 tests collection for ActivityDefinition.
-    Test File: activitydefinition-example.json
+    Test File: activitydefinition-predecessor-example.json
     """
-    filename = base_settings["unittest_data_dir"] / "activitydefinition-example.json"
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "activitydefinition-predecessor-example.json"
+    )
     inst = activitydefinition.ActivityDefinition.model_validate_json(
         filename.read_bytes()
     )
@@ -1159,34 +1120,73 @@ def test_activitydefinition_7(base_settings):
 
 
 def impl_activitydefinition_8(inst):
-    assert inst.code.text == "Serum Dengue Virus IgM"
-    assert inst.description == "Order Serum Dengue Virus IgM"
+    assert inst.code.text == "Provide Mosquito Prevention Advice"
+    assert inst.description == "Provide mosquito prevention advice"
     assert inst.experimental is True
-    assert inst.id == "serum-dengue-virus-igm"
-    assert inst.kind == "ServiceRequest"
+    assert inst.id == "provide-mosquito-prevention-advice"
+    assert inst.kind == "CommunicationRequest"
+    assert inst.library[0] == (
+        "http://example.org/fhir/Library/zika-virus-intervention-" "logic"
+    )
     assert inst.participant[0].type == "practitioner"
-    assert inst.relatedArtifact[0].display == (
-        "Explanation of diagnostic tests for Dengue virus and which "
-        "to use based on the patient’s clinical and exposure history."
+    assert (
+        inst.relatedArtifact[0].display
+        == "Advice for patients about how to avoid Mosquito bites."
+    )
+    assert (
+        inst.relatedArtifact[0].document.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "http://www.cdc.gov/zika/prevention/index.html"}
+        ).valueUrl
     )
     assert inst.relatedArtifact[0].type == "documentation"
+    assert (
+        inst.relatedArtifact[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "http://www.cdc.gov/zika/prevention/index.html"}
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[1].display == (
+        "Advice for patients about which mosquito repellents are "
+        "effective and safe to use in pregnancy. [DEET, IF3535 and "
+        "Picardin are safe during]"
+    )
+    assert (
+        inst.relatedArtifact[1].document.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUrl": "https://www.epa.gov/insect-repellents/find-insect-repellent-right-you"
+            }
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[1].type == "documentation"
+    assert (
+        inst.relatedArtifact[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUrl": "https://www.epa.gov/insect-repellents/find-insect-repellent-right-you"
+            }
+        ).valueUrl
+    )
     assert inst.status == "draft"
     assert inst.text.status == "generated"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/ActivityDefinition/serum-dengue-virus-igm"}
+            {
+                "valueUri": "http://example.org/ActivityDefinition/provide-mosquito-prevention-advice"
+            }
         ).valueUri
     )
 
 
 def test_activitydefinition_8(base_settings):
     """No. 8 tests collection for ActivityDefinition.
-    Test File: activitydefinition-order-serum-dengue-virus-igm.json
+    Test File: activitydefinition-provide-mosquito-prevention-advice.json
     """
     filename = (
         base_settings["unittest_data_dir"]
-        / "activitydefinition-order-serum-dengue-virus-igm.json"
+        / "activitydefinition-provide-mosquito-prevention-advice.json"
     )
     inst = activitydefinition.ActivityDefinition.model_validate_json(
         filename.read_bytes()

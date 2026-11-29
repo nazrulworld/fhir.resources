@@ -96,29 +96,14 @@ class Annotation(element.Element):
         ``Annotation`` according to specification,
         with preserving the original sequence order.
         """
-        return [
-            "id",
-            "extension",
-            "authorReference",
-            "authorReference",
-            "authorReference",
-            "authorString",
-            "time",
-            "text",
-        ]
+        return ["id", "extension", "authorReference", "authorString", "time", "text"]
 
     @classmethod
     def summary_elements_sequence(cls) -> typing.List[str]:
         """returning all element names (those have summary mode are enabled) from ``Annotation`` according to specification,
         with preserving the original sequence order.
         """
-        return [
-            "authorReference",
-            "authorReference",
-            "authorReference",
-            "authorString",
-            "time",
-        ]
+        return ["authorReference", "authorString", "time"]
 
     def get_required_fields(self) -> typing.List[typing.Tuple[str, str]]:
         """https://www.hl7.org/fhir/extensibility.html#Special-Case

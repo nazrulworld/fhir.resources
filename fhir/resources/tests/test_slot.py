@@ -70,72 +70,6 @@ def test_slot_1(base_settings):
 
 
 def impl_slot_2(inst):
-    assert inst.appointmentType[0].coding[0].code == "WALKIN"
-    assert (
-        inst.appointmentType[0].coding[0].display
-        == "A previously unscheduled walk-in visit"
-    )
-    assert (
-        inst.appointmentType[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0276"}
-        ).valueUri
-    )
-    assert inst.comment == (
-        "Assessments should be performed before requesting "
-        "appointments in this slot."
-    )
-    assert (
-        inst.end
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2013-12-25T09:30:00Z"}
-        ).valueInstant
-    )
-    assert inst.id == "example"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.schedule.reference == "Schedule/example"
-    assert inst.serviceCategory[0].coding[0].code == "17"
-    assert inst.serviceCategory[0].coding[0].display == "General Practice"
-    assert inst.serviceType[0].concept.coding[0].code == "57"
-    assert inst.serviceType[0].concept.coding[0].display == "Immunization"
-    assert inst.specialty[0].coding[0].code == "408480009"
-    assert inst.specialty[0].coding[0].display == "Clinical immunology"
-    assert (
-        inst.start
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2013-12-25T09:15:00Z"}
-        ).valueInstant
-    )
-    assert inst.status == "free"
-    assert inst.text.status == "generated"
-
-
-def test_slot_2(base_settings):
-    """No. 2 tests collection for Slot.
-    Test File: slot-example.json
-    """
-    filename = base_settings["unittest_data_dir"] / "slot-example.json"
-    inst = slot.Slot.model_validate_json(filename.read_bytes())
-    assert "Slot" == inst.get_resource_type()
-
-    impl_slot_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Slot" == data["resourceType"]
-
-    inst2 = slot.Slot(**data)
-    impl_slot_2(inst2)
-
-
-def impl_slot_3(inst):
     assert inst.comment == (
         "Assessments should be performed before requesting "
         "appointments in this slot."
@@ -171,11 +105,59 @@ def impl_slot_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_slot_3(base_settings):
-    """No. 3 tests collection for Slot.
+def test_slot_2(base_settings):
+    """No. 2 tests collection for Slot.
     Test File: slot-example-hcs.json
     """
     filename = base_settings["unittest_data_dir"] / "slot-example-hcs.json"
+    inst = slot.Slot.model_validate_json(filename.read_bytes())
+    assert "Slot" == inst.get_resource_type()
+
+    impl_slot_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Slot" == data["resourceType"]
+
+    inst2 = slot.Slot(**data)
+    impl_slot_2(inst2)
+
+
+def impl_slot_3(inst):
+    assert inst.comment == "Dr Careful is out of the office"
+    assert (
+        inst.end
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2013-12-25T10:00:00Z"}
+        ).valueInstant
+    )
+    assert inst.id == "2"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.schedule.reference == "Schedule/example"
+    assert inst.serviceCategory[0].coding[0].code == "17"
+    assert inst.serviceCategory[0].coding[0].display == "General Practice"
+    assert (
+        inst.start
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2013-12-25T09:45:00Z"}
+        ).valueInstant
+    )
+    assert inst.status == "busy-tentative"
+    assert inst.text.status == "generated"
+
+
+def test_slot_3(base_settings):
+    """No. 3 tests collection for Slot.
+    Test File: slot-example-tentative.json
+    """
+    filename = base_settings["unittest_data_dir"] / "slot-example-tentative.json"
     inst = slot.Slot.model_validate_json(filename.read_bytes())
     assert "Slot" == inst.get_resource_type()
 
@@ -238,14 +220,28 @@ def test_slot_4(base_settings):
 
 
 def impl_slot_5(inst):
-    assert inst.comment == "Dr Careful is out of the office"
+    assert inst.appointmentType[0].coding[0].code == "WALKIN"
+    assert (
+        inst.appointmentType[0].coding[0].display
+        == "A previously unscheduled walk-in visit"
+    )
+    assert (
+        inst.appointmentType[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0276"}
+        ).valueUri
+    )
+    assert inst.comment == (
+        "Assessments should be performed before requesting "
+        "appointments in this slot."
+    )
     assert (
         inst.end
         == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2013-12-25T10:00:00Z"}
+            {"valueInstant": "2013-12-25T09:30:00Z"}
         ).valueInstant
     )
-    assert inst.id == "2"
+    assert inst.id == "example"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -257,21 +253,25 @@ def impl_slot_5(inst):
     assert inst.schedule.reference == "Schedule/example"
     assert inst.serviceCategory[0].coding[0].code == "17"
     assert inst.serviceCategory[0].coding[0].display == "General Practice"
+    assert inst.serviceType[0].concept.coding[0].code == "57"
+    assert inst.serviceType[0].concept.coding[0].display == "Immunization"
+    assert inst.specialty[0].coding[0].code == "408480009"
+    assert inst.specialty[0].coding[0].display == "Clinical immunology"
     assert (
         inst.start
         == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2013-12-25T09:45:00Z"}
+            {"valueInstant": "2013-12-25T09:15:00Z"}
         ).valueInstant
     )
-    assert inst.status == "busy-tentative"
+    assert inst.status == "free"
     assert inst.text.status == "generated"
 
 
 def test_slot_5(base_settings):
     """No. 5 tests collection for Slot.
-    Test File: slot-example-tentative.json
+    Test File: slot-example.json
     """
-    filename = base_settings["unittest_data_dir"] / "slot-example-tentative.json"
+    filename = base_settings["unittest_data_dir"] / "slot-example.json"
     inst = slot.Slot.model_validate_json(filename.read_bytes())
     assert "Slot" == inst.get_resource_type()
 

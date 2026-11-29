@@ -7,7 +7,7 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import specimen
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_specimen_1(inst):
@@ -150,6 +150,69 @@ def impl_specimen_3(inst):
     assert (
         inst.accessionIdentifier.system
         == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://acme.com/labs/accession-ids"}
+        ).valueUri
+    )
+    assert inst.accessionIdentifier.value == "20150816-00124"
+    assert (
+        inst.collection.collectedDateTime
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-08-16T06:40:17Z"}
+        ).valueDateTime
+    )
+    assert inst.collection.collector.reference == "Practitioner/f202"
+    assert inst.container[0].type.coding[0].code == "SST"
+    assert inst.container[0].type.coding[0].display == "Serum Separator Tube"
+    assert (
+        inst.container[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://acme.com/labs"}
+        ).valueUri
+    )
+    assert inst.id == "sst"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.request[0].reference == "ServiceRequest/ft4"
+    assert inst.subject.reference == "Patient/pat2"
+    assert inst.text.status == "generated"
+    assert inst.type.coding[0].code == "119364003"
+    assert inst.type.coding[0].display == "Serum sample"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+
+
+def test_specimen_3(base_settings):
+    """No. 3 tests collection for Specimen.
+    Test File: specimen-example-serum.json
+    """
+    filename = base_settings["unittest_data_dir"] / "specimen-example-serum.json"
+    inst = specimen.Specimen.model_validate_json(filename.read_bytes())
+    assert "Specimen" == inst.get_resource_type()
+
+    impl_specimen_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Specimen" == data["resourceType"]
+
+    inst2 = specimen.Specimen(**data)
+    impl_specimen_3(inst2)
+
+
+def impl_specimen_4(inst):
+    assert (
+        inst.accessionIdentifier.system
+        == ExternalValidatorModel.model_validate(
             {"valueUri": "http://lab.acme.org/specimens/2015"}
         ).valueUri
     )
@@ -209,74 +272,11 @@ def impl_specimen_3(inst):
     )
 
 
-def test_specimen_3(base_settings):
-    """No. 3 tests collection for Specimen.
+def test_specimen_4(base_settings):
+    """No. 4 tests collection for Specimen.
     Test File: specimen-example-urine.json
     """
     filename = base_settings["unittest_data_dir"] / "specimen-example-urine.json"
-    inst = specimen.Specimen.model_validate_json(filename.read_bytes())
-    assert "Specimen" == inst.get_resource_type()
-
-    impl_specimen_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Specimen" == data["resourceType"]
-
-    inst2 = specimen.Specimen(**data)
-    impl_specimen_3(inst2)
-
-
-def impl_specimen_4(inst):
-    assert (
-        inst.accessionIdentifier.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://acme.com/labs/accession-ids"}
-        ).valueUri
-    )
-    assert inst.accessionIdentifier.value == "20150816-00124"
-    assert (
-        inst.collection.collectedDateTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2015-08-16T06:40:17Z"}
-        ).valueDateTime
-    )
-    assert inst.collection.collector.reference == "Practitioner/f202"
-    assert inst.container[0].type.coding[0].code == "SST"
-    assert inst.container[0].type.coding[0].display == "Serum Separator Tube"
-    assert (
-        inst.container[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://acme.com/labs"}
-        ).valueUri
-    )
-    assert inst.id == "sst"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.request[0].reference == "ServiceRequest/ft4"
-    assert inst.subject.reference == "Patient/pat2"
-    assert inst.text.status == "generated"
-    assert inst.type.coding[0].code == "119364003"
-    assert inst.type.coding[0].display == "Serum sample"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-
-
-def test_specimen_4(base_settings):
-    """No. 4 tests collection for Specimen.
-    Test File: specimen-example-serum.json
-    """
-    filename = base_settings["unittest_data_dir"] / "specimen-example-serum.json"
     inst = specimen.Specimen.model_validate_json(filename.read_bytes())
     assert "Specimen" == inst.get_resource_type()
 

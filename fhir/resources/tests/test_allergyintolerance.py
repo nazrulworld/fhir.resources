@@ -11,66 +11,6 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_allergyintolerance_1(inst):
-    assert inst.code.coding[0].code == "716184000"
-    assert inst.code.coding[0].display == "No Known Latex Allergy (situation)"
-    assert (
-        inst.code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.code.text == "No Known Latex Allergy"
-    assert inst.id == "nkla"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.participant[0].actor.reference == "Practitioner/example"
-    assert inst.participant[0].function.coding[0].code == "author"
-    assert inst.participant[0].function.coding[0].display == "Author"
-    assert (
-        inst.participant[0].function.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
-            }
-        ).valueUri
-    )
-    assert inst.patient.reference == "Patient/example"
-    assert (
-        inst.recordedDate
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2015-08-06T15:37:31-06:00"}
-        ).valueDateTime
-    )
-    assert inst.text.status == "generated"
-
-
-def test_allergyintolerance_1(base_settings):
-    """No. 1 tests collection for AllergyIntolerance.
-    Test File: allergyintolerance-nkla.json
-    """
-    filename = base_settings["unittest_data_dir"] / "allergyintolerance-nkla.json"
-    inst = allergyintolerance.AllergyIntolerance.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "AllergyIntolerance" == inst.get_resource_type()
-
-    impl_allergyintolerance_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "AllergyIntolerance" == data["resourceType"]
-
-    inst2 = allergyintolerance.AllergyIntolerance(**data)
-    impl_allergyintolerance_1(inst2)
-
-
-def impl_allergyintolerance_2(inst):
     assert inst.category[0] == "food"
     assert inst.clinicalStatus.coding[0].code == "active"
     assert inst.clinicalStatus.coding[0].display == "Active"
@@ -233,8 +173,8 @@ def impl_allergyintolerance_2(inst):
     )
 
 
-def test_allergyintolerance_2(base_settings):
-    """No. 2 tests collection for AllergyIntolerance.
+def test_allergyintolerance_1(base_settings):
+    """No. 1 tests collection for AllergyIntolerance.
     Test File: allergyintolerance-example.json
     """
     filename = base_settings["unittest_data_dir"] / "allergyintolerance-example.json"
@@ -243,27 +183,45 @@ def test_allergyintolerance_2(base_settings):
     )
     assert "AllergyIntolerance" == inst.get_resource_type()
 
-    impl_allergyintolerance_2(inst)
+    impl_allergyintolerance_1(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "AllergyIntolerance" == data["resourceType"]
 
     inst2 = allergyintolerance.AllergyIntolerance(**data)
-    impl_allergyintolerance_2(inst2)
+    impl_allergyintolerance_1(inst2)
 
 
-def impl_allergyintolerance_3(inst):
-    assert inst.code.coding[0].code == "716186003"
-    assert inst.code.coding[0].display == "No Known Allergy (situation)"
+def impl_allergyintolerance_2(inst):
+    assert inst.category[0] == "food"
+    assert inst.clinicalStatus.coding[0].code == "active"
+    assert inst.clinicalStatus.coding[0].display == "Active"
+    assert (
+        inst.clinicalStatus.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
+            }
+        ).valueUri
+    )
+    assert inst.code.coding[0].code == "227037002"
+    assert inst.code.coding[0].display == "Fish - dietary (substance)"
     assert (
         inst.code.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://snomed.info/sct"}
         ).valueUri
     )
-    assert inst.code.text == "NKA"
-    assert inst.id == "nka"
+    assert inst.code.text == "Allergic to fresh fish. Tolerates canned fish"
+    assert inst.id == "fishallergy"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://acme.com/ids/patients/risks"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "49476535"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -283,37 +241,49 @@ def impl_allergyintolerance_3(inst):
             }
         ).valueUri
     )
-    assert inst.patient.reference == "Patient/mom"
+    assert inst.patient.reference == "Patient/example"
     assert (
         inst.recordedDate
         == ExternalValidatorModel.model_validate(
             {"valueDateTime": "2015-08-06T15:37:31-06:00"}
         ).valueDateTime
     )
-    assert inst.text.status == "generated"
+    assert inst.text.status == "additional"
+    assert inst.verificationStatus.coding[0].code == "confirmed"
+    assert inst.verificationStatus.coding[0].display == "Confirmed"
+    assert (
+        inst.verificationStatus.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
+            }
+        ).valueUri
+    )
 
 
-def test_allergyintolerance_3(base_settings):
-    """No. 3 tests collection for AllergyIntolerance.
-    Test File: allergyintolerance-nka.json
+def test_allergyintolerance_2(base_settings):
+    """No. 2 tests collection for AllergyIntolerance.
+    Test File: allergyintolerance-fishallergy.json
     """
-    filename = base_settings["unittest_data_dir"] / "allergyintolerance-nka.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "allergyintolerance-fishallergy.json"
+    )
     inst = allergyintolerance.AllergyIntolerance.model_validate_json(
         filename.read_bytes()
     )
     assert "AllergyIntolerance" == inst.get_resource_type()
 
-    impl_allergyintolerance_3(inst)
+    impl_allergyintolerance_2(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "AllergyIntolerance" == data["resourceType"]
 
     inst2 = allergyintolerance.AllergyIntolerance(**data)
-    impl_allergyintolerance_3(inst2)
+    impl_allergyintolerance_2(inst2)
 
 
-def impl_allergyintolerance_4(inst):
+def impl_allergyintolerance_3(inst):
     assert inst.category[0] == "medication"
     assert inst.clinicalStatus.coding[0].code == "active"
     assert inst.clinicalStatus.coding[0].display == "Active"
@@ -382,8 +352,8 @@ def impl_allergyintolerance_4(inst):
     )
 
 
-def test_allergyintolerance_4(base_settings):
-    """No. 4 tests collection for AllergyIntolerance.
+def test_allergyintolerance_3(base_settings):
+    """No. 3 tests collection for AllergyIntolerance.
     Test File: allergyintolerance-medication.json
     """
     filename = base_settings["unittest_data_dir"] / "allergyintolerance-medication.json"
@@ -392,45 +362,27 @@ def test_allergyintolerance_4(base_settings):
     )
     assert "AllergyIntolerance" == inst.get_resource_type()
 
-    impl_allergyintolerance_4(inst)
+    impl_allergyintolerance_3(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "AllergyIntolerance" == data["resourceType"]
 
     inst2 = allergyintolerance.AllergyIntolerance(**data)
-    impl_allergyintolerance_4(inst2)
+    impl_allergyintolerance_3(inst2)
 
 
-def impl_allergyintolerance_5(inst):
-    assert inst.category[0] == "food"
-    assert inst.clinicalStatus.coding[0].code == "active"
-    assert inst.clinicalStatus.coding[0].display == "Active"
-    assert (
-        inst.clinicalStatus.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
-            }
-        ).valueUri
-    )
-    assert inst.code.coding[0].code == "227037002"
-    assert inst.code.coding[0].display == "Fish - dietary (substance)"
+def impl_allergyintolerance_4(inst):
+    assert inst.code.coding[0].code == "716186003"
+    assert inst.code.coding[0].display == "No Known Allergy (situation)"
     assert (
         inst.code.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://snomed.info/sct"}
         ).valueUri
     )
-    assert inst.code.text == "Allergic to fresh fish. Tolerates canned fish"
-    assert inst.id == "fishallergy"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://acme.com/ids/patients/risks"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "49476535"
+    assert inst.code.text == "NKA"
+    assert inst.id == "nka"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -450,49 +402,37 @@ def impl_allergyintolerance_5(inst):
             }
         ).valueUri
     )
-    assert inst.patient.reference == "Patient/example"
+    assert inst.patient.reference == "Patient/mom"
     assert (
         inst.recordedDate
         == ExternalValidatorModel.model_validate(
             {"valueDateTime": "2015-08-06T15:37:31-06:00"}
         ).valueDateTime
     )
-    assert inst.text.status == "additional"
-    assert inst.verificationStatus.coding[0].code == "confirmed"
-    assert inst.verificationStatus.coding[0].display == "Confirmed"
-    assert (
-        inst.verificationStatus.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
-            }
-        ).valueUri
-    )
+    assert inst.text.status == "generated"
 
 
-def test_allergyintolerance_5(base_settings):
-    """No. 5 tests collection for AllergyIntolerance.
-    Test File: allergyintolerance-fishallergy.json
+def test_allergyintolerance_4(base_settings):
+    """No. 4 tests collection for AllergyIntolerance.
+    Test File: allergyintolerance-nka.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "allergyintolerance-fishallergy.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "allergyintolerance-nka.json"
     inst = allergyintolerance.AllergyIntolerance.model_validate_json(
         filename.read_bytes()
     )
     assert "AllergyIntolerance" == inst.get_resource_type()
 
-    impl_allergyintolerance_5(inst)
+    impl_allergyintolerance_4(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "AllergyIntolerance" == data["resourceType"]
 
     inst2 = allergyintolerance.AllergyIntolerance(**data)
-    impl_allergyintolerance_5(inst2)
+    impl_allergyintolerance_4(inst2)
 
 
-def impl_allergyintolerance_6(inst):
+def impl_allergyintolerance_5(inst):
     assert inst.code.coding[0].code == "409137002"
     assert inst.code.coding[0].display == "No Known Drug Allergy (situation)"
     assert (
@@ -532,11 +472,71 @@ def impl_allergyintolerance_6(inst):
     assert inst.text.status == "generated"
 
 
-def test_allergyintolerance_6(base_settings):
-    """No. 6 tests collection for AllergyIntolerance.
+def test_allergyintolerance_5(base_settings):
+    """No. 5 tests collection for AllergyIntolerance.
     Test File: allergyintolerance-nkda.json
     """
     filename = base_settings["unittest_data_dir"] / "allergyintolerance-nkda.json"
+    inst = allergyintolerance.AllergyIntolerance.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "AllergyIntolerance" == inst.get_resource_type()
+
+    impl_allergyintolerance_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "AllergyIntolerance" == data["resourceType"]
+
+    inst2 = allergyintolerance.AllergyIntolerance(**data)
+    impl_allergyintolerance_5(inst2)
+
+
+def impl_allergyintolerance_6(inst):
+    assert inst.code.coding[0].code == "716184000"
+    assert inst.code.coding[0].display == "No Known Latex Allergy (situation)"
+    assert (
+        inst.code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.code.text == "No Known Latex Allergy"
+    assert inst.id == "nkla"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.participant[0].actor.reference == "Practitioner/example"
+    assert inst.participant[0].function.coding[0].code == "author"
+    assert inst.participant[0].function.coding[0].display == "Author"
+    assert (
+        inst.participant[0].function.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+            }
+        ).valueUri
+    )
+    assert inst.patient.reference == "Patient/example"
+    assert (
+        inst.recordedDate
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-08-06T15:37:31-06:00"}
+        ).valueDateTime
+    )
+    assert inst.text.status == "generated"
+
+
+def test_allergyintolerance_6(base_settings):
+    """No. 6 tests collection for AllergyIntolerance.
+    Test File: allergyintolerance-nkla.json
+    """
+    filename = base_settings["unittest_data_dir"] / "allergyintolerance-nkla.json"
     inst = allergyintolerance.AllergyIntolerance.model_validate_json(
         filename.read_bytes()
     )

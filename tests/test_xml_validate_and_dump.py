@@ -1,6 +1,6 @@
 import logging
-import sys
 import ssl
+import sys
 import uuid
 from http import client
 
@@ -17,6 +17,7 @@ __author__ = "Md Nazrul Islam"
 __email__ = "email2nazrul@gmail.com"
 
 logger = logging.getLogger(__name__)
+
 
 def test_xml_node_patient_resource():
     """Accept-Charset: utf-8
@@ -41,7 +42,9 @@ def test_xml_node_patient_resource():
         return
     conn = None
     try:
-        conn = conn = client.HTTPSConnection("hapi.fhir.org", 443, context=ssl.create_default_context(), timeout=30)
+        conn = conn = client.HTTPSConnection(
+            "hapi.fhir.org", 443, context=ssl.create_default_context(), timeout=30
+        )
         response = post_xml_resource(conn, patient_fhir)
         if response.status != 500:
             assert response is not None
@@ -75,7 +78,9 @@ def test_xml_node_observation_resource():
         return
     conn = None
     try:
-        conn = client.HTTPSConnection("hapi.fhir.org", 443, context=ssl.create_default_context(), timeout=30)
+        conn = client.HTTPSConnection(
+            "hapi.fhir.org", 443, context=ssl.create_default_context(), timeout=30
+        )
         response = post_xml_resource(conn, observation_fhir)
         if response.status != 500:
             assert response is not None

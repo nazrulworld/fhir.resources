@@ -110,114 +110,6 @@ def impl_namingsystem_2(inst):
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-07-21"}
-        ).valueDateTime
-    )
-    assert inst.description == (
-        "This is an example naming system that illustrates usage of "
-        "the metadata resource elements introduced in R5"
-    )
-    assert inst.editor[0].name == "ACME NamingSystem Management"
-    assert inst.editor[0].telecom[0].system == "url"
-    assert inst.editor[0].telecom[0].value == "http://acme.org/management"
-    assert (
-        inst.effectivePeriod.end
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2022-07-31"}
-        ).valueDateTime
-    )
-    assert (
-        inst.effectivePeriod.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-08-01"}
-        ).valueDateTime
-    )
-    assert inst.endorser[0].name == "National Foundation for NamingSystem Quality"
-    assert inst.endorser[0].telecom[0].system == "url"
-    assert inst.endorser[0].telecom[0].value == "http://example.org/nfnq"
-    assert inst.experimental is True
-    assert inst.id == "example-metadata"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.22.5"
-    assert inst.kind == "identifier"
-    assert (
-        inst.lastReviewDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2022-07-21"}).valueDate
-    )
-    assert inst.meta.profile[0] == (
-        "http://hl7.org/fhir/StructureDefinition/shareablenamingsyste" "m"
-    )
-    assert inst.name == "ExampleMetadata"
-    assert inst.publisher == "FHIR (Example)"
-    assert (
-        inst.relatedArtifact[0].resource == "http://hl7.org/fhir/NamingSystem/example"
-    )
-    assert inst.relatedArtifact[0].type == "derived-from"
-    assert inst.reviewer[0].name == "Society for Creative NamingSystem Review"
-    assert inst.reviewer[0].telecom[0].system == "url"
-    assert inst.reviewer[0].telecom[0].value == "http://example.org/scnr"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "Metadata Example"
-    assert inst.topic[0].coding[0].code == "treatment"
-    assert inst.topic[0].coding[0].display == "Treatment"
-    assert (
-        inst.topic[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/definition-topic"}
-        ).valueUri
-    )
-    assert inst.uniqueId[0].type == "oid"
-    assert inst.uniqueId[0].value == "1.2.3.4.5.6.7"
-    assert inst.uniqueId[1].preferred is True
-    assert inst.uniqueId[1].type == "uri"
-    assert inst.uniqueId[1].value == "http://example.com/identifiers"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/NamingSystem/example-metadata"}
-        ).valueUri
-    )
-    assert inst.version == "20210721"
-
-
-def test_namingsystem_2(base_settings):
-    """No. 2 tests collection for NamingSystem.
-    Test File: namingsystem-example-metadata.json
-    """
-    filename = base_settings["unittest_data_dir"] / "namingsystem-example-metadata.json"
-    inst = namingsystem.NamingSystem.model_validate_json(filename.read_bytes())
-    assert "NamingSystem" == inst.get_resource_type()
-
-    impl_namingsystem_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "NamingSystem" == data["resourceType"]
-
-    inst2 = namingsystem.NamingSystem(**data)
-    impl_namingsystem_2(inst2)
-
-
-def impl_namingsystem_3(inst):
-    assert (
-        inst.approvalDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2021-07-21"}).valueDate
-    )
-    assert inst.author[0].name == "ACME NamingSystem Development"
-    assert inst.author[0].telecom[0].system == "url"
-    assert inst.author[0].telecom[0].value == "http://acme.org/development"
-    assert inst.contact[0].name == "FHIR project team"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
             {"valueDateTime": "2022-07-21"}
         ).valueDateTime
     )
@@ -299,13 +191,121 @@ def impl_namingsystem_3(inst):
     assert inst.version == "20220721"
 
 
-def test_namingsystem_3(base_settings):
-    """No. 3 tests collection for NamingSystem.
+def test_namingsystem_2(base_settings):
+    """No. 2 tests collection for NamingSystem.
     Test File: namingsystem-example-metadata-2.json
     """
     filename = (
         base_settings["unittest_data_dir"] / "namingsystem-example-metadata-2.json"
     )
+    inst = namingsystem.NamingSystem.model_validate_json(filename.read_bytes())
+    assert "NamingSystem" == inst.get_resource_type()
+
+    impl_namingsystem_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "NamingSystem" == data["resourceType"]
+
+    inst2 = namingsystem.NamingSystem(**data)
+    impl_namingsystem_2(inst2)
+
+
+def impl_namingsystem_3(inst):
+    assert (
+        inst.approvalDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2021-07-21"}).valueDate
+    )
+    assert inst.author[0].name == "ACME NamingSystem Development"
+    assert inst.author[0].telecom[0].system == "url"
+    assert inst.author[0].telecom[0].value == "http://acme.org/development"
+    assert inst.contact[0].name == "FHIR project team"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-07-21"}
+        ).valueDateTime
+    )
+    assert inst.description == (
+        "This is an example naming system that illustrates usage of "
+        "the metadata resource elements introduced in R5"
+    )
+    assert inst.editor[0].name == "ACME NamingSystem Management"
+    assert inst.editor[0].telecom[0].system == "url"
+    assert inst.editor[0].telecom[0].value == "http://acme.org/management"
+    assert (
+        inst.effectivePeriod.end
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-07-31"}
+        ).valueDateTime
+    )
+    assert (
+        inst.effectivePeriod.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-08-01"}
+        ).valueDateTime
+    )
+    assert inst.endorser[0].name == "National Foundation for NamingSystem Quality"
+    assert inst.endorser[0].telecom[0].system == "url"
+    assert inst.endorser[0].telecom[0].value == "http://example.org/nfnq"
+    assert inst.experimental is True
+    assert inst.id == "example-metadata"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.22.5"
+    assert inst.kind == "identifier"
+    assert (
+        inst.lastReviewDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2022-07-21"}).valueDate
+    )
+    assert inst.meta.profile[0] == (
+        "http://hl7.org/fhir/StructureDefinition/shareablenamingsyste" "m"
+    )
+    assert inst.name == "ExampleMetadata"
+    assert inst.publisher == "FHIR (Example)"
+    assert (
+        inst.relatedArtifact[0].resource == "http://hl7.org/fhir/NamingSystem/example"
+    )
+    assert inst.relatedArtifact[0].type == "derived-from"
+    assert inst.reviewer[0].name == "Society for Creative NamingSystem Review"
+    assert inst.reviewer[0].telecom[0].system == "url"
+    assert inst.reviewer[0].telecom[0].value == "http://example.org/scnr"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "Metadata Example"
+    assert inst.topic[0].coding[0].code == "treatment"
+    assert inst.topic[0].coding[0].display == "Treatment"
+    assert (
+        inst.topic[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/definition-topic"}
+        ).valueUri
+    )
+    assert inst.uniqueId[0].type == "oid"
+    assert inst.uniqueId[0].value == "1.2.3.4.5.6.7"
+    assert inst.uniqueId[1].preferred is True
+    assert inst.uniqueId[1].type == "uri"
+    assert inst.uniqueId[1].value == "http://example.com/identifiers"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/NamingSystem/example-metadata"}
+        ).valueUri
+    )
+    assert inst.version == "20210721"
+
+
+def test_namingsystem_3(base_settings):
+    """No. 3 tests collection for NamingSystem.
+    Test File: namingsystem-example-metadata.json
+    """
+    filename = base_settings["unittest_data_dir"] / "namingsystem-example-metadata.json"
     inst = namingsystem.NamingSystem.model_validate_json(filename.read_bytes())
     assert "NamingSystem" == inst.get_resource_type()
 

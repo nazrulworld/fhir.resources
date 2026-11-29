@@ -7,180 +7,41 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import codesystem
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_codesystem_1(inst):
     assert inst.caseSensitive is True
-    assert inst.concept[0].code == "source"
-    assert inst.concept[0].definition == (
-        "This structure describes an instance passed to the mapping "
-        "engine that is used a source of data."
-    )
-    assert inst.concept[0].display == "Source Structure Definition"
-    assert inst.concept[1].code == "queried"
-    assert inst.concept[1].definition == (
-        "This structure describes an instance that the mapping engine"
-        " may ask for that is used a source of data."
-    )
-    assert inst.concept[1].display == "Queried Structure Definition"
-    assert inst.concept[2].code == "target"
-    assert inst.concept[2].definition == (
-        "This structure describes an instance passed to the mapping "
-        "engine that is used a target of data."
-    )
-    assert inst.concept[2].display == "Target Structure Definition"
-    assert inst.concept[3].code == "produced"
-    assert inst.concept[3].definition == (
-        "This structure describes an instance that the mapping engine"
-        " may ask to create that is used a target of data."
-    )
-    assert inst.concept[3].display == "Produced Structure Definition"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert inst.content == "complete"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
-        ).valueDateTime
-    )
-    assert inst.description == "How the referenced structure is used in this mapping."
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueCode == "fhir"
-    assert (
-        inst.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
-            }
-        ).valueUri
-    )
-    assert inst.extension[1].valueCode == "trial-use"
-    assert (
-        inst.extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
-            }
-        ).valueUri
-    )
-    assert inst.extension[2].valueInteger == 2
-    assert inst.id == "map-model-mode"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.676"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
-        ).valueInstant
-    )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "StructureMapModelMode"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "StructureMapModelMode"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/map-model-mode"}
-        ).valueUri
-    )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/map-model-mode"
-    assert inst.version == "4.3.0"
-
-
-def test_codesystem_1(base_settings):
-    """No. 1 tests collection for CodeSystem.
-    Test File: codesystem-map-model-mode.json
-    """
-    filename = base_settings["unittest_data_dir"] / "codesystem-map-model-mode.json"
-    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
-    assert "CodeSystem" == inst.get_resource_type()
-
-    impl_codesystem_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CodeSystem" == data["resourceType"]
-
-    inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_1(inst2)
-
-
-def impl_codesystem_2(inst):
-    assert inst.caseSensitive is True
-    assert inst.concept[0].code == "true"
-    assert inst.concept[0].definition == "Boolean true."
-    assert inst.concept[0].display == "true"
-    assert inst.concept[1].code == "false"
-    assert inst.concept[1].definition == "Boolean false."
-    assert inst.concept[1].display == "false"
-    assert inst.concept[2].code == "trace"
-    assert inst.concept[2].definition == (
-        "The content is greater than zero, but too small to be " "quantified."
-    )
-    assert inst.concept[2].display == "Trace Amount Detected"
-    assert inst.concept[3].code == "sufficient"
-    assert inst.concept[3].definition == (
-        "The specific quantity is not known, but is known to be non-"
-        "zero and is not specified because it makes up the bulk of "
-        "the material."
-    )
-    assert inst.concept[3].display == "Sufficient Quantity"
-    assert (
-        inst.concept[3].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/codesystem-concept-comments"
-            }
-        ).valueUri
-    )
-    assert inst.concept[3].extension[0].valueString == (
-        "used in formulations (e.g. 'Add 10mg of ingredient X, 50mg "
-        "of ingredient Y, and sufficient quantity of water to 100mL.'"
-        " This code would be used to express the quantity of water. )"
-    )
-    assert inst.concept[4].code == "withdrawn"
-    assert inst.concept[4].definition == "The value is no longer available."
-    assert inst.concept[4].display == "Value Withdrawn"
-    assert inst.concept[5].code == "nil-known"
-    assert (
-        inst.concept[5].definition
-        == "The are no known applicable values in this context."
-    )
-    assert inst.concept[5].display == "Nil Known"
-    assert (
-        inst.concept[5].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/codesystem-concept-comments"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.concept[5].extension[0].valueString
-        == "The existence of this subject to review"
-    )
+    assert inst.concept[0].code == "0.01"
+    assert inst.concept[0].definition == "Oldest archived version of FHIR."
+    assert inst.concept[0].display == "0.01"
+    assert inst.concept[1].code == "0.05"
+    assert inst.concept[1].definition == "1st Draft for Comment (Sept 2012 Ballot)."
+    assert inst.concept[1].display == "0.05"
+    assert inst.concept[2].code == "0.06"
+    assert inst.concept[2].definition == "2nd Draft for Comment (January 2013 Ballot)."
+    assert inst.concept[2].display == "0.06"
+    assert inst.concept[3].code == "0.11"
+    assert inst.concept[3].definition == "DSTU 1 Ballot version."
+    assert inst.concept[3].display == "0.11"
+    assert inst.concept[4].code == "0.0.80"
+    assert inst.concept[4].definition == "DSTU 1 Official version."
+    assert inst.concept[4].display == "0.0.80"
+    assert inst.concept[5].code == "0.0.81"
+    assert inst.concept[5].definition == "DSTU 1 Official version Technical Errata #1."
+    assert inst.concept[5].display == "0.0.81"
+    assert inst.concept[6].code == "0.0.82"
+    assert inst.concept[6].definition == "DSTU 1 Official version Technical Errata #2."
+    assert inst.concept[6].display == "0.0.82"
+    assert inst.concept[7].code == "0.4.0"
+    assert inst.concept[7].definition == "Draft For Comment (January 2015 Ballot)."
+    assert inst.concept[7].display == "0.4.0"
+    assert inst.concept[8].code == "0.5.0"
+    assert inst.concept[8].definition == "DSTU 2 Ballot version (May 2015 Ballot)."
+    assert inst.concept[8].display == "0.5.0"
+    assert inst.concept[9].code == "1.0.0"
+    assert inst.concept[9].definition == "DSTU 2 QA Preview + CQIF Ballot (Sep 2015)."
+    assert inst.concept[9].display == "1.0.0"
     assert inst.content == "complete"
     assert (
         inst.date
@@ -188,228 +49,7 @@ def impl_codesystem_2(inst):
             {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        "A set of generally useful codes defined so they can be "
-        "included in value sets."
-    )
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueCode == "fhir"
-    assert inst.id == "special-values"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.1049"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2022-05-28T12:47:40.239+10:00"}
-        ).valueInstant
-    )
-    assert inst.name == "SpecialValues"
-    assert inst.status == "draft"
-    assert inst.text.status == "extensions"
-    assert inst.title == "SpecialValues"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/special-values"}
-        ).valueUri
-    )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/special-values"
-    assert inst.version == "4.3.0"
-
-
-def test_codesystem_2(base_settings):
-    """No. 2 tests collection for CodeSystem.
-    Test File: codesystem-special-values.json
-    """
-    filename = base_settings["unittest_data_dir"] / "codesystem-special-values.json"
-    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
-    assert "CodeSystem" == inst.get_resource_type()
-
-    impl_codesystem_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CodeSystem" == data["resourceType"]
-
-    inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_2(inst2)
-
-
-def impl_codesystem_3(inst):
-    assert inst.caseSensitive is True
-    assert inst.concept[0].code == "unknown"
-    assert (
-        inst.concept[0].definition
-        == "The communication was not done due to an unknown reason."
-    )
-    assert inst.concept[0].display == "Unknown"
-    assert inst.concept[1].code == "system-error"
-    assert (
-        inst.concept[1].definition
-        == "The communication was not done due to a system error."
-    )
-    assert inst.concept[1].display == "System Error"
-    assert inst.concept[2].code == "invalid-phone-number"
-    assert inst.concept[2].definition == (
-        "The communication was not done due to an invalid phone " "number."
-    )
-    assert inst.concept[2].display == "Invalid Phone Number"
-    assert inst.concept[3].code == "recipient-unavailable"
-    assert inst.concept[3].definition == (
-        "The communication was not done due to the recipient being " "unavailable."
-    )
-    assert inst.concept[3].display == "Recipient Unavailable"
-    assert inst.concept[4].code == "family-objection"
-    assert (
-        inst.concept[4].definition
-        == "The communication was not done due to a family objection."
-    )
-    assert inst.concept[4].display == "Family Objection"
-    assert inst.concept[5].code == "patient-objection"
-    assert (
-        inst.concept[5].definition
-        == "The communication was not done due to a patient objection."
-    )
-    assert inst.concept[5].display == "Patient Objection"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert inst.content == "complete"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
-        ).valueDateTime
-    )
-    assert (
-        inst.description == "Codes for the reason why a communication did not happen."
-    )
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueCode == "pc"
-    assert (
-        inst.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
-            }
-        ).valueUri
-    )
-    assert inst.extension[1].valueCode == "draft"
-    assert (
-        inst.extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
-            }
-        ).valueUri
-    )
-    assert inst.extension[2].valueInteger == 1
-    assert inst.id == "communication-not-done-reason"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.1077"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
-        ).valueInstant
-    )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "CommunicationNotDoneReason"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "CommunicationNotDoneReason"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/communication-not-done-reason"
-            }
-        ).valueUri
-    )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/communication-not-done-reason"
-    assert inst.version == "4.3.0"
-
-
-def test_codesystem_3(base_settings):
-    """No. 3 tests collection for CodeSystem.
-    Test File: codesystem-communication-not-done-reason.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "codesystem-communication-not-done-reason.json"
-    )
-    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
-    assert "CodeSystem" == inst.get_resource_type()
-
-    impl_codesystem_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CodeSystem" == data["resourceType"]
-
-    inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_3(inst2)
-
-
-def impl_codesystem_4(inst):
-    assert inst.caseSensitive is True
-    assert inst.concept[0].code == "grouped-by"
-    assert inst.concept[0].display == "Grouped By"
-    assert inst.concept[1].code == "is-a"
-    assert inst.concept[1].display == "Is-A"
-    assert inst.concept[2].code == "part-of"
-    assert inst.concept[2].definition == (
-        "Child elements list the individual parts of a composite "
-        "whole (e.g. body site)."
-    )
-    assert inst.concept[2].display == "Part Of"
-    assert inst.concept[3].code == "classified-with"
-    assert inst.concept[3].display == "Classified With"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert inst.content == "complete"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
-        ).valueDateTime
-    )
-    assert (
-        inst.description == "The meaning of the hierarchy of concepts in a code system."
-    )
+    assert inst.description == "All published FHIR Versions."
     assert inst.experimental is False
     assert (
         inst.extension[0].url
@@ -447,174 +87,64 @@ def impl_codesystem_4(inst):
         ).valueUri
     )
     assert inst.extension[3].valueInteger == 5
-    assert inst.id == "codesystem-hierarchy-meaning"
+    assert inst.id == "FHIR-version"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "urn:ietf:rfc:3986"}
         ).valueUri
     )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.785"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
-        ).valueInstant
-    )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "CodeSystemHierarchyMeaning"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.status == "active"
-    assert inst.text.status == "generated"
-    assert inst.title == "CodeSystemHierarchyMeaning"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/codesystem-hierarchy-meaning"}
-        ).valueUri
-    )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/codesystem-hierarchy-meaning"
-    assert inst.version == "4.3.0"
-
-
-def test_codesystem_4(base_settings):
-    """No. 4 tests collection for CodeSystem.
-    Test File: codesystem-codesystem-hierarchy-meaning.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "codesystem-codesystem-hierarchy-meaning.json"
-    )
-    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
-    assert "CodeSystem" == inst.get_resource_type()
-
-    impl_codesystem_4(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CodeSystem" == data["resourceType"]
-
-    inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_4(inst2)
-
-
-def impl_codesystem_5(inst):
-    assert inst.caseSensitive is True
-    assert inst.concept[0].code == "continuous"
-    assert inst.concept[0].definition == (
-        "A medication which is expected to be continued beyond the "
-        "present order and which the patient should be assumed to be "
-        "taking unless explicitly stopped."
-    )
-    assert inst.concept[0].display == "Continuous long term therapy"
-    assert inst.concept[1].code == "acute"
-    assert inst.concept[1].definition == (
-        "A medication which the patient is only expected to consume "
-        "for the duration of the current order and which is not "
-        "expected to be renewed."
-    )
-    assert inst.concept[1].display == "Short course (acute) therapy"
-    assert inst.concept[2].code == "seasonal"
-    assert inst.concept[2].definition == (
-        "A medication which is expected to be used on a part time "
-        "basis at certain times of the year"
-    )
-    assert inst.concept[2].display == "Seasonal"
-    assert inst.content == "complete"
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueCode == "phx"
-    assert inst.id == "medicationrequest-course-of-therapy"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.1327"
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.1310"
     assert (
         inst.meta.lastUpdated
         == ExternalValidatorModel.model_validate(
             {"valueInstant": "2022-05-28T12:47:40.239+10:00"}
         ).valueInstant
     )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "MedicationRequest Course of Therapy Codes"
-    assert inst.status == "draft"
+    assert inst.name == "FHIRVersion"
+    assert inst.status == "active"
     assert inst.text.status == "generated"
+    assert inst.title == "FHIRVersion"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/medicationrequest-course-of-therapy"
-            }
+            {"valueUri": "http://hl7.org/fhir/FHIR-version"}
         ).valueUri
     )
-    assert inst.valueSet == (
-        "http://hl7.org/fhir/ValueSet/medicationrequest-course-of-" "therapy"
-    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/FHIR-version"
     assert inst.version == "4.3.0"
 
 
-def test_codesystem_5(base_settings):
-    """No. 5 tests collection for CodeSystem.
-    Test File: codesystem-medicationrequest-course-of-therapy.json
+def test_codesystem_1(base_settings):
+    """No. 1 tests collection for CodeSystem.
+    Test File: codesystem-FHIR-version.json
     """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "codesystem-medicationrequest-course-of-therapy.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "codesystem-FHIR-version.json"
     inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
     assert "CodeSystem" == inst.get_resource_type()
 
-    impl_codesystem_5(inst)
+    impl_codesystem_1(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "CodeSystem" == data["resourceType"]
 
     inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_5(inst2)
+    impl_codesystem_1(inst2)
 
 
-def impl_codesystem_6(inst):
+def impl_codesystem_2(inst):
     assert inst.caseSensitive is True
-    assert inst.concept[0].code == "0"
-    assert inst.concept[0].definition == (
-        "The operation completed successfully (whether with warnings " "or not)."
+    assert inst.concept[0].code == "Type"
+    assert (
+        inst.concept[0].definition == "A place holder that means any kind of data type"
     )
-    assert inst.concept[0].display == "Success"
-    assert inst.concept[1].code == "4"
-    assert inst.concept[1].definition == (
-        "The action was not successful due to some kind of minor "
-        "failure (often equivalent to an HTTP 400 response)."
+    assert inst.concept[0].display == "Type"
+    assert inst.concept[1].code == "Any"
+    assert (
+        inst.concept[1].definition == "A place holder that means any kind of resource"
     )
-    assert inst.concept[1].display == "Minor failure"
-    assert inst.concept[2].code == "8"
-    assert inst.concept[2].definition == (
-        "The action was not successful due to some kind of unexpected"
-        " error (often equivalent to an HTTP 500 response)."
-    )
-    assert inst.concept[2].display == "Serious failure"
-    assert inst.concept[3].code == "12"
-    assert inst.concept[3].definition == (
-        "An error of such magnitude occurred that the system is no "
-        "longer available for use (i.e. the system died)."
-    )
-    assert inst.concept[3].display == "Major failure"
+    assert inst.concept[1].display == "Any"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -623,20 +153,23 @@ def impl_codesystem_6(inst):
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == "Indicates whether the event succeeded or failed."
+    assert inst.description == (
+        "A list of the base types defined by this version of the FHIR"
+        " specification - types that are defined, but for which only "
+        "specializations actually are created."
+    )
     assert inst.experimental is False
     assert (
         inst.extension[0].url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/valueset-special-status"
             }
         ).valueUri
     )
-    assert inst.extension[0].valueCode == "sec"
     assert (
         inst.extension[1].url
         == ExternalValidatorModel.model_validate(
@@ -645,204 +178,95 @@ def impl_codesystem_6(inst):
             }
         ).valueUri
     )
-    assert inst.extension[1].valueCode == "trial-use"
+    assert inst.extension[1].valueCode == "normative"
     assert (
         inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-normative-version"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueCode == "4.0.0"
+    assert (
+        inst.extension[3].url
         == ExternalValidatorModel.model_validate(
             {
                 "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
             }
         ).valueUri
     )
-    assert inst.extension[2].valueInteger == 3
-    assert inst.id == "audit-event-outcome"
+    assert inst.extension[3].valueInteger == 5
     assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.455"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
-        ).valueInstant
-    )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "AuditEventOutcome"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "AuditEventOutcome"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/audit-event-outcome"}
-        ).valueUri
-    )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/audit-event-outcome"
-    assert inst.version == "4.3.0"
-
-
-def test_codesystem_6(base_settings):
-    """No. 6 tests collection for CodeSystem.
-    Test File: codesystem-audit-event-outcome.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "codesystem-audit-event-outcome.json"
-    )
-    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
-    assert "CodeSystem" == inst.get_resource_type()
-
-    impl_codesystem_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CodeSystem" == data["resourceType"]
-
-    inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_6(inst2)
-
-
-def impl_codesystem_7(inst):
-    assert inst.caseSensitive is True
-    assert inst.concept[0].code == "disclosure-ca"
-    assert (
-        inst.concept[0].definition == "Canadian health information disclosure policy."
-    )
-    assert inst.concept[0].display == "Disclosure-CA"
-    assert inst.concept[1].code == "disclosure-us"
-    assert (
-        inst.concept[1].definition
-        == "United States health information disclosure policy."
-    )
-    assert inst.concept[1].display == "Disclosure-US"
-    assert inst.content == "complete"
-    assert inst.copyright == "This is an example set."
-    assert inst.description == "This value set includes sample Contract Subtype codes."
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
+        inst.extension[4].url
         == ExternalValidatorModel.model_validate(
             {
                 "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
             }
         ).valueUri
     )
-    assert inst.extension[0].valueCode == "fm"
-    assert inst.id == "contract-subtype"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.0"
+    assert inst.extension[4].valueCode == "fhir"
+    assert inst.id == "abstract-types"
     assert (
         inst.meta.lastUpdated
         == ExternalValidatorModel.model_validate(
             {"valueInstant": "2022-05-28T12:47:40.239+10:00"}
         ).valueInstant
     )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "ContractSubtypeCodes"
-    assert inst.status == "draft"
+    assert inst.name == "AbstractType"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "active"
     assert inst.text.status == "generated"
-    assert inst.title == "Contract Subtype Codes"
+    assert inst.title == "AbstractType"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/contract-subtype"}
+            {"valueUri": "http://hl7.org/fhir/abstract-types"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
 
 
-def test_codesystem_7(base_settings):
-    """No. 7 tests collection for CodeSystem.
-    Test File: codesystem-contract-subtype.json
+def test_codesystem_2(base_settings):
+    """No. 2 tests collection for CodeSystem.
+    Test File: codesystem-abstract-types.json
     """
-    filename = base_settings["unittest_data_dir"] / "codesystem-contract-subtype.json"
+    filename = base_settings["unittest_data_dir"] / "codesystem-abstract-types.json"
     inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
     assert "CodeSystem" == inst.get_resource_type()
 
-    impl_codesystem_7(inst)
+    impl_codesystem_2(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "CodeSystem" == data["resourceType"]
 
     inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_7(inst2)
+    impl_codesystem_2(inst2)
 
 
-def impl_codesystem_8(inst):
+def impl_codesystem_3(inst):
     assert inst.caseSensitive is True
-    assert inst.concept[0].code == "create"
-    assert inst.concept[0].definition == (
-        "create(type : string) - type is passed through to the "
-        "application on the standard API, and must be known by it."
+    assert inst.concept[0].code == "active"
+    assert inst.concept[0].definition == "This account is active and may be used."
+    assert inst.concept[0].display == "Active"
+    assert inst.concept[1].code == "inactive"
+    assert inst.concept[1].definition == (
+        "This account is inactive and should not be used to track "
+        "financial information."
     )
-    assert inst.concept[0].display == "create"
-    assert inst.concept[1].code == "copy"
-    assert inst.concept[1].definition == "copy(source)."
-    assert inst.concept[1].display == "copy"
-    assert inst.concept[2].code == "truncate"
-    assert (
-        inst.concept[2].definition
-        == "truncate(source, length) - source must be stringy type."
+    assert inst.concept[1].display == "Inactive"
+    assert inst.concept[2].code == "entered-in-error"
+    assert inst.concept[2].definition == (
+        "This instance should not have been part of this patient's " "medical record."
     )
-    assert inst.concept[2].display == "truncate"
-    assert inst.concept[3].code == "escape"
-    assert inst.concept[3].definition == (
-        "escape(source, fmt1, fmt2) - change source from one kind of "
-        "escaping to another (plain, java, xml, json). note that this"
-        " is for when the string itself is escaped."
-    )
-    assert inst.concept[3].display == "escape"
-    assert inst.concept[4].code == "cast"
-    assert inst.concept[4].definition == (
-        "cast(source, type?) - case source from one type to another. "
-        "target type can be left as implicit if there is one and only"
-        " one target type known."
-    )
-    assert inst.concept[4].display == "cast"
-    assert inst.concept[5].code == "append"
-    assert (
-        inst.concept[5].definition == "append(source...) - source is element or string."
-    )
-    assert inst.concept[5].display == "append"
-    assert inst.concept[6].code == "translate"
-    assert (
-        inst.concept[6].definition
-        == "translate(source, uri_of_map) - use the translate operation."
-    )
-    assert inst.concept[6].display == "translate"
-    assert inst.concept[7].code == "reference"
-    assert inst.concept[7].definition == (
-        "reference(source : object) - return a string that references"
-        " the provided tree properly."
-    )
-    assert inst.concept[7].display == "reference"
-    assert inst.concept[8].code == "dateOp"
-    assert (
-        inst.concept[8].definition
-        == "Perform a date operation. *Parameters to be documented*."
-    )
-    assert inst.concept[8].display == "dateOp"
-    assert inst.concept[9].code == "uuid"
-    assert (
-        inst.concept[9].definition
-        == "Generate a random UUID (in lowercase). No Parameters."
-    )
-    assert inst.concept[9].display == "uuid"
+    assert inst.concept[2].display == "Entered in error"
+    assert inst.concept[3].code == "on-hold"
+    assert inst.concept[3].definition == "This account is on hold."
+    assert inst.concept[3].display == "On Hold"
+    assert inst.concept[4].code == "unknown"
+    assert inst.concept[4].definition == "The account status is unknown."
+    assert inst.concept[4].display == "Unknown"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -854,7 +278,7 @@ def impl_codesystem_8(inst):
             {"valueDateTime": "2021-01-17T07:06:13+11:00"}
         ).valueDateTime
     )
-    assert inst.description == "How data is copied/created."
+    assert inst.description == "Indicates whether the account is available to be used."
     assert inst.experimental is False
     assert (
         inst.extension[0].url
@@ -864,7 +288,7 @@ def impl_codesystem_8(inst):
             }
         ).valueUri
     )
-    assert inst.extension[0].valueCode == "fhir"
+    assert inst.extension[0].valueCode == "pa"
     assert (
         inst.extension[1].url
         == ExternalValidatorModel.model_validate(
@@ -883,14 +307,14 @@ def impl_codesystem_8(inst):
         ).valueUri
     )
     assert inst.extension[2].valueInteger == 2
-    assert inst.id == "map-transform"
+    assert inst.id == "account-status"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "urn:ietf:rfc:3986"}
         ).valueUri
     )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.682"
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.727"
     assert (
         inst.meta.lastUpdated
         == ExternalValidatorModel.model_validate(
@@ -901,111 +325,47 @@ def impl_codesystem_8(inst):
         inst.meta.profile[0]
         == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
     )
-    assert inst.name == "StructureMapTransform"
+    assert inst.name == "AccountStatus"
     assert inst.publisher == "HL7 (FHIR Project)"
     assert inst.status == "draft"
     assert inst.text.status == "generated"
-    assert inst.title == "StructureMapTransform"
+    assert inst.title == "AccountStatus"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/map-transform"}
+            {"valueUri": "http://hl7.org/fhir/account-status"}
         ).valueUri
     )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/map-transform"
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/account-status"
     assert inst.version == "4.3.0"
 
 
-def test_codesystem_8(base_settings):
-    """No. 8 tests collection for CodeSystem.
-    Test File: codesystem-map-transform.json
+def test_codesystem_3(base_settings):
+    """No. 3 tests collection for CodeSystem.
+    Test File: codesystem-account-status.json
     """
-    filename = base_settings["unittest_data_dir"] / "codesystem-map-transform.json"
+    filename = base_settings["unittest_data_dir"] / "codesystem-account-status.json"
     inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
     assert "CodeSystem" == inst.get_resource_type()
 
-    impl_codesystem_8(inst)
+    impl_codesystem_3(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "CodeSystem" == data["resourceType"]
 
     inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_8(inst2)
+    impl_codesystem_3(inst2)
 
 
-def impl_codesystem_9(inst):
+def impl_codesystem_4(inst):
     assert inst.caseSensitive is True
-    assert inst.concept[0].code == "contraindicated-only-with"
-    assert (
-        inst.concept[0].definition
-        == "Only contraindicated if the other therapy is given"
-    )
-    assert (
-        inst.concept[0].display == "Only contraindicated if the other therapy is given"
-    )
-    assert inst.concept[1].code == "contraindicated-except-with"
-    assert (
-        inst.concept[1].definition
-        == "Contraindicated unless the other therapy is given"
-    )
-    assert (
-        inst.concept[1].display == "Contraindicated unless the other therapy is given"
-    )
-    assert inst.concept[2].code == "indicated-only-with"
-    assert inst.concept[2].definition == (
-        "Indicated only when the other therapy is given (co-" "occurrent)"
-    )
-    assert inst.concept[2].display == (
-        "Indicated only when the other therapy is given (co-" "occurrent)"
-    )
-    assert inst.concept[3].code == "indicated-except-with"
-    assert (
-        inst.concept[3].definition == "Indicated except when the other therapy is given"
-    )
-    assert inst.concept[3].display == "Indicated except when the other therapy is given"
-    assert inst.concept[4].code == "indicated-only-before"
-    assert inst.concept[4].definition == (
-        "Indicated only if the other therapy is planned to be given "
-        "afterwards (prep)"
-    )
-    assert inst.concept[4].display == (
-        "Indicated only if the other therapy is planned to be given "
-        "afterwards (prep)"
-    )
-    assert inst.concept[5].code == "indicated-only-before"
-    assert inst.concept[5].definition == (
-        "Indicated only if the other therapy was given before " "(follow-up)"
-    )
-    assert inst.concept[5].display == (
-        "Indicated only if the other therapy was given before " "(follow-up)"
-    )
-    assert inst.concept[6].code == "replace-other-therapy"
-    assert inst.concept[6].definition == "Indicated to replace the other therapy"
-    assert inst.concept[6].display == "Indicated to replace the other therapy"
-    assert inst.concept[7].code == "replace-other-therapy-contraindicated"
-    assert (
-        inst.concept[7].definition
-        == "Indicated to replace the other contraindicated therapy."
-    )
-    assert (
-        inst.concept[7].display
-        == "Indicated to replace the other contraindicated therapy"
-    )
-    assert inst.concept[8].code == "replace-other-therapy-not-tolerated"
-    assert inst.concept[8].definition == (
-        "Indicated to replace the other therapy not well tolerated by" " patient"
-    )
-    assert inst.concept[8].display == (
-        "Indicated to replace the other therapy not well tolerated by" " patient"
-    )
-    assert inst.concept[9].code == "replace-other-therapy-not-effective"
-    assert inst.concept[9].definition == (
-        "Indicated to replace the other therapy not effective on " "patient"
-    )
-    assert inst.concept[9].display == (
-        "Indicated to replace the other therapy not effective on " "patient"
-    )
+    assert inst.concept[0].code == "single"
+    assert inst.concept[0].definition == "The action may only be selected one time."
+    assert inst.concept[0].display == "Single"
+    assert inst.concept[1].code == "multiple"
+    assert inst.concept[1].definition == "The action may be selected multiple times."
+    assert inst.concept[1].display == "Multiple"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -1014,12 +374,12 @@ def impl_codesystem_9(inst):
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-08-15T16:55:11+11:00"}
+            {"valueDateTime": "2021-01-05T10:01:24+11:00"}
         ).valueDateTime
     )
     assert inst.description == (
-        "Classification of relationship between a therapy and a "
-        "contraindication or an indication."
+        "Defines behavior for an action or a group for how many times"
+        " that item may be repeated."
     )
     assert inst.experimental is False
     assert (
@@ -1030,124 +390,7 @@ def impl_codesystem_9(inst):
             }
         ).valueUri
     )
-    assert inst.extension[0].valueCode == "brr"
-    assert (
-        inst.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
-            }
-        ).valueUri
-    )
-    assert inst.extension[1].valueCode == "trial-use"
-    assert (
-        inst.extension[2].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
-            }
-        ).valueUri
-    )
-    assert inst.extension[2].valueInteger == 1
-    assert inst.id == "therapy-relationship-type"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.1560"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
-        ).valueInstant
-    )
-    assert (
-        inst.meta.profile[0]
-        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
-    )
-    assert inst.name == "TherapyRelationshipType"
-    assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "TherapyRelationshipType"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/therapy-relationship-type"}
-        ).valueUri
-    )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/therapy-relationship-type"
-    assert inst.version == "4.3.0"
-
-
-def test_codesystem_9(base_settings):
-    """No. 9 tests collection for CodeSystem.
-    Test File: codesystem-therapy-relationship-type.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "codesystem-therapy-relationship-type.json"
-    )
-    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
-    assert "CodeSystem" == inst.get_resource_type()
-
-    impl_codesystem_9(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CodeSystem" == data["resourceType"]
-
-    inst2 = codesystem.CodeSystem(**data)
-    impl_codesystem_9(inst2)
-
-
-def impl_codesystem_10(inst):
-    assert inst.caseSensitive is True
-    assert inst.concept[0].code == "registered"
-    assert inst.concept[0].definition == (
-        "The existence of the imaging study is registered, but there "
-        "is nothing yet available."
-    )
-    assert inst.concept[0].display == "Registered"
-    assert inst.concept[1].code == "available"
-    assert inst.concept[1].definition == (
-        "At least one instance has been associated with this imaging " "study."
-    )
-    assert inst.concept[1].display == "Available"
-    assert inst.concept[2].code == "cancelled"
-    assert inst.concept[2].definition == (
-        "The imaging study is unavailable because the imaging study "
-        "was not started or not completed (also sometimes called "
-        '"aborted").'
-    )
-    assert inst.concept[2].display == "Cancelled"
-    assert inst.concept[3].code == "entered-in-error"
-    assert inst.concept[3].display == "Entered in Error"
-    assert inst.concept[4].code == "unknown"
-    assert inst.concept[4].display == "Unknown"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
-    assert inst.content == "complete"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
-        ).valueDateTime
-    )
-    assert inst.description == "The status of the ImagingStudy."
-    assert inst.experimental is False
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueCode == "ii"
+    assert inst.extension[0].valueCode == "cds"
     assert (
         inst.extension[1].url
         == ExternalValidatorModel.model_validate(
@@ -1166,14 +409,14 @@ def impl_codesystem_10(inst):
         ).valueUri
     )
     assert inst.extension[2].valueInteger == 3
-    assert inst.id == "imagingstudy-status"
+    assert inst.id == "action-cardinality-behavior"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "urn:ietf:rfc:3986"}
         ).valueUri
     )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.4.991"
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.808"
     assert (
         inst.meta.lastUpdated
         == ExternalValidatorModel.model_validate(
@@ -1184,28 +427,736 @@ def impl_codesystem_10(inst):
         inst.meta.profile[0]
         == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
     )
-    assert inst.name == "ImagingStudyStatus"
+    assert inst.name == "ActionCardinalityBehavior"
     assert inst.publisher == "HL7 (FHIR Project)"
     assert inst.status == "draft"
     assert inst.text.status == "generated"
-    assert inst.title == "ImagingStudyStatus"
+    assert inst.title == "ActionCardinalityBehavior"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/imagingstudy-status"}
+            {"valueUri": "http://hl7.org/fhir/action-cardinality-behavior"}
         ).valueUri
     )
-    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/imagingstudy-status"
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-cardinality-behavior"
+    assert inst.version == "4.3.0"
+
+
+def test_codesystem_4(base_settings):
+    """No. 4 tests collection for CodeSystem.
+    Test File: codesystem-action-cardinality-behavior.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "codesystem-action-cardinality-behavior.json"
+    )
+    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
+    assert "CodeSystem" == inst.get_resource_type()
+
+    impl_codesystem_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CodeSystem" == data["resourceType"]
+
+    inst2 = codesystem.CodeSystem(**data)
+    impl_codesystem_4(inst2)
+
+
+def impl_codesystem_5(inst):
+    assert inst.caseSensitive is True
+    assert inst.concept[0].code == "send-message"
+    assert inst.concept[0].definition == (
+        "The action indicates that a particular message should be "
+        "sent to a participant in the process."
+    )
+    assert inst.concept[0].display == "Send a message"
+    assert inst.concept[1].code == "collect-information"
+    assert inst.concept[1].definition == (
+        "The action indicates that information should be collected "
+        "from a participant in the process."
+    )
+    assert inst.concept[1].display == "Collect information"
+    assert inst.concept[2].code == "prescribe-medication"
+    assert inst.concept[2].definition == (
+        "The action indicates that a particular medication should be "
+        "prescribed to the patient."
+    )
+    assert inst.concept[2].display == "Prescribe a medication"
+    assert inst.concept[3].code == "recommend-immunization"
+    assert inst.concept[3].definition == (
+        "The action indicates that a particular immunization should " "be performed."
+    )
+    assert inst.concept[3].display == "Recommend an immunization"
+    assert inst.concept[4].code == "order-service"
+    assert inst.concept[4].definition == (
+        "The action indicates that a particular service should be " "provided."
+    )
+    assert inst.concept[4].display == "Order a service"
+    assert inst.concept[5].code == "propose-diagnosis"
+    assert inst.concept[5].definition == (
+        "The action indicates that a particular diagnosis should be " "proposed."
+    )
+    assert inst.concept[5].display == "Propose a diagnosis"
+    assert inst.concept[6].code == "record-detected-issue"
+    assert inst.concept[6].definition == (
+        "The action indicates that a particular detected issue should" " be recorded."
+    )
+    assert inst.concept[6].display == "Record a detected issue"
+    assert inst.concept[7].code == "record-inference"
+    assert inst.concept[7].definition == (
+        "The action indicates that a particular inference should be " "recorded."
+    )
+    assert inst.concept[7].display == "Record an inference"
+    assert inst.concept[8].code == "report-flag"
+    assert inst.concept[8].definition == (
+        "The action indicates that a particular flag should be " "reported."
+    )
+    assert inst.concept[8].display == "Report a flag"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert inst.content == "complete"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2020-12-28T16:55:11+11:00"}
+        ).valueDateTime
+    )
+    assert inst.description == "Provides examples of actions to be performed."
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueCode == "cds"
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "draft"
+    assert (
+        inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueInteger == 1
+    assert inst.id == "action-code"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.0"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.meta.profile[0]
+        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    )
+    assert inst.name == "ActionCode"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "ActionCode"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/action-code"}
+        ).valueUri
+    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-code"
+    assert inst.version == "4.3.0"
+
+
+def test_codesystem_5(base_settings):
+    """No. 5 tests collection for CodeSystem.
+    Test File: codesystem-action-code.json
+    """
+    filename = base_settings["unittest_data_dir"] / "codesystem-action-code.json"
+    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
+    assert "CodeSystem" == inst.get_resource_type()
+
+    impl_codesystem_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CodeSystem" == data["resourceType"]
+
+    inst2 = codesystem.CodeSystem(**data)
+    impl_codesystem_5(inst2)
+
+
+def impl_codesystem_6(inst):
+    assert inst.caseSensitive is True
+    assert inst.concept[0].code == "applicability"
+    assert inst.concept[0].definition == (
+        "The condition describes whether or not a given action is " "applicable."
+    )
+    assert inst.concept[0].display == "Applicability"
+    assert inst.concept[1].code == "start"
+    assert (
+        inst.concept[1].definition
+        == "The condition is a starting condition for the action."
+    )
+    assert inst.concept[1].display == "Start"
+    assert inst.concept[2].code == "stop"
+    assert (
+        inst.concept[2].definition
+        == "The condition is a stop, or exit condition for the action."
+    )
+    assert inst.concept[2].display == "Stop"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert inst.content == "complete"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-05T10:01:24+11:00"}
+        ).valueDateTime
+    )
+    assert (
+        inst.description
+        == "Defines the kinds of conditions that can appear on actions."
+    )
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueCode == "cds"
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert (
+        inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueInteger == 3
+    assert inst.id == "action-condition-kind"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.816"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.meta.profile[0]
+        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    )
+    assert inst.name == "ActionConditionKind"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "ActionConditionKind"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/action-condition-kind"}
+        ).valueUri
+    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-condition-kind"
+    assert inst.version == "4.3.0"
+
+
+def test_codesystem_6(base_settings):
+    """No. 6 tests collection for CodeSystem.
+    Test File: codesystem-action-condition-kind.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "codesystem-action-condition-kind.json"
+    )
+    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
+    assert "CodeSystem" == inst.get_resource_type()
+
+    impl_codesystem_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CodeSystem" == data["resourceType"]
+
+    inst2 = codesystem.CodeSystem(**data)
+    impl_codesystem_6(inst2)
+
+
+def impl_codesystem_7(inst):
+    assert inst.caseSensitive is True
+    assert inst.concept[0].code == "visual-group"
+    assert inst.concept[0].definition == (
+        "Any group marked with this behavior should be displayed as a"
+        " visual group to the end user."
+    )
+    assert inst.concept[0].display == "Visual Group"
+    assert inst.concept[1].code == "logical-group"
+    assert inst.concept[1].definition == (
+        "A group with this behavior logically groups its sub-"
+        "elements, and may be shown as a visual group to the end "
+        "user, but it is not required to do so."
+    )
+    assert inst.concept[1].display == "Logical Group"
+    assert inst.concept[2].code == "sentence-group"
+    assert inst.concept[2].display == "Sentence Group"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert inst.content == "complete"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-05T10:01:24+11:00"}
+        ).valueDateTime
+    )
+    assert inst.description == "Defines organization behavior of a group."
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueCode == "cds"
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert (
+        inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueInteger == 3
+    assert inst.id == "action-grouping-behavior"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.800"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.meta.profile[0]
+        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    )
+    assert inst.name == "ActionGroupingBehavior"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "ActionGroupingBehavior"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/action-grouping-behavior"}
+        ).valueUri
+    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-grouping-behavior"
+    assert inst.version == "4.3.0"
+
+
+def test_codesystem_7(base_settings):
+    """No. 7 tests collection for CodeSystem.
+    Test File: codesystem-action-grouping-behavior.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "codesystem-action-grouping-behavior.json"
+    )
+    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
+    assert "CodeSystem" == inst.get_resource_type()
+
+    impl_codesystem_7(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CodeSystem" == data["resourceType"]
+
+    inst2 = codesystem.CodeSystem(**data)
+    impl_codesystem_7(inst2)
+
+
+def impl_codesystem_8(inst):
+    assert inst.caseSensitive is True
+    assert inst.concept[0].code == "patient"
+    assert (
+        inst.concept[0].definition == "The participant is the patient under evaluation."
+    )
+    assert inst.concept[0].display == "Patient"
+    assert inst.concept[1].code == "practitioner"
+    assert inst.concept[1].definition == (
+        "The participant is a practitioner involved in the patient's " "care."
+    )
+    assert inst.concept[1].display == "Practitioner"
+    assert inst.concept[2].code == "related-person"
+    assert (
+        inst.concept[2].definition
+        == "The participant is a person related to the patient."
+    )
+    assert inst.concept[2].display == "Related Person"
+    assert inst.concept[3].code == "device"
+    assert inst.concept[3].definition == (
+        "The participant is a system or device used in the care of " "the patient."
+    )
+    assert inst.concept[3].display == "Device"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert inst.content == "complete"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-05T10:01:24+11:00"}
+        ).valueDateTime
+    )
+    assert inst.description == "The type of participant for the action."
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueCode == "cds"
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert (
+        inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueInteger == 3
+    assert inst.id == "action-participant-type"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.812"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.meta.profile[0]
+        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    )
+    assert inst.name == "ActionParticipantType"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "ActionParticipantType"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/action-participant-type"}
+        ).valueUri
+    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-participant-type"
+    assert inst.version == "4.3.0"
+
+
+def test_codesystem_8(base_settings):
+    """No. 8 tests collection for CodeSystem.
+    Test File: codesystem-action-participant-type.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "codesystem-action-participant-type.json"
+    )
+    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
+    assert "CodeSystem" == inst.get_resource_type()
+
+    impl_codesystem_8(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CodeSystem" == data["resourceType"]
+
+    inst2 = codesystem.CodeSystem(**data)
+    impl_codesystem_8(inst2)
+
+
+def impl_codesystem_9(inst):
+    assert inst.caseSensitive is True
+    assert inst.concept[0].code == "yes"
+    assert inst.concept[0].display == "Yes"
+    assert inst.concept[1].code == "no"
+    assert inst.concept[1].display == "No"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert inst.content == "complete"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-05T10:01:24+11:00"}
+        ).valueDateTime
+    )
+    assert (
+        inst.description
+        == "Defines selection frequency behavior for an action or group."
+    )
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueCode == "cds"
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "trial-use"
+    assert (
+        inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueInteger == 3
+    assert inst.id == "action-precheck-behavior"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.806"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.meta.profile[0]
+        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    )
+    assert inst.name == "ActionPrecheckBehavior"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "ActionPrecheckBehavior"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/action-precheck-behavior"}
+        ).valueUri
+    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-precheck-behavior"
+    assert inst.version == "4.3.0"
+
+
+def test_codesystem_9(base_settings):
+    """No. 9 tests collection for CodeSystem.
+    Test File: codesystem-action-precheck-behavior.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "codesystem-action-precheck-behavior.json"
+    )
+    inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
+    assert "CodeSystem" == inst.get_resource_type()
+
+    impl_codesystem_9(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CodeSystem" == data["resourceType"]
+
+    inst2 = codesystem.CodeSystem(**data)
+    impl_codesystem_9(inst2)
+
+
+def impl_codesystem_10(inst):
+    assert inst.caseSensitive is True
+    assert inst.concept[0].code == "off-pathway"
+    assert inst.concept[0].definition == (
+        "The action should be performed because the patient was "
+        "determined to be off pathway."
+    )
+    assert inst.concept[0].display == "Off pathway"
+    assert inst.concept[1].code == "risk-assessment"
+    assert inst.concept[1].definition == (
+        "The action should be performed based on a particular risk " "assessment."
+    )
+    assert inst.concept[1].display == "Risk assessment"
+    assert inst.concept[2].code == "care-gap"
+    assert inst.concept[2].definition == (
+        "The action should be performed to address a detected care " "gap."
+    )
+    assert inst.concept[2].display == "Care gap detected"
+    assert inst.concept[3].code == "drug-drug-interaction"
+    assert inst.concept[3].definition == (
+        "The action should be performed to address a detected "
+        "potential drug-drug interaction."
+    )
+    assert inst.concept[3].display == "Drug-drug interaction"
+    assert inst.concept[4].code == "quality-measure"
+    assert inst.concept[4].definition == (
+        "The action should be performed to bring the patient's care "
+        "in line with a quality measure."
+    )
+    assert inst.concept[4].display == "Quality measure"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert inst.content == "complete"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2020-12-28T16:55:11+11:00"}
+        ).valueDateTime
+    )
+    assert (
+        inst.description == "Provides examples of reasons for actions to be performed."
+    )
+    assert inst.experimental is False
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+            }
+        ).valueUri
+    )
+    assert inst.extension[0].valueCode == "cds"
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].valueCode == "draft"
+    assert (
+        inst.extension[2].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm"
+            }
+        ).valueUri
+    )
+    assert inst.extension[2].valueInteger == 1
+    assert inst.id == "action-reason-code"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.1.0"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2022-05-28T13:47:40.239+11:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.meta.profile[0]
+        == "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    )
+    assert inst.name == "ActionReasonCode"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "ActionReasonCode"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/action-reason-code"}
+        ).valueUri
+    )
+    assert inst.valueSet == "http://hl7.org/fhir/ValueSet/action-reason-code"
     assert inst.version == "4.3.0"
 
 
 def test_codesystem_10(base_settings):
     """No. 10 tests collection for CodeSystem.
-    Test File: codesystem-imagingstudy-status.json
+    Test File: codesystem-action-reason-code.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "codesystem-imagingstudy-status.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "codesystem-action-reason-code.json"
     inst = codesystem.CodeSystem.model_validate_json(filename.read_bytes())
     assert "CodeSystem" == inst.get_resource_type()
 

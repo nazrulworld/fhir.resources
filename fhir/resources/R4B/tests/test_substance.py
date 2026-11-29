@@ -7,90 +7,10 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import substance
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_substance_1(inst):
-    assert inst.category[0].coding[0].code == "chemical"
-    assert inst.category[0].coding[0].display == "Chemical"
-    assert (
-        inst.category[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/substance-category"}
-        ).valueUri
-    )
-    assert inst.code.coding[0].code == "333346007"
-    assert inst.code.coding[0].display == "Silver nitrate 20% solution (product)"
-    assert (
-        inst.code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.description == "Solution for silver nitrate stain"
-    assert inst.id == "f204"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://acme.org/identifiers/substances"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "15970"
-    assert (
-        inst.instance[0].expiry
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2018-01-01"}
-        ).valueDateTime
-    )
-    assert (
-        inst.instance[0].identifier.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://acme.org/identifiers/substances/lot"}
-        ).valueUri
-    )
-    assert inst.instance[0].identifier.value == "AB94687"
-    assert inst.instance[0].quantity.code == "mL"
-    assert (
-        inst.instance[0].quantity.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert inst.instance[0].quantity.unit == "mL"
-    assert float(inst.instance[0].quantity.value) == float(100)
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-
-
-def test_substance_1(base_settings):
-    """No. 1 tests collection for Substance.
-    Test File: substance-example-silver-nitrate-product.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "substance-example-silver-nitrate-product.json"
-    )
-    inst = substance.Substance.model_validate_json(filename.read_bytes())
-    assert "Substance" == inst.get_resource_type()
-
-    impl_substance_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Substance" == data["resourceType"]
-
-    inst2 = substance.Substance(**data)
-    impl_substance_1(inst2)
-
-
-def impl_substance_2(inst):
     assert inst.category[0].coding[0].code == "drug"
     assert inst.category[0].coding[0].display == "Drug or Medicament"
     assert (
@@ -162,14 +82,53 @@ def impl_substance_2(inst):
     assert inst.text.status == "generated"
 
 
-def test_substance_2(base_settings):
-    """No. 2 tests collection for Substance.
+def test_substance_1(base_settings):
+    """No. 1 tests collection for Substance.
     Test File: substance-example-amoxicillin-clavulanate.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "substance-example-amoxicillin-clavulanate.json"
     )
+    inst = substance.Substance.model_validate_json(filename.read_bytes())
+    assert "Substance" == inst.get_resource_type()
+
+    impl_substance_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Substance" == data["resourceType"]
+
+    inst2 = substance.Substance(**data)
+    impl_substance_1(inst2)
+
+
+def impl_substance_2(inst):
+    assert inst.code.coding[0].code == "406466009"
+    assert inst.code.coding[0].display == "House dust allergen"
+    assert (
+        inst.code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.id == "f201"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+
+
+def test_substance_2(base_settings):
+    """No. 2 tests collection for Substance.
+    Test File: substance-example-f201-dust.json
+    """
+    filename = base_settings["unittest_data_dir"] / "substance-example-f201-dust.json"
     inst = substance.Substance.model_validate_json(filename.read_bytes())
     assert "Substance" == inst.get_resource_type()
 
@@ -184,6 +143,48 @@ def test_substance_2(base_settings):
 
 
 def impl_substance_3(inst):
+    assert inst.code.coding[0].code == "3092008"
+    assert inst.code.coding[0].display == "Staphylococcus Aureus"
+    assert (
+        inst.code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.id == "f202"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+
+
+def test_substance_3(base_settings):
+    """No. 3 tests collection for Substance.
+    Test File: substance-example-f202-staphylococcus.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "substance-example-f202-staphylococcus.json"
+    )
+    inst = substance.Substance.model_validate_json(filename.read_bytes())
+    assert "Substance" == inst.get_resource_type()
+
+    impl_substance_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Substance" == data["resourceType"]
+
+    inst2 = substance.Substance(**data)
+    impl_substance_3(inst2)
+
+
+def impl_substance_4(inst):
     assert inst.category[0].coding[0].code == "chemical"
     assert inst.category[0].coding[0].display == "Chemical"
     assert (
@@ -219,52 +220,13 @@ def impl_substance_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_substance_3(base_settings):
-    """No. 3 tests collection for Substance.
+def test_substance_4(base_settings):
+    """No. 4 tests collection for Substance.
     Test File: substance-example-f203-potassium.json
     """
     filename = (
         base_settings["unittest_data_dir"] / "substance-example-f203-potassium.json"
     )
-    inst = substance.Substance.model_validate_json(filename.read_bytes())
-    assert "Substance" == inst.get_resource_type()
-
-    impl_substance_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Substance" == data["resourceType"]
-
-    inst2 = substance.Substance(**data)
-    impl_substance_3(inst2)
-
-
-def impl_substance_4(inst):
-    assert inst.code.coding[0].code == "406466009"
-    assert inst.code.coding[0].display == "House dust allergen"
-    assert (
-        inst.code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.id == "f201"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-
-
-def test_substance_4(base_settings):
-    """No. 4 tests collection for Substance.
-    Test File: substance-example-f201-dust.json
-    """
-    filename = base_settings["unittest_data_dir"] / "substance-example-f201-dust.json"
     inst = substance.Substance.model_validate_json(filename.read_bytes())
     assert "Substance" == inst.get_resource_type()
 
@@ -279,6 +241,86 @@ def test_substance_4(base_settings):
 
 
 def impl_substance_5(inst):
+    assert inst.category[0].coding[0].code == "chemical"
+    assert inst.category[0].coding[0].display == "Chemical"
+    assert (
+        inst.category[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/substance-category"}
+        ).valueUri
+    )
+    assert inst.code.coding[0].code == "333346007"
+    assert inst.code.coding[0].display == "Silver nitrate 20% solution (product)"
+    assert (
+        inst.code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.description == "Solution for silver nitrate stain"
+    assert inst.id == "f204"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://acme.org/identifiers/substances"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "15970"
+    assert (
+        inst.instance[0].expiry
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2018-01-01"}
+        ).valueDateTime
+    )
+    assert (
+        inst.instance[0].identifier.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://acme.org/identifiers/substances/lot"}
+        ).valueUri
+    )
+    assert inst.instance[0].identifier.value == "AB94687"
+    assert inst.instance[0].quantity.code == "mL"
+    assert (
+        inst.instance[0].quantity.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert inst.instance[0].quantity.unit == "mL"
+    assert float(inst.instance[0].quantity.value) == float(100)
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+
+
+def test_substance_5(base_settings):
+    """No. 5 tests collection for Substance.
+    Test File: substance-example-silver-nitrate-product.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "substance-example-silver-nitrate-product.json"
+    )
+    inst = substance.Substance.model_validate_json(filename.read_bytes())
+    assert "Substance" == inst.get_resource_type()
+
+    impl_substance_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Substance" == data["resourceType"]
+
+    inst2 = substance.Substance(**data)
+    impl_substance_5(inst2)
+
+
+def impl_substance_6(inst):
     assert inst.category[0].coding[0].code == "allergen"
     assert inst.category[0].coding[0].display == "Allergen"
     assert (
@@ -308,53 +350,11 @@ def impl_substance_5(inst):
     assert inst.text.status == "generated"
 
 
-def test_substance_5(base_settings):
-    """No. 5 tests collection for Substance.
+def test_substance_6(base_settings):
+    """No. 6 tests collection for Substance.
     Test File: substance-example.json
     """
     filename = base_settings["unittest_data_dir"] / "substance-example.json"
-    inst = substance.Substance.model_validate_json(filename.read_bytes())
-    assert "Substance" == inst.get_resource_type()
-
-    impl_substance_5(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Substance" == data["resourceType"]
-
-    inst2 = substance.Substance(**data)
-    impl_substance_5(inst2)
-
-
-def impl_substance_6(inst):
-    assert inst.code.coding[0].code == "3092008"
-    assert inst.code.coding[0].display == "Staphylococcus Aureus"
-    assert (
-        inst.code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.id == "f202"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-
-
-def test_substance_6(base_settings):
-    """No. 6 tests collection for Substance.
-    Test File: substance-example-f202-staphylococcus.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "substance-example-f202-staphylococcus.json"
-    )
     inst = substance.Substance.model_validate_json(filename.read_bytes())
     assert "Substance" == inst.get_resource_type()
 

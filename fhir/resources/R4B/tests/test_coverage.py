@@ -7,7 +7,7 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import coverage
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_coverage_1(inst):
@@ -144,67 +144,6 @@ def test_coverage_1(base_settings):
 
 def impl_coverage_2(inst):
     assert inst.beneficiary.reference == "Patient/5"
-    assert inst.id == "SP1234"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hospitalx.com/selfpayagreement"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "SP12345678"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.payor[0].reference == "Patient/5"
-    assert (
-        inst.period.end
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2012-03-17"}
-        ).valueDateTime
-    )
-    assert inst.relationship.coding[0].code == "self"
-    assert inst.status == "active"
-    assert inst.subscriber.reference == "Patient/5"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
-        " rendering of a Self Pay Agreement.</div>"
-    )
-    assert inst.text.status == "generated"
-    assert inst.type.coding[0].code == "pay"
-    assert inst.type.coding[0].display == "PAY"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/coverage-selfpay"}
-        ).valueUri
-    )
-
-
-def test_coverage_2(base_settings):
-    """No. 2 tests collection for Coverage.
-    Test File: coverage-example-selfpay.json
-    """
-    filename = base_settings["unittest_data_dir"] / "coverage-example-selfpay.json"
-    inst = coverage.Coverage.model_validate_json(filename.read_bytes())
-    assert "Coverage" == inst.get_resource_type()
-
-    impl_coverage_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Coverage" == data["resourceType"]
-
-    inst2 = coverage.Coverage(**data)
-    impl_coverage_2(inst2)
-
-
-def impl_coverage_3(inst):
-    assert inst.beneficiary.reference == "Patient/5"
     assert inst.id == "7547E"
     assert (
         inst.identifier[0].system
@@ -252,11 +191,72 @@ def impl_coverage_3(inst):
     )
 
 
-def test_coverage_3(base_settings):
-    """No. 3 tests collection for Coverage.
+def test_coverage_2(base_settings):
+    """No. 2 tests collection for Coverage.
     Test File: coverage-example-ehic.json
     """
     filename = base_settings["unittest_data_dir"] / "coverage-example-ehic.json"
+    inst = coverage.Coverage.model_validate_json(filename.read_bytes())
+    assert "Coverage" == inst.get_resource_type()
+
+    impl_coverage_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Coverage" == data["resourceType"]
+
+    inst2 = coverage.Coverage(**data)
+    impl_coverage_2(inst2)
+
+
+def impl_coverage_3(inst):
+    assert inst.beneficiary.reference == "Patient/5"
+    assert inst.id == "SP1234"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hospitalx.com/selfpayagreement"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "SP12345678"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.payor[0].reference == "Patient/5"
+    assert (
+        inst.period.end
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2012-03-17"}
+        ).valueDateTime
+    )
+    assert inst.relationship.coding[0].code == "self"
+    assert inst.status == "active"
+    assert inst.subscriber.reference == "Patient/5"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
+        " rendering of a Self Pay Agreement.</div>"
+    )
+    assert inst.text.status == "generated"
+    assert inst.type.coding[0].code == "pay"
+    assert inst.type.coding[0].display == "PAY"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/coverage-selfpay"}
+        ).valueUri
+    )
+
+
+def test_coverage_3(base_settings):
+    """No. 3 tests collection for Coverage.
+    Test File: coverage-example-selfpay.json
+    """
+    filename = base_settings["unittest_data_dir"] / "coverage-example-selfpay.json"
     inst = coverage.Coverage.model_validate_json(filename.read_bytes())
     assert "Coverage" == inst.get_resource_type()
 

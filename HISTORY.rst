@@ -2,10 +2,23 @@
 History
 =======
 
-8.3.1 (unreleased)
+8.4.0 (unreleased)
 ------------------
+Breaking
 
-- Nothing changed yet.
+- Minimum requirement for ``fhir-core`` version is now ``1.1.12``. See changes log here https://github.com/nazrulworld/fhir-core/blob/1.1.12/HISTORY.rst#history
+
+Fixes
+
+- Rename import__ext and class__ext to match import_fhir and class_fhir - #216
+
+- Remove repeated choice Reference entries from STU3 element sequences - #217
+
+- Valid leap-second values (23:59:60) are rejected for dateTime, instant and time #212 (comes with fhir-core upgrade)
+
+- R4B Extension: accept JSON _valueX siblings for value[x] primitives #204 (comes with fhir-core upgrade)
+
+- Decimal values lose precision during serialization — Decimal('19') becomes 19.0 in both model_dump() and model_dump_json() #203 (comes with fhir-core)
 
 
 8.3.0 (2026-07-03)

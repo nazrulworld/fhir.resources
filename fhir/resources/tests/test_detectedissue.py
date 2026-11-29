@@ -121,6 +121,41 @@ def test_detectedissue_2(base_settings):
 
 
 def impl_detectedissue_3(inst):
+    assert inst.id == "lab"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.status == "final"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">[Put rendering ' "here]</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_detectedissue_3(base_settings):
+    """No. 3 tests collection for DetectedIssue.
+    Test File: detectedissue-example-lab.json
+    """
+    filename = base_settings["unittest_data_dir"] / "detectedissue-example-lab.json"
+    inst = detectedissue.DetectedIssue.model_validate_json(filename.read_bytes())
+    assert "DetectedIssue" == inst.get_resource_type()
+
+    impl_detectedissue_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "DetectedIssue" == data["resourceType"]
+
+    inst2 = detectedissue.DetectedIssue(**data)
+    impl_detectedissue_3(inst2)
+
+
+def impl_detectedissue_4(inst):
     assert inst.category[0].coding[0].code == "DRG"
     assert inst.category[0].coding[0].display == "Drug Interaction Alert"
     assert (
@@ -186,46 +221,11 @@ def impl_detectedissue_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_detectedissue_3(base_settings):
-    """No. 3 tests collection for DetectedIssue.
+def test_detectedissue_4(base_settings):
+    """No. 4 tests collection for DetectedIssue.
     Test File: detectedissue-example.json
     """
     filename = base_settings["unittest_data_dir"] / "detectedissue-example.json"
-    inst = detectedissue.DetectedIssue.model_validate_json(filename.read_bytes())
-    assert "DetectedIssue" == inst.get_resource_type()
-
-    impl_detectedissue_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "DetectedIssue" == data["resourceType"]
-
-    inst2 = detectedissue.DetectedIssue(**data)
-    impl_detectedissue_3(inst2)
-
-
-def impl_detectedissue_4(inst):
-    assert inst.id == "lab"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.status == "final"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">[Put rendering ' "here]</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_detectedissue_4(base_settings):
-    """No. 4 tests collection for DetectedIssue.
-    Test File: detectedissue-example-lab.json
-    """
-    filename = base_settings["unittest_data_dir"] / "detectedissue-example-lab.json"
     inst = detectedissue.DetectedIssue.model_validate_json(filename.read_bytes())
     assert "DetectedIssue" == inst.get_resource_type()
 

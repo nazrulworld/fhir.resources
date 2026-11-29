@@ -52,6 +52,8 @@ and allows you to create and manipulate FHIR resources in Python. You can then u
 
 **Experimental XML and YAML serialization and deserialization supports. See [Advanced Usages] section!**
 
+**Documentation:** https://nazrulworld.github.io/fhir.resources/
+
 FHIR® Version Info
 ------------------
 

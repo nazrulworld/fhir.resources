@@ -65,6 +65,13 @@ coverage: ## check code coverage quickly with the default Python
 	coverage html
 	$(BROWSER) htmlcov/index.html
 
+docs: ## build the HTML documentation and open it in a browser
+	$(MAKE) -C docs html
+	$(BROWSER) docs/_build/html/index.html
+
+docs-test: ## run every code example in the documentation
+	$(MAKE) -C docs doctest
+
 release: dist ## package and upload a release
 	twine upload dist/*
 

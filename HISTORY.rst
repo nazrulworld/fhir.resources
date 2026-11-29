@@ -339,7 +339,7 @@ Fixes
 
 Improvements
 
-- orjson_ supports have been available as default json ``dumps`` and ``loads`` for Model.
+- `orjson <https://github.com/ijl/orjson>`__ supports have been available as default json ``dumps`` and ``loads`` for Model.
 
 - ``FHIRAbstractModel::get_json_encoder`` class method now available, which return pydantic compatible json encoder callable, can be used with any json serializer.
 

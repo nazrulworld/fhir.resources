@@ -65,7 +65,7 @@ Ready to contribute? Here's how to set up `fhir.resources` for local development
     $ git clone git@github.com:your_name_here/fhir.resources.git
 
 3. Install your local copy into a virtualenv. Assuming you have pipenv installed
-   (but don't worry you could use simply virtualenv and install from ``requirements_dev.txt ),
+   (but don't worry you could use simply virtualenv and install from ``requirements_dev.txt``),
    this is how you set up your fork for local development::
 
     $ cd fhir.resources/
@@ -137,6 +137,7 @@ For R4, the directory is `fhir/resources/` and for DSTU2 and STU3 the
 directories are `fhir/resources/DSTU2/` and `fhir/resources/STU3/`.
 
 After adding you resource, you need to add it to couple of additional places:
+
 1. `fhirtypes.py` in the FHIR version your resource belongs to. This includes
    both the resource and the inner elements you created for it.
 2. Add relevant entries inside the list `MODEL_CLASSES` at

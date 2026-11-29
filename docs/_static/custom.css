@@ -1,0 +1,16 @@
+/* Small additions on top of the Furo theme. */
+.lead p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-foreground-secondary);
+  margin-top: 0;
+}
+.badges p { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.75rem 0 1.25rem; }
+.badges img { margin: 0; }
+.feature-grid .sd-card-title { font-size: 1rem; }
+.feature-grid .sd-card { transition: border-color 0.15s ease; }
+.feature-grid .sd-card:hover { border-color: var(--color-brand-primary); }
+.trademark p { font-size: 0.8rem; color: var(--color-foreground-muted); }
+/* Catalogue tables: keep the long import column readable on small screens. */
+table.fhir-catalogue { font-size: 0.85rem; }
+table.fhir-catalogue td:nth-child(2) code { white-space: normal; word-break: break-word; }

@@ -1,4 +1,5 @@
 graft fhir
+prune fhir/.cache
 prune fhir/resources/tests
 prune fhir/resources/STU3/tests
 prune fhir/resources/R4B/tests

@@ -1,3 +1,4 @@
+import decimal
 import hashlib
 import io
 import os
@@ -5,6 +6,7 @@ import pathlib
 import shutil
 import sys
 import tempfile
+import typing
 import zipfile
 from os.path import dirname
 
@@ -20,13 +22,16 @@ from fhir_core.types import (
 )
 from pydantic import BaseModel, Field
 
+from tests import patch_stu3_test
+
+patch_stu3_test.apply()
 EXAMPLE_RESOURCES_URL = (
     "https://github.com/nazrulworld/hl7-archives/raw/"
     "0.4.0/FHIR/STU3/"
     "3.0.2-examples-json.zip"
 )
-ROOT_PATH = dirname(dirname(dirname(dirname(os.path.abspath(__file__)))))
-CACHE_PATH = os.path.join(ROOT_PATH, ".cache")
+ROOT_PATH = dirname(dirname(dirname(dirname(dirname(os.path.abspath(__file__))))))
+CACHE_PATH = os.path.join(ROOT_PATH, ".cache", "STU3")
 
 
 def download_and_store(url, path):
@@ -94,6 +99,19 @@ def base_settings():
 
     os.environ.pop("FHIR_UNITTEST_DATADIR")
     shutil.rmtree(temp_data_dir)
+
+
+def bytes_validator(v: typing.Any) -> typing.Union[bytes]:
+    if isinstance(v, bytes):
+        return v
+    elif isinstance(v, bytearray):
+        return bytes(v)
+    elif isinstance(v, str):
+        return v.encode()
+    elif isinstance(v, (float, int, decimal.Decimal)):
+        return str(v).encode()
+    else:
+        raise ValueError
 
 
 class ExternalValidatorModel(BaseModel):

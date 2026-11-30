@@ -11,6 +11,124 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_careplan_1(inst):
+    assert (
+        inst.activity[0].performedActivity[0].reference.reference == "Encounter/example"
+    )
+    assert inst.activity[0].plannedActivityReference.reference == "#activity-1"
+    assert inst.activity[1].plannedActivityReference.reference == "#activity-2"
+    assert inst.addresses[0].reference.display == "obesity"
+    assert inst.addresses[0].reference.reference == "#p1"
+    assert inst.careTeam[0].reference == "#careteam"
+    assert inst.contained[0].id == "p1"
+    assert inst.contained[1].id == "careteam"
+    assert inst.contained[2].id == "goal"
+    assert inst.contained[3].id == "activity-1"
+    assert inst.contained[4].id == "activity-2"
+    assert inst.goal[0].reference == "#goal"
+    assert inst.id == "gpvisit"
+    assert inst.intent == "plan"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2013-01-01T10:30:00+00:00"}
+        ).valueDateTime
+    )
+    assert inst.status == "active"
+    assert inst.subject.display == "Peter James Chalmers"
+    assert inst.subject.reference == "Patient/100"
+    assert inst.text.status == "additional"
+
+
+def test_careplan_1(base_settings):
+    """No. 1 tests collection for CarePlan.
+    Test File: careplan-example-GPVisit.json
+    """
+    filename = base_settings["unittest_data_dir"] / "careplan-example-GPVisit.json"
+    inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
+    assert "CarePlan" == inst.get_resource_type()
+
+    impl_careplan_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CarePlan" == data["resourceType"]
+
+    inst2 = careplan.CarePlan(**data)
+    impl_careplan_1(inst2)
+
+
+def impl_careplan_2(inst):
+    assert inst.activity[0].plannedActivityReference.reference == "#activity"
+    assert inst.addresses[0].reference.display == "?????"
+    assert inst.addresses[0].reference.reference == "Condition/f201"
+    assert inst.careTeam[0].reference == "#careteam"
+    assert inst.contained[0].id == "careteam"
+    assert inst.contained[1].id == "goal"
+    assert inst.contained[2].id == "activity"
+    assert inst.goal[0].reference == "#goal"
+    assert inst.id == "f001"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.bmc.nl/zorgportal/identifiers/careplans"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "CP2903"
+    assert inst.intent == "plan"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.period.end
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2011-06-27"}
+        ).valueDateTime
+    )
+    assert (
+        inst.period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2011-06-26"}
+        ).valueDateTime
+    )
+    assert inst.status == "completed"
+    assert inst.subject.display == "P. van de Heuvel"
+    assert inst.subject.reference == "Patient/f001"
+    assert inst.text.status == "generated"
+
+
+def test_careplan_2(base_settings):
+    """No. 2 tests collection for CarePlan.
+    Test File: careplan-example-f001-heart.json
+    """
+    filename = base_settings["unittest_data_dir"] / "careplan-example-f001-heart.json"
+    inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
+    assert "CarePlan" == inst.get_resource_type()
+
+    impl_careplan_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CarePlan" == data["resourceType"]
+
+    inst2 = careplan.CarePlan(**data)
+    impl_careplan_2(inst2)
+
+
+def impl_careplan_3(inst):
     assert inst.activity[0].plannedActivityReference.reference == "#activity"
     assert inst.addresses[0].reference.display == "?????"
     assert inst.addresses[0].reference.reference == "Condition/f201"
@@ -55,99 +173,11 @@ def impl_careplan_1(inst):
     assert inst.text.status == "generated"
 
 
-def test_careplan_1(base_settings):
-    """No. 1 tests collection for CarePlan.
+def test_careplan_3(base_settings):
+    """No. 3 tests collection for CarePlan.
     Test File: careplan-example-f002-lung.json
     """
     filename = base_settings["unittest_data_dir"] / "careplan-example-f002-lung.json"
-    inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
-    assert "CarePlan" == inst.get_resource_type()
-
-    impl_careplan_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CarePlan" == data["resourceType"]
-
-    inst2 = careplan.CarePlan(**data)
-    impl_careplan_1(inst2)
-
-
-def impl_careplan_2(inst):
-    assert (
-        inst.activity[0].performedActivity[0].reference.display == "Roel's Chemotherapy"
-    )
-    assert inst.activity[0].performedActivity[0].reference.reference == "Procedure/f201"
-    assert (
-        inst.activity[0].plannedActivityReference.reference
-        == "RequestOrchestration/example"
-    )
-    assert inst.addresses[0].reference.display == "Roel's head-neck tumor"
-    assert inst.addresses[0].reference.reference == "Condition/f202"
-    assert inst.careTeam[0].reference == "#careteam"
-    assert inst.contained[0].id == "careteam"
-    assert inst.contained[1].id == "goal"
-    assert inst.goal[0].reference == "#goal"
-    assert inst.id == "f202"
-    assert inst.intent == "plan"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.status == "active"
-    assert inst.subject.display == "Roel"
-    assert inst.subject.reference == "Patient/f201"
-    assert inst.text.status == "generated"
-
-
-def test_careplan_2(base_settings):
-    """No. 2 tests collection for CarePlan.
-    Test File: careplan-example-f202-malignancy.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "careplan-example-f202-malignancy.json"
-    )
-    inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
-    assert "CarePlan" == inst.get_resource_type()
-
-    impl_careplan_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CarePlan" == data["resourceType"]
-
-    inst2 = careplan.CarePlan(**data)
-    impl_careplan_2(inst2)
-
-
-def impl_careplan_3(inst):
-    assert inst.id == "obesity-narrative"
-    assert inst.intent == "plan"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.status == "active"
-    assert inst.subject.display == "Peter James Chalmers"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.status == "additional"
-
-
-def test_careplan_3(base_settings):
-    """No. 3 tests collection for CarePlan.
-    Test File: careplan-example-obesity-narrative.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "careplan-example-obesity-narrative.json"
-    )
     inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
     assert "CarePlan" == inst.get_resource_type()
 
@@ -162,46 +192,23 @@ def test_careplan_3(base_settings):
 
 
 def impl_careplan_4(inst):
-    assert inst.activity[0].performedActivity[0].concept.coding[0].code == "6397004"
+    assert inst.activity[0].plannedActivityReference.reference == "#activity"
+    assert inst.addresses[0].reference.display == "?????"
+    assert inst.addresses[0].reference.reference == "Condition/f201"
+    assert inst.careTeam[0].reference == "#careteam"
+    assert inst.contained[0].id == "careteam"
+    assert inst.contained[1].id == "goal"
+    assert inst.contained[2].id == "activity"
+    assert inst.goal[0].reference == "#goal"
+    assert inst.id == "f003"
     assert (
-        inst.activity[0].performedActivity[0].concept.coding[0].display
-        == "Muscular strength development exercise"
-    )
-    assert (
-        inst.activity[0].performedActivity[0].concept.coding[0].system
+        inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
+            {"valueUri": "http://www.bmc.nl/zorgportal/identifiers/careplans"}
         ).valueUri
     )
-    assert (
-        inst.activity[0].plannedActivityReference.reference
-        == "ServiceRequest/benchpress"
-    )
-    assert inst.addresses[0].reference.display == "obesity"
-    assert inst.addresses[0].reference.reference == "#p1"
-    assert inst.basedOn[0].display == "Management of Type 2 Diabetes"
-    assert inst.careTeam[0].reference == "CareTeam/example"
-    assert inst.category[0].text == "Weight management plan"
-    assert inst.contained[0].id == "p1"
-    assert (
-        inst.created
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2016-01-01"}
-        ).valueDateTime
-    )
-    assert inst.custodian.display == "Dr Adam Careful"
-    assert inst.custodian.reference == "Practitioner/example"
-    assert inst.description == "Manage obesity and weight loss"
-    assert inst.encounter.reference == "Encounter/home"
-    assert inst.goal[0].reference == "Goal/example"
-    assert inst.id == "example"
-    assert inst.identifier[0].value == "12345"
-    assert (
-        inst.instantiatesUri[0]
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/protocol-for-obesity"}
-        ).valueUri
-    )
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "CP3953"
     assert inst.intent == "plan"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
@@ -211,25 +218,29 @@ def impl_careplan_4(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert inst.partOf[0].display == "Overall wellness plan"
     assert (
         inst.period.end
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-06-01"}
+            {"valueDateTime": "2013-03-08T09:30:10+01:00"}
         ).valueDateTime
     )
-    assert inst.replaces[0].display == "Plan from urgent care clinic"
-    assert inst.status == "active"
-    assert inst.subject.display == "Peter James Chalmers"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.status == "additional"
+    assert (
+        inst.period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2013-03-08T09:00:10+01:00"}
+        ).valueDateTime
+    )
+    assert inst.status == "completed"
+    assert inst.subject.display == "P. van de Heuvel"
+    assert inst.subject.reference == "Patient/f001"
+    assert inst.text.status == "generated"
 
 
 def test_careplan_4(base_settings):
     """No. 4 tests collection for CarePlan.
-    Test File: careplan-example.json
+    Test File: careplan-example-f003-pharynx.json
     """
-    filename = base_settings["unittest_data_dir"] / "careplan-example.json"
+    filename = base_settings["unittest_data_dir"] / "careplan-example-f003-pharynx.json"
     inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
     assert "CarePlan" == inst.get_resource_type()
 
@@ -304,20 +315,20 @@ def test_careplan_5(base_settings):
 
 def impl_careplan_6(inst):
     assert (
-        inst.activity[0].performedActivity[0].reference.reference == "Encounter/example"
+        inst.activity[0].performedActivity[0].reference.display == "Roel's Chemotherapy"
     )
-    assert inst.activity[0].plannedActivityReference.reference == "#activity-1"
-    assert inst.activity[1].plannedActivityReference.reference == "#activity-2"
-    assert inst.addresses[0].reference.display == "obesity"
-    assert inst.addresses[0].reference.reference == "#p1"
+    assert inst.activity[0].performedActivity[0].reference.reference == "Procedure/f201"
+    assert (
+        inst.activity[0].plannedActivityReference.reference
+        == "RequestOrchestration/example"
+    )
+    assert inst.addresses[0].reference.display == "Roel's head-neck tumor"
+    assert inst.addresses[0].reference.reference == "Condition/f202"
     assert inst.careTeam[0].reference == "#careteam"
-    assert inst.contained[0].id == "p1"
-    assert inst.contained[1].id == "careteam"
-    assert inst.contained[2].id == "goal"
-    assert inst.contained[3].id == "activity-1"
-    assert inst.contained[4].id == "activity-2"
+    assert inst.contained[0].id == "careteam"
+    assert inst.contained[1].id == "goal"
     assert inst.goal[0].reference == "#goal"
-    assert inst.id == "gpvisit"
+    assert inst.id == "f202"
     assert inst.intent == "plan"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
@@ -327,23 +338,19 @@ def impl_careplan_6(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert (
-        inst.period.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2013-01-01T10:30:00+00:00"}
-        ).valueDateTime
-    )
     assert inst.status == "active"
-    assert inst.subject.display == "Peter James Chalmers"
-    assert inst.subject.reference == "Patient/100"
-    assert inst.text.status == "additional"
+    assert inst.subject.display == "Roel"
+    assert inst.subject.reference == "Patient/f201"
+    assert inst.text.status == "generated"
 
 
 def test_careplan_6(base_settings):
     """No. 6 tests collection for CarePlan.
-    Test File: careplan-example-GPVisit.json
+    Test File: careplan-example-f202-malignancy.json
     """
-    filename = base_settings["unittest_data_dir"] / "careplan-example-GPVisit.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "careplan-example-f202-malignancy.json"
+    )
     inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
     assert "CarePlan" == inst.get_resource_type()
 
@@ -358,6 +365,61 @@ def test_careplan_6(base_settings):
 
 
 def impl_careplan_7(inst):
+    assert inst.activity[0].plannedActivityReference.reference == "#activity"
+    assert inst.addresses[0].reference.display == "Roel's sepsis"
+    assert inst.addresses[0].reference.reference == "Condition/f203"
+    assert inst.careTeam[0].reference == "#careteam"
+    assert inst.contained[0].id == "careteam"
+    assert inst.contained[1].id == "goal"
+    assert inst.contained[2].id == "activity"
+    assert inst.goal[0].reference == "#goal"
+    assert inst.id == "f203"
+    assert inst.intent == "plan"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.period.end
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2013-04-21"}
+        ).valueDateTime
+    )
+    assert (
+        inst.period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2013-04-14"}
+        ).valueDateTime
+    )
+    assert inst.status == "completed"
+    assert inst.subject.display == "Roel"
+    assert inst.subject.reference == "Patient/f201"
+    assert inst.text.status == "generated"
+
+
+def test_careplan_7(base_settings):
+    """No. 7 tests collection for CarePlan.
+    Test File: careplan-example-f203-sepsis.json
+    """
+    filename = base_settings["unittest_data_dir"] / "careplan-example-f203-sepsis.json"
+    inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
+    assert "CarePlan" == inst.get_resource_type()
+
+    impl_careplan_7(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CarePlan" == data["resourceType"]
+
+    inst2 = careplan.CarePlan(**data)
+    impl_careplan_7(inst2)
+
+
+def impl_careplan_8(inst):
     assert (
         inst.activity[0].plannedActivityReference.reference
         == "ServiceRequest/activity-1"
@@ -527,74 +589,11 @@ def impl_careplan_7(inst):
     assert inst.text.status == "generated"
 
 
-def test_careplan_7(base_settings):
-    """No. 7 tests collection for CarePlan.
+def test_careplan_8(base_settings):
+    """No. 8 tests collection for CarePlan.
     Test File: careplan-example-integrated.json
     """
     filename = base_settings["unittest_data_dir"] / "careplan-example-integrated.json"
-    inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
-    assert "CarePlan" == inst.get_resource_type()
-
-    impl_careplan_7(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CarePlan" == data["resourceType"]
-
-    inst2 = careplan.CarePlan(**data)
-    impl_careplan_7(inst2)
-
-
-def impl_careplan_8(inst):
-    assert inst.activity[0].plannedActivityReference.reference == "#activity"
-    assert inst.addresses[0].reference.display == "?????"
-    assert inst.addresses[0].reference.reference == "Condition/f201"
-    assert inst.careTeam[0].reference == "#careteam"
-    assert inst.contained[0].id == "careteam"
-    assert inst.contained[1].id == "goal"
-    assert inst.contained[2].id == "activity"
-    assert inst.goal[0].reference == "#goal"
-    assert inst.id == "f003"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.bmc.nl/zorgportal/identifiers/careplans"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "official"
-    assert inst.identifier[0].value == "CP3953"
-    assert inst.intent == "plan"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert (
-        inst.period.end
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2013-03-08T09:30:10+01:00"}
-        ).valueDateTime
-    )
-    assert (
-        inst.period.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2013-03-08T09:00:10+01:00"}
-        ).valueDateTime
-    )
-    assert inst.status == "completed"
-    assert inst.subject.display == "P. van de Heuvel"
-    assert inst.subject.reference == "Patient/f001"
-    assert inst.text.status == "generated"
-
-
-def test_careplan_8(base_settings):
-    """No. 8 tests collection for CarePlan.
-    Test File: careplan-example-f003-pharynx.json
-    """
-    filename = base_settings["unittest_data_dir"] / "careplan-example-f003-pharynx.json"
     inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
     assert "CarePlan" == inst.get_resource_type()
 
@@ -609,23 +608,7 @@ def test_careplan_8(base_settings):
 
 
 def impl_careplan_9(inst):
-    assert inst.activity[0].plannedActivityReference.reference == "#activity"
-    assert inst.addresses[0].reference.display == "?????"
-    assert inst.addresses[0].reference.reference == "Condition/f201"
-    assert inst.careTeam[0].reference == "#careteam"
-    assert inst.contained[0].id == "careteam"
-    assert inst.contained[1].id == "goal"
-    assert inst.contained[2].id == "activity"
-    assert inst.goal[0].reference == "#goal"
-    assert inst.id == "f001"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.bmc.nl/zorgportal/identifiers/careplans"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "official"
-    assert inst.identifier[0].value == "CP2903"
+    assert inst.id == "obesity-narrative"
     assert inst.intent == "plan"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
@@ -635,29 +618,19 @@ def impl_careplan_9(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert (
-        inst.period.end
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2011-06-27"}
-        ).valueDateTime
-    )
-    assert (
-        inst.period.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2011-06-26"}
-        ).valueDateTime
-    )
-    assert inst.status == "completed"
-    assert inst.subject.display == "P. van de Heuvel"
-    assert inst.subject.reference == "Patient/f001"
-    assert inst.text.status == "generated"
+    assert inst.status == "active"
+    assert inst.subject.display == "Peter James Chalmers"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.status == "additional"
 
 
 def test_careplan_9(base_settings):
     """No. 9 tests collection for CarePlan.
-    Test File: careplan-example-f001-heart.json
+    Test File: careplan-example-obesity-narrative.json
     """
-    filename = base_settings["unittest_data_dir"] / "careplan-example-f001-heart.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "careplan-example-obesity-narrative.json"
+    )
     inst = careplan.CarePlan.model_validate_json(filename.read_bytes())
     assert "CarePlan" == inst.get_resource_type()
 

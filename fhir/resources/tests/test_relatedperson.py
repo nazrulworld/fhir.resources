@@ -16,6 +16,79 @@ def impl_relatedperson_1(inst):
         inst.birthDate
         == ExternalValidatorModel.model_validate({"valueDate": "2000-01-01"}).valueDate
     )
+    assert inst.gender == "male"
+    assert inst.id == "relatedPersonDenovoFather"
+    assert inst.identifier[0].assigner.display == "Child Hospital"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-01"}
+        ).valueDateTime
+    )
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.somesystemabc.net/identifiers/persons"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert inst.identifier[0].type.coding[0].display == "Medical record number"
+    assert (
+        inst.identifier[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "temp"
+    assert inst.identifier[0].value == "11113"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].family == "Doe"
+    assert inst.name[0].given[0] == "John"
+    assert inst.name[0].given[1] == "Father"
+    assert inst.name[0].use == "official"
+    assert inst.patient.reference == "Patient/denovoChild"
+    assert inst.relationship[0].coding[0].code == "NFTH"
+    assert inst.relationship[0].coding[0].display == "natural Father"
+    assert (
+        inst.relationship[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+
+
+def test_relatedperson_1(base_settings):
+    """No. 1 tests collection for RelatedPerson.
+    Test File: RelatedPerson-denovoFather.json
+    """
+    filename = base_settings["unittest_data_dir"] / "RelatedPerson-denovoFather.json"
+    inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
+    assert "RelatedPerson" == inst.get_resource_type()
+
+    impl_relatedperson_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "RelatedPerson" == data["resourceType"]
+
+    inst2 = relatedperson.RelatedPerson(**data)
+    impl_relatedperson_1(inst2)
+
+
+def impl_relatedperson_2(inst):
+    assert inst.active is True
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2000-01-01"}).valueDate
+    )
     assert inst.gender == "female"
     assert inst.id == "relatedPersonDenovoMother"
     assert inst.identifier[0].assigner.display == "Child Hospital"
@@ -65,74 +138,11 @@ def impl_relatedperson_1(inst):
     assert inst.text.status == "generated"
 
 
-def test_relatedperson_1(base_settings):
-    """No. 1 tests collection for RelatedPerson.
+def test_relatedperson_2(base_settings):
+    """No. 2 tests collection for RelatedPerson.
     Test File: RelatedPerson-denovoMother.json
     """
     filename = base_settings["unittest_data_dir"] / "RelatedPerson-denovoMother.json"
-    inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
-    assert "RelatedPerson" == inst.get_resource_type()
-
-    impl_relatedperson_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "RelatedPerson" == data["resourceType"]
-
-    inst2 = relatedperson.RelatedPerson(**data)
-    impl_relatedperson_1(inst2)
-
-
-def impl_relatedperson_2(inst):
-    assert inst.address[0].city == "PleasantVille"
-    assert inst.address[0].line[0] == "534 Erewhon St"
-    assert inst.address[0].postalCode == "3999"
-    assert inst.address[0].state == "Vic"
-    assert inst.address[0].use == "home"
-    assert inst.gender == "male"
-    assert inst.id == "peter"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name[0].family == "Chalmers"
-    assert inst.name[0].given[0] == "Peter"
-    assert inst.name[0].given[1] == "James"
-    assert inst.name[0].use == "official"
-    assert inst.patient.reference == "Patient/animal"
-    assert (
-        inst.period.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2012-03-11"}
-        ).valueDateTime
-    )
-    assert inst.photo[0].contentType == "image/jpeg"
-    assert (
-        inst.photo[0].url
-        == ExternalValidatorModel.model_validate({"valueUrl": "Binary/f012"}).valueUrl
-    )
-    assert inst.relationship[0].coding[0].code == "C"
-    assert (
-        inst.relationship[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
-        ).valueUri
-    )
-    assert inst.telecom[0].system == "phone"
-    assert inst.telecom[0].use == "work"
-    assert inst.telecom[0].value == "(03) 5555 6473"
-    assert inst.text.status == "generated"
-
-
-def test_relatedperson_2(base_settings):
-    """No. 2 tests collection for RelatedPerson.
-    Test File: relatedperson-example-peter.json
-    """
-    filename = base_settings["unittest_data_dir"] / "relatedperson-example-peter.json"
     inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
     assert "RelatedPerson" == inst.get_resource_type()
 
@@ -206,6 +216,64 @@ def test_relatedperson_3(base_settings):
 
 
 def impl_relatedperson_4(inst):
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "1963"}).valueDate
+    )
+    assert inst.gender == "female"
+    assert inst.id == "f002"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].text == "Ariadne Bor-Jansma"
+    assert inst.name[0].use == "usual"
+    assert inst.patient.reference == "Patient/f201"
+    assert (
+        inst.period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "1975"}
+        ).valueDateTime
+    )
+    assert inst.photo[0].contentType == "image/jpeg"
+    assert inst.relationship[0].coding[0].code == "SIGOTHR"
+    assert (
+        inst.relationship[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
+        ).valueUri
+    )
+    assert inst.telecom[0].system == "phone"
+    assert inst.telecom[0].use == "home"
+    assert inst.telecom[0].value == "+31201234567"
+    assert inst.text.status == "generated"
+
+
+def test_relatedperson_4(base_settings):
+    """No. 4 tests collection for RelatedPerson.
+    Test File: relatedperson-example-f002-ariadne.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "relatedperson-example-f002-ariadne.json"
+    )
+    inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
+    assert "RelatedPerson" == inst.get_resource_type()
+
+    impl_relatedperson_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "RelatedPerson" == data["resourceType"]
+
+    inst2 = relatedperson.RelatedPerson(**data)
+    impl_relatedperson_4(inst2)
+
+
+def impl_relatedperson_5(inst):
     assert inst.active is True
     assert inst.address[0].line[0] == "2222 Home Street"
     assert inst.address[0].use == "home"
@@ -256,8 +324,8 @@ def impl_relatedperson_4(inst):
     assert inst.text.status == "generated"
 
 
-def test_relatedperson_4(base_settings):
-    """No. 4 tests collection for RelatedPerson.
+def test_relatedperson_5(base_settings):
+    """No. 5 tests collection for RelatedPerson.
     Test File: relatedperson-example-newborn-mom.json
     """
     filename = (
@@ -266,17 +334,80 @@ def test_relatedperson_4(base_settings):
     inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
     assert "RelatedPerson" == inst.get_resource_type()
 
-    impl_relatedperson_4(inst)
+    impl_relatedperson_5(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "RelatedPerson" == data["resourceType"]
 
     inst2 = relatedperson.RelatedPerson(**data)
-    impl_relatedperson_4(inst2)
+    impl_relatedperson_5(inst2)
 
 
-def impl_relatedperson_5(inst):
+def impl_relatedperson_6(inst):
+    assert inst.address[0].city == "PleasantVille"
+    assert inst.address[0].line[0] == "534 Erewhon St"
+    assert inst.address[0].postalCode == "3999"
+    assert inst.address[0].state == "Vic"
+    assert inst.address[0].use == "home"
+    assert inst.gender == "male"
+    assert inst.id == "peter"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].family == "Chalmers"
+    assert inst.name[0].given[0] == "Peter"
+    assert inst.name[0].given[1] == "James"
+    assert inst.name[0].use == "official"
+    assert inst.patient.reference == "Patient/animal"
+    assert (
+        inst.period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2012-03-11"}
+        ).valueDateTime
+    )
+    assert inst.photo[0].contentType == "image/jpeg"
+    assert (
+        inst.photo[0].url
+        == ExternalValidatorModel.model_validate({"valueUrl": "Binary/f012"}).valueUrl
+    )
+    assert inst.relationship[0].coding[0].code == "C"
+    assert (
+        inst.relationship[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
+        ).valueUri
+    )
+    assert inst.telecom[0].system == "phone"
+    assert inst.telecom[0].use == "work"
+    assert inst.telecom[0].value == "(03) 5555 6473"
+    assert inst.text.status == "generated"
+
+
+def test_relatedperson_6(base_settings):
+    """No. 6 tests collection for RelatedPerson.
+    Test File: relatedperson-example-peter.json
+    """
+    filename = base_settings["unittest_data_dir"] / "relatedperson-example-peter.json"
+    inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
+    assert "RelatedPerson" == inst.get_resource_type()
+
+    impl_relatedperson_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "RelatedPerson" == data["resourceType"]
+
+    inst2 = relatedperson.RelatedPerson(**data)
+    impl_relatedperson_6(inst2)
+
+
+def impl_relatedperson_7(inst):
     assert inst.active is True
     assert inst.address[0].city == "Paris"
     assert inst.address[0].country == "FRA"
@@ -328,142 +459,11 @@ def impl_relatedperson_5(inst):
     assert inst.text.status == "generated"
 
 
-def test_relatedperson_5(base_settings):
-    """No. 5 tests collection for RelatedPerson.
+def test_relatedperson_7(base_settings):
+    """No. 7 tests collection for RelatedPerson.
     Test File: relatedperson-example.json
     """
     filename = base_settings["unittest_data_dir"] / "relatedperson-example.json"
-    inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
-    assert "RelatedPerson" == inst.get_resource_type()
-
-    impl_relatedperson_5(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "RelatedPerson" == data["resourceType"]
-
-    inst2 = relatedperson.RelatedPerson(**data)
-    impl_relatedperson_5(inst2)
-
-
-def impl_relatedperson_6(inst):
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1963"}).valueDate
-    )
-    assert inst.gender == "female"
-    assert inst.id == "f002"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name[0].text == "Ariadne Bor-Jansma"
-    assert inst.name[0].use == "usual"
-    assert inst.patient.reference == "Patient/f201"
-    assert (
-        inst.period.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "1975"}
-        ).valueDateTime
-    )
-    assert inst.photo[0].contentType == "image/jpeg"
-    assert inst.relationship[0].coding[0].code == "SIGOTHR"
-    assert (
-        inst.relationship[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
-        ).valueUri
-    )
-    assert inst.telecom[0].system == "phone"
-    assert inst.telecom[0].use == "home"
-    assert inst.telecom[0].value == "+31201234567"
-    assert inst.text.status == "generated"
-
-
-def test_relatedperson_6(base_settings):
-    """No. 6 tests collection for RelatedPerson.
-    Test File: relatedperson-example-f002-ariadne.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "relatedperson-example-f002-ariadne.json"
-    )
-    inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
-    assert "RelatedPerson" == inst.get_resource_type()
-
-    impl_relatedperson_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "RelatedPerson" == data["resourceType"]
-
-    inst2 = relatedperson.RelatedPerson(**data)
-    impl_relatedperson_6(inst2)
-
-
-def impl_relatedperson_7(inst):
-    assert inst.active is True
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2000-01-01"}).valueDate
-    )
-    assert inst.gender == "male"
-    assert inst.id == "relatedPersonDenovoFather"
-    assert inst.identifier[0].assigner.display == "Child Hospital"
-    assert (
-        inst.identifier[0].period.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-01"}
-        ).valueDateTime
-    )
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.somesystemabc.net/identifiers/persons"}
-        ).valueUri
-    )
-    assert inst.identifier[0].type.coding[0].code == "MR"
-    assert inst.identifier[0].type.coding[0].display == "Medical record number"
-    assert (
-        inst.identifier[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "temp"
-    assert inst.identifier[0].value == "11113"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name[0].family == "Doe"
-    assert inst.name[0].given[0] == "John"
-    assert inst.name[0].given[1] == "Father"
-    assert inst.name[0].use == "official"
-    assert inst.patient.reference == "Patient/denovoChild"
-    assert inst.relationship[0].coding[0].code == "NFTH"
-    assert inst.relationship[0].coding[0].display == "natural Father"
-    assert (
-        inst.relationship[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-
-
-def test_relatedperson_7(base_settings):
-    """No. 7 tests collection for RelatedPerson.
-    Test File: RelatedPerson-denovoFather.json
-    """
-    filename = base_settings["unittest_data_dir"] / "RelatedPerson-denovoFather.json"
     inst = relatedperson.RelatedPerson.model_validate_json(filename.read_bytes())
     assert "RelatedPerson" == inst.get_resource_type()
 

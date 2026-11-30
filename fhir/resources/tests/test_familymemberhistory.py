@@ -11,6 +11,136 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_familymemberhistory_1(inst):
+    assert inst.condition[0].code.coding[0].code == "371041009"
+    assert inst.condition[0].code.coding[0].display == "Embolic Stroke"
+    assert (
+        inst.condition[0].code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.condition[0].code.text == "Stroke"
+    assert inst.condition[0].onsetAge.code == "a"
+    assert (
+        inst.condition[0].onsetAge.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert inst.condition[0].onsetAge.unit == "yr"
+    assert float(inst.condition[0].onsetAge.value) == float(56)
+    assert inst.id == "mother"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.patient.display == "Peter Patient"
+    assert inst.patient.reference == "Patient/100"
+    assert inst.relationship.coding[0].code == "MTH"
+    assert inst.relationship.coding[0].display == "mother"
+    assert (
+        inst.relationship.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
+        ).valueUri
+    )
+    assert inst.status == "completed"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">Mother died of a'
+        " stroke aged 56</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_familymemberhistory_1(base_settings):
+    """No. 1 tests collection for FamilyMemberHistory.
+    Test File: familymemberhistory-example-mother.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "familymemberhistory-example-mother.json"
+    )
+    inst = familymemberhistory.FamilyMemberHistory.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "FamilyMemberHistory" == inst.get_resource_type()
+
+    impl_familymemberhistory_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "FamilyMemberHistory" == data["resourceType"]
+
+    inst2 = familymemberhistory.FamilyMemberHistory(**data)
+    impl_familymemberhistory_1(inst2)
+
+
+def impl_familymemberhistory_2(inst):
+    assert inst.condition[0].code.coding[0].code == "700146008"
+    assert (
+        inst.condition[0].code.coding[0].display
+        == "No history of malignant neoplasm of breast"
+    )
+    assert (
+        inst.condition[0].code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.condition[0].code.text == "No history of malignant tumor of breast"
+    assert inst.id == "negation"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.patient.display == "Peter Patient"
+    assert inst.patient.reference == "Patient/100"
+    assert inst.relationship.coding[0].code == "MTH"
+    assert inst.relationship.coding[0].display == "mother"
+    assert (
+        inst.relationship.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
+        ).valueUri
+    )
+    assert inst.status == "completed"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">Mother has no '
+        "history of malignant tumor of breast</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_familymemberhistory_2(base_settings):
+    """No. 2 tests collection for FamilyMemberHistory.
+    Test File: familymemberhistory-example-negation.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "familymemberhistory-example-negation.json"
+    )
+    inst = familymemberhistory.FamilyMemberHistory.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "FamilyMemberHistory" == inst.get_resource_type()
+
+    impl_familymemberhistory_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "FamilyMemberHistory" == data["resourceType"]
+
+    inst2 = familymemberhistory.FamilyMemberHistory(**data)
+    impl_familymemberhistory_2(inst2)
+
+
+def impl_familymemberhistory_3(inst):
     assert inst.condition[0].code.coding[0].code == "315619001"
     assert inst.condition[0].code.coding[0].display == "Myocardial Infarction"
     assert (
@@ -92,141 +222,11 @@ def impl_familymemberhistory_1(inst):
     assert inst.text.status == "generated"
 
 
-def test_familymemberhistory_1(base_settings):
-    """No. 1 tests collection for FamilyMemberHistory.
+def test_familymemberhistory_3(base_settings):
+    """No. 3 tests collection for FamilyMemberHistory.
     Test File: familymemberhistory-example.json
     """
     filename = base_settings["unittest_data_dir"] / "familymemberhistory-example.json"
-    inst = familymemberhistory.FamilyMemberHistory.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "FamilyMemberHistory" == inst.get_resource_type()
-
-    impl_familymemberhistory_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "FamilyMemberHistory" == data["resourceType"]
-
-    inst2 = familymemberhistory.FamilyMemberHistory(**data)
-    impl_familymemberhistory_1(inst2)
-
-
-def impl_familymemberhistory_2(inst):
-    assert inst.condition[0].code.coding[0].code == "700146008"
-    assert (
-        inst.condition[0].code.coding[0].display
-        == "No history of malignant neoplasm of breast"
-    )
-    assert (
-        inst.condition[0].code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.condition[0].code.text == "No history of malignant tumor of breast"
-    assert inst.id == "negation"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.patient.display == "Peter Patient"
-    assert inst.patient.reference == "Patient/100"
-    assert inst.relationship.coding[0].code == "MTH"
-    assert inst.relationship.coding[0].display == "mother"
-    assert (
-        inst.relationship.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
-        ).valueUri
-    )
-    assert inst.status == "completed"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">Mother has no '
-        "history of malignant tumor of breast</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_familymemberhistory_2(base_settings):
-    """No. 2 tests collection for FamilyMemberHistory.
-    Test File: familymemberhistory-example-negation.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "familymemberhistory-example-negation.json"
-    )
-    inst = familymemberhistory.FamilyMemberHistory.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "FamilyMemberHistory" == inst.get_resource_type()
-
-    impl_familymemberhistory_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "FamilyMemberHistory" == data["resourceType"]
-
-    inst2 = familymemberhistory.FamilyMemberHistory(**data)
-    impl_familymemberhistory_2(inst2)
-
-
-def impl_familymemberhistory_3(inst):
-    assert inst.condition[0].code.coding[0].code == "371041009"
-    assert inst.condition[0].code.coding[0].display == "Embolic Stroke"
-    assert (
-        inst.condition[0].code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.condition[0].code.text == "Stroke"
-    assert inst.condition[0].onsetAge.code == "a"
-    assert (
-        inst.condition[0].onsetAge.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert inst.condition[0].onsetAge.unit == "yr"
-    assert float(inst.condition[0].onsetAge.value) == float(56)
-    assert inst.id == "mother"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.patient.display == "Peter Patient"
-    assert inst.patient.reference == "Patient/100"
-    assert inst.relationship.coding[0].code == "MTH"
-    assert inst.relationship.coding[0].display == "mother"
-    assert (
-        inst.relationship.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
-        ).valueUri
-    )
-    assert inst.status == "completed"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">Mother died of a'
-        " stroke aged 56</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_familymemberhistory_3(base_settings):
-    """No. 3 tests collection for FamilyMemberHistory.
-    Test File: familymemberhistory-example-mother.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "familymemberhistory-example-mother.json"
-    )
     inst = familymemberhistory.FamilyMemberHistory.model_validate_json(
         filename.read_bytes()
     )

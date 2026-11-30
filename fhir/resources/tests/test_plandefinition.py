@@ -11,155 +11,29 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_plandefinition_1(inst):
+    assert inst.action[0].condition[0].expression.expression == "NoScreening"
+    assert inst.action[0].condition[0].expression.language == "text/cql"
+    assert inst.action[0].condition[0].kind == "applicability"
     assert (
-        inst.action[0].action[0].action[0].action[0].action[0].definitionCanonical
-        == "#1111"
+        inst.action[0].dynamicValue[0].expression.expression
+        == "ChlamydiaScreeningRequest"
+    )
+    assert inst.action[0].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].dynamicValue[0].path == "$this"
+    assert inst.action[0].title == (
+        "Patient has not had chlamydia screening within the " "recommended timeframe..."
     )
     assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .extension[0]
-        .extension[0]
-        .url
-        == ExternalValidatorModel.model_validate({"valueUri": "day"}).valueUri
-    )
-    assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .extension[0]
-        .extension[0]
-        .valueInteger
-        == 1
-    )
-    assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .extension[0]
-        .extension[1]
-        .url
-        == ExternalValidatorModel.model_validate({"valueUri": "day"}).valueUri
-    )
-    assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .extension[0]
-        .extension[1]
-        .valueInteger
-        == 8
-    )
-    assert (
-        inst.action[0].action[0].action[0].action[0].action[0].extension[0].url
+        inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/timing-daysOfCycle"}
-        ).valueUri
+            {"valueDateTime": "2015-07-22"}
+        ).valueDateTime
     )
-    assert inst.action[0].action[0].action[0].action[0].action[0].id == "action-1"
-    assert (
-        inst.action[0].action[0].action[0].action[0].action[0].textEquivalent
-        == "Gemcitabine 1250 mg/m² IV over 30 minutes on days 1 and 8"
-    )
-    assert (
-        inst.action[0].action[0].action[0].action[0].action[1].definitionCanonical
-        == "#2222"
-    )
-    assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[1]
-        .extension[0]
-        .extension[0]
-        .url
-        == ExternalValidatorModel.model_validate({"valueUri": "day"}).valueUri
-    )
-    assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[1]
-        .extension[0]
-        .extension[0]
-        .valueInteger
-        == 1
-    )
-    assert (
-        inst.action[0].action[0].action[0].action[0].action[1].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/timing-daysOfCycle"}
-        ).valueUri
-    )
-    assert inst.action[0].action[0].action[0].action[0].action[1].id == "action-2"
-    assert (
-        inst.action[0]
-        .action[0]
-        .action[0]
-        .action[0]
-        .action[1]
-        .relatedAction[0]
-        .relationship
-        == "concurrent-with-start"
-    )
-    assert (
-        inst.action[0].action[0].action[0].action[0].action[1].relatedAction[0].targetId
-        == "action-1"
-    )
-    assert (
-        inst.action[0].action[0].action[0].action[0].action[1].textEquivalent
-        == "CARBOplatin AUC 5 IV over 30 minutes on Day 1"
-    )
-    assert inst.action[0].action[0].action[0].action[0].id == "cycle-definition-1"
-    assert (
-        inst.action[0].action[0].action[0].action[0].textEquivalent
-        == "21-day cycle for 6 cycles"
-    )
-    assert inst.action[0].action[0].action[0].action[0].timingTiming.repeat.count == 6
-    assert float(
-        inst.action[0].action[0].action[0].action[0].timingTiming.repeat.duration
-    ) == float(21)
-    assert (
-        inst.action[0].action[0].action[0].action[0].timingTiming.repeat.durationUnit
-        == "d"
-    )
-    assert inst.action[0].action[0].action[0].groupingBehavior == "sentence-group"
-    assert inst.action[0].action[0].action[0].selectionBehavior == "exactly-one"
-    assert inst.action[0].action[0].selectionBehavior == "all"
-    assert inst.action[0].selectionBehavior == "exactly-one"
-    assert (
-        inst.approvalDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2016-07-27"}).valueDate
-    )
-    assert inst.author[0].name == "Lee Surprenant"
-    assert inst.contained[0].id == "1111"
-    assert inst.contained[1].id == "2222"
-    assert inst.copyright == "All rights reserved."
-    assert inst.description == "Gemcitabine/CARBOplatin"
-    assert inst.experimental is True
-    assert inst.id == "KDN5"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/ordertemplates"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "KDN5"
-    assert (
-        inst.lastReviewDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2016-07-27"}).valueDate
-    )
+    assert inst.description == "Chlamydia Screening CDS Example Using Common"
+    assert inst.id == "chlamydia-screening-intervention"
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "ChlamydiaScreening_CDS_UsingCommon"
+    assert inst.library[0] == "http://example.org/fhir/Library/example"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -168,143 +42,21 @@ def impl_plandefinition_1(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert inst.name == "GemcitabineCARBOplatin"
-    assert inst.publisher == "National Comprehensive Cancer Network, Inc."
-    assert (
-        inst.relatedArtifact[0].display == "NCCN Guidelines for Kidney Cancer. V.2.2016"
-    )
-    assert (
-        inst.relatedArtifact[0].document.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "http://www.example.org/professionals/physician_gls/PDF/kidney.pdf"
-            }
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[0].type == "derived-from"
-    assert (
-        inst.relatedArtifact[1].citation
-        == "Oudard S, et al. J Urol. 2007;177(5):1698-702"
-    )
-    assert (
-        inst.relatedArtifact[1].document.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.ncbi.nlm.nih.gov/pubmed/17437788"}
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[1].type == "citation"
+    assert inst.name == "ChlamydiaScreeningCDSExampleUsingCommon"
     assert inst.status == "draft"
-    assert inst.text.status == "additional"
-    assert inst.title == "Gemcitabine/CARBOplatin"
-    assert inst.type.text == "Chemotherapy Order Template"
-    assert inst.useContext[0].code.code == "treamentSetting-or-diseaseStatus"
-    assert (
-        inst.useContext[0].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
-        ).valueUri
-    )
-    assert (
-        inst.useContext[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
-        ).valueUri
-    )
-    assert inst.useContext[0].extension[0].valueString == "A"
-    assert inst.useContext[0].valueCodeableConcept.text == "Metastatic"
-    assert inst.useContext[1].code.code == "disease-or-histology"
-    assert (
-        inst.useContext[1].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
-        ).valueUri
-    )
-    assert (
-        inst.useContext[1].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
-        ).valueUri
-    )
-    assert inst.useContext[1].extension[0].valueString == "A"
-    assert (
-        inst.useContext[1].valueCodeableConcept.text
-        == "Collecting Duct/Medullary Subtypes"
-    )
-    assert inst.useContext[2].code.code == "focus"
-    assert (
-        inst.useContext[2].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
-        ).valueUri
-    )
-    assert (
-        inst.useContext[2].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
-        ).valueUri
-    )
-    assert inst.useContext[2].extension[0].valueString == "A"
-    assert inst.useContext[2].valueCodeableConcept.text == "Kidney Cancer"
-    assert inst.useContext[3].code.code == "treatmentSetting-or-diseaseStatus"
-    assert (
-        inst.useContext[3].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
-        ).valueUri
-    )
-    assert (
-        inst.useContext[3].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
-        ).valueUri
-    )
-    assert inst.useContext[3].extension[0].valueString == "B"
-    assert inst.useContext[3].valueCodeableConcept.text == "Relapsed"
-    assert inst.useContext[4].code.code == "disease-or-histology"
-    assert (
-        inst.useContext[4].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
-        ).valueUri
-    )
-    assert (
-        inst.useContext[4].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
-        ).valueUri
-    )
-    assert inst.useContext[4].extension[0].valueString == "B"
-    assert (
-        inst.useContext[4].valueCodeableConcept.text
-        == "Collecting Duct/Medullary Subtypes"
-    )
-    assert inst.useContext[5].code.code == "focus"
-    assert (
-        inst.useContext[5].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
-        ).valueUri
-    )
-    assert (
-        inst.useContext[5].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
-        ).valueUri
-    )
-    assert inst.useContext[5].extension[0].valueString == "B"
-    assert inst.useContext[5].valueCodeableConcept.text == (
-        "Kidney Cancer – Collecting Duct/Medullary Subtypes - " "Metastatic"
-    )
-    assert inst.version == "1"
+    assert inst.text.status == "generated"
+    assert inst.title == "Chlamydia Screening CDS Example Using Common"
+    assert inst.topic[0].text == "Chlamydia Screening"
+    assert inst.version == "2.0.0"
 
 
 def test_plandefinition_1(base_settings):
     """No. 1 tests collection for PlanDefinition.
-    Test File: plandefinition-example-kdn5-simplified.json
+    Test File: plandefinition-chlamydia-screening-intervention.json
     """
     filename = (
         base_settings["unittest_data_dir"]
-        / "plandefinition-example-kdn5-simplified.json"
+        / "plandefinition-chlamydia-screening-intervention.json"
     )
     inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
     assert "PlanDefinition" == inst.get_resource_type()
@@ -320,252 +72,6 @@ def test_plandefinition_1(base_settings):
 
 
 def impl_plandefinition_2(inst):
-    assert (
-        inst.action[0].action[0].definitionCanonical
-        == "#activitydefinition-medicationrequest-1"
-    )
-    assert inst.action[0].action[0].id == "medication-action-1"
-    assert inst.action[0].action[0].title == "Administer Medication 1"
-    assert (
-        inst.action[0].action[1].definitionCanonical
-        == "#activitydefinition-medicationrequest-2"
-    )
-    assert inst.action[0].action[1].id == "medication-action-2"
-    assert inst.action[0].action[1].relatedAction[0].offsetDuration.unit == "h"
-    assert float(
-        inst.action[0].action[1].relatedAction[0].offsetDuration.value
-    ) == float(1)
-    assert inst.action[0].action[1].relatedAction[0].relationship == "after-end"
-    assert inst.action[0].action[1].relatedAction[0].targetId == "medication-action-1"
-    assert inst.action[0].action[1].title == "Administer Medication 2"
-    assert inst.action[0].groupingBehavior == "logical-group"
-    assert inst.action[0].selectionBehavior == "all"
-    assert inst.contained[0].id == "activitydefinition-medicationrequest-1"
-    assert inst.contained[1].id == "activitydefinition-medicationrequest-2"
-    assert inst.description == "This example illustrates relationships between actions."
-    assert inst.id == "options-example"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name == "ThisExampleIllustratesRelationshipsBetweenActions"
-    assert inst.status == "draft"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">[Put rendering ' "here]</div>"
-    )
-    assert inst.text.status == "generated"
-    assert inst.title == "This example illustrates relationships between actions."
-
-
-def test_plandefinition_2(base_settings):
-    """No. 2 tests collection for PlanDefinition.
-    Test File: plandefinition-options-example.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "plandefinition-options-example.json"
-    )
-    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
-    assert "PlanDefinition" == inst.get_resource_type()
-
-    impl_plandefinition_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "PlanDefinition" == data["resourceType"]
-
-    inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_2(inst2)
-
-
-def impl_plandefinition_3(inst):
-    assert (
-        inst.action[0].action[0].dynamicValue[0].expression.expression
-        == "Communication Request to Provider"
-    )
-    assert inst.action[0].action[0].dynamicValue[0].expression.language == "text/cql"
-    assert inst.action[0].action[0].dynamicValue[0].path == "/"
-    assert inst.action[0].action[0].textEquivalent == (
-        "A Breastfeeding Readiness Assessment is recommended, please "
-        "authorize or reject the order."
-    )
-    assert inst.action[0].action[0].title == "Notify the provider to sign the order."
-    assert inst.action[0].action[0].type.coding[0].code == "create"
-    assert (
-        inst.action[0].condition[0].expression.expression
-        == "Should Notify Provider to Sign Assessment Order"
-    )
-    assert inst.action[0].condition[0].expression.language == "text/cql"
-    assert inst.action[0].condition[0].kind == "applicability"
-    assert inst.action[0].title == (
-        "Mother should be administered a breastfeeding readiness " "assessment."
-    )
-    assert inst.action[0].trigger[0].name == "Admission"
-    assert inst.action[0].trigger[0].type == "named-event"
-    assert inst.action[0].trigger[1].name == "Birth"
-    assert inst.action[0].trigger[1].type == "named-event"
-    assert inst.action[0].trigger[2].name == "Infant Transfer to Recovery"
-    assert inst.action[0].trigger[2].type == "named-event"
-    assert inst.action[0].trigger[3].name == "Transfer to Post-Partum"
-    assert inst.action[0].trigger[3].type == "named-event"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2015-03-08"}
-        ).valueDateTime
-    )
-    assert inst.id == "exclusive-breastfeeding-intervention-02"
-    assert inst.identifier[0].use == "official"
-    assert inst.identifier[0].value == "exclusive-breastfeeding-intervention-02"
-    assert inst.library[0] == (
-        "http://example.org/fhir/Library/library-exclusive-" "breastfeeding-cds-logic"
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name == "ExclusiveBreastfeedingIntervention02"
-    assert inst.relatedArtifact[0].resource == (
-        "http://example.org/fhir/Measure/measure-exclusive-" "breastfeeding"
-    )
-    assert inst.relatedArtifact[0].type == "derived-from"
-    assert inst.status == "active"
-    assert inst.text.status == "generated"
-    assert inst.title == "Exclusive Breastfeeding Intervention-02"
-    assert inst.topic[0].text == "Exclusive Breastfeeding"
-    assert inst.version == "1.0.0"
-
-
-def test_plandefinition_3(base_settings):
-    """No. 3 tests collection for PlanDefinition.
-    Test File: plandefinition-exclusive-breastfeeding-intervention-02.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "plandefinition-exclusive-breastfeeding-intervention-02.json"
-    )
-    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
-    assert "PlanDefinition" == inst.get_resource_type()
-
-    impl_plandefinition_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "PlanDefinition" == data["resourceType"]
-
-    inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_3(inst2)
-
-
-def impl_plandefinition_4(inst):
-    assert (
-        inst.action[0].action[0].dynamicValue[0].expression.expression
-        == "Communication Request to Charge Nurse"
-    )
-    assert inst.action[0].action[0].dynamicValue[0].expression.language == "text/cql"
-    assert inst.action[0].action[0].dynamicValue[0].path == "/"
-    assert inst.action[0].action[0].textEquivalent == (
-        "A Breastfeeding Readiness Assessment is recommended, please "
-        "administer the assessment."
-    )
-    assert (
-        inst.action[0].action[0].title
-        == "Notify the charge nurse to perform the assessment."
-    )
-    assert inst.action[0].action[0].type.coding[0].code == "create"
-    assert (
-        inst.action[0].action[1].dynamicValue[0].expression.expression
-        == "Communication Request to Bedside Nurse"
-    )
-    assert inst.action[0].action[1].dynamicValue[0].expression.language == "text/cql"
-    assert inst.action[0].action[1].dynamicValue[0].path == "/"
-    assert inst.action[0].action[1].textEquivalent == (
-        "A Breastfeeding Readiness Assessment is recommended, please "
-        "administer the assessment."
-    )
-    assert (
-        inst.action[0].action[1].title
-        == "Notify the bedside nurse to perform the assessment."
-    )
-    assert inst.action[0].action[1].type.coding[0].code == "create"
-    assert (
-        inst.action[0].condition[0].expression.expression
-        == "Should Notify Nurse to Perform Assessment"
-    )
-    assert inst.action[0].condition[0].expression.language == "text/cql"
-    assert inst.action[0].condition[0].kind == "applicability"
-    assert inst.action[0].title == (
-        "Mother should be administered a breastfeeding readiness " "assessment."
-    )
-    assert inst.action[0].trigger[0].name == "Admission"
-    assert inst.action[0].trigger[0].type == "named-event"
-    assert inst.action[0].trigger[1].name == "Birth"
-    assert inst.action[0].trigger[1].type == "named-event"
-    assert inst.action[0].trigger[2].name == "Infant Transfer to Recovery"
-    assert inst.action[0].trigger[2].type == "named-event"
-    assert inst.action[0].trigger[3].name == "Transfer to Post-Partum"
-    assert inst.action[0].trigger[3].type == "named-event"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2015-03-08"}
-        ).valueDateTime
-    )
-    assert inst.id == "exclusive-breastfeeding-intervention-03"
-    assert inst.identifier[0].use == "official"
-    assert inst.identifier[0].value == "exclusive-breastfeeding-intervention-03"
-    assert inst.library[0] == (
-        "http://example.org/fhir/Library/library-exclusive-" "breastfeeding-cds-logic"
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name == "ExclusiveBreastfeedingIntervention03"
-    assert inst.relatedArtifact[0].resource == (
-        "http://example.org/fhir/Measure/measure-exclusive-" "breastfeeding"
-    )
-    assert inst.relatedArtifact[0].type == "derived-from"
-    assert inst.status == "active"
-    assert inst.text.status == "generated"
-    assert inst.title == "Exclusive Breastfeeding Intervention-03"
-    assert inst.topic[0].text == "Exclusive Breastfeeding"
-    assert inst.version == "1.0.0"
-
-
-def test_plandefinition_4(base_settings):
-    """No. 4 tests collection for PlanDefinition.
-    Test File: plandefinition-exclusive-breastfeeding-intervention-03.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "plandefinition-exclusive-breastfeeding-intervention-03.json"
-    )
-    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
-    assert "PlanDefinition" == inst.get_resource_type()
-
-    impl_plandefinition_4(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "PlanDefinition" == data["resourceType"]
-
-    inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_4(inst2)
-
-
-def impl_plandefinition_5(inst):
     assert (
         inst.action[0].action[0].action[0].definitionCanonical
         == "#referralToCardiologyConsult"
@@ -1101,8 +607,8 @@ def impl_plandefinition_5(inst):
     assert inst.version == "0.1"
 
 
-def test_plandefinition_5(base_settings):
-    """No. 5 tests collection for PlanDefinition.
+def test_plandefinition_2(base_settings):
+    """No. 2 tests collection for PlanDefinition.
     Test File: plandefinition-example-cardiology-os.json
     """
     filename = (
@@ -1111,87 +617,166 @@ def test_plandefinition_5(base_settings):
     inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
     assert "PlanDefinition" == inst.get_resource_type()
 
-    impl_plandefinition_5(inst)
+    impl_plandefinition_2(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "PlanDefinition" == data["resourceType"]
 
     inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_5(inst2)
+    impl_plandefinition_2(inst2)
 
 
-def impl_plandefinition_6(inst):
-    assert inst.action[0].cardinalityBehavior == "single"
-    assert inst.action[0].condition[0].expression.expression == (
-        "exists ([Condition: Obesity]) or not exists ([Observation: "
-        "BMI] O where O.effectiveDateTime 2 years or less before "
-        "Today())"
-    )
-    assert inst.action[0].condition[0].expression.language == "text/cql"
-    assert inst.action[0].condition[0].kind == "applicability"
-    assert inst.action[0].definitionCanonical == "#procedure"
+def impl_plandefinition_3(inst):
     assert (
-        inst.action[0].description
-        == "Measure, Weight, Height, Waist, Circumference; Calculate BMI"
+        inst.action[0].action[0].action[0].action[0].action[0].definitionCanonical
+        == "#1111"
     )
-    assert inst.action[0].goalId[0] == "reduce-bmi-ratio"
-    assert inst.action[0].requiredBehavior == "must-unless-documented"
-    assert inst.action[0].title == "Measure BMI"
-    assert inst.author[0].name == "National Heart, Lung, and Blood Institute"
-    assert inst.author[0].telecom[0].system == "url"
     assert (
-        inst.author[0].telecom[0].value
-        == "https://www.nhlbi.nih.gov/health-pro/guidelines"
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .extension[0]
+        .extension[0]
+        .url
+        == ExternalValidatorModel.model_validate({"valueUri": "day"}).valueUri
     )
-    assert inst.contained[0].id == "procedure"
-    assert inst.description == "Obesity Assessment Protocol"
-    assert inst.goal[0].addresses[0].coding[0].code == "414916001"
-    assert inst.goal[0].addresses[0].coding[0].display == "Obesity (disorder)"
     assert (
-        inst.goal[0].addresses[0].coding[0].system
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .extension[0]
+        .extension[0]
+        .valueInteger
+        == 1
+    )
+    assert (
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .extension[0]
+        .extension[1]
+        .url
+        == ExternalValidatorModel.model_validate({"valueUri": "day"}).valueUri
+    )
+    assert (
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .extension[0]
+        .extension[1]
+        .valueInteger
+        == 8
+    )
+    assert (
+        inst.action[0].action[0].action[0].action[0].action[0].extension[0].url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/timing-daysOfCycle"}
         ).valueUri
     )
-    assert inst.goal[0].category.text == "Treatment"
-    assert inst.goal[0].description.text == "Reduce BMI to below 25"
-    assert inst.goal[0].documentation[0].display == "Evaluation and Treatment Strategy"
+    assert inst.action[0].action[0].action[0].action[0].action[0].id == "action-1"
     assert (
-        inst.goal[0].documentation[0].document.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "https://www.nhlbi.nih.gov/health-pro/guidelines/current/obesity-guidelines/e_textbook/txgd/42.htm"
-            }
-        ).valueUrl
-    )
-    assert inst.goal[0].documentation[0].type == "justification"
-    assert inst.goal[0].id == "reduce-bmi-ratio"
-    assert inst.goal[0].priority.text == "medium-priority"
-    assert inst.goal[0].start.text == "When the patient's BMI Ratio is at or above 25"
-    assert inst.goal[0].target[0].detailRange.high.unit == "kg/m2"
-    assert float(inst.goal[0].target[0].detailRange.high.value) == float(24.9)
-    assert inst.goal[0].target[0].due.unit == "a"
-    assert float(inst.goal[0].target[0].due.value) == float(1)
-    assert inst.goal[0].target[0].measure.coding[0].code == "39156-5"
-    assert (
-        inst.goal[0].target[0].measure.coding[0].display
-        == "Body mass index (BMI) [Ratio]"
+        inst.action[0].action[0].action[0].action[0].action[0].textEquivalent
+        == "Gemcitabine 1250 mg/m² IV over 30 minutes on days 1 and 8"
     )
     assert (
-        inst.goal[0].target[0].measure.coding[0].system
+        inst.action[0].action[0].action[0].action[0].action[1].definitionCanonical
+        == "#2222"
+    )
+    assert (
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[1]
+        .extension[0]
+        .extension[0]
+        .url
+        == ExternalValidatorModel.model_validate({"valueUri": "day"}).valueUri
+    )
+    assert (
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[1]
+        .extension[0]
+        .extension[0]
+        .valueInteger
+        == 1
+    )
+    assert (
+        inst.action[0].action[0].action[0].action[0].action[1].extension[0].url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://loinc.org"}
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/timing-daysOfCycle"}
         ).valueUri
     )
-    assert inst.id == "protocol-example"
+    assert inst.action[0].action[0].action[0].action[0].action[1].id == "action-2"
+    assert (
+        inst.action[0]
+        .action[0]
+        .action[0]
+        .action[0]
+        .action[1]
+        .relatedAction[0]
+        .relationship
+        == "concurrent-with-start"
+    )
+    assert (
+        inst.action[0].action[0].action[0].action[0].action[1].relatedAction[0].targetId
+        == "action-1"
+    )
+    assert (
+        inst.action[0].action[0].action[0].action[0].action[1].textEquivalent
+        == "CARBOplatin AUC 5 IV over 30 minutes on Day 1"
+    )
+    assert inst.action[0].action[0].action[0].action[0].id == "cycle-definition-1"
+    assert (
+        inst.action[0].action[0].action[0].action[0].textEquivalent
+        == "21-day cycle for 6 cycles"
+    )
+    assert inst.action[0].action[0].action[0].action[0].timingTiming.repeat.count == 6
+    assert float(
+        inst.action[0].action[0].action[0].action[0].timingTiming.repeat.duration
+    ) == float(21)
+    assert (
+        inst.action[0].action[0].action[0].action[0].timingTiming.repeat.durationUnit
+        == "d"
+    )
+    assert inst.action[0].action[0].action[0].groupingBehavior == "sentence-group"
+    assert inst.action[0].action[0].action[0].selectionBehavior == "exactly-one"
+    assert inst.action[0].action[0].selectionBehavior == "all"
+    assert inst.action[0].selectionBehavior == "exactly-one"
+    assert (
+        inst.approvalDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2016-07-27"}).valueDate
+    )
+    assert inst.author[0].name == "Lee Surprenant"
+    assert inst.contained[0].id == "1111"
+    assert inst.contained[1].id == "2222"
+    assert inst.copyright == "All rights reserved."
+    assert inst.description == "Gemcitabine/CARBOplatin"
+    assert inst.experimental is True
+    assert inst.id == "KDN5"
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://acme.org"}
+            {"valueUri": "http://example.org/ordertemplates"}
         ).valueUri
     )
-    assert inst.identifier[0].value == "example-1"
+    assert inst.identifier[0].value == "KDN5"
+    assert (
+        inst.lastReviewDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2016-07-27"}).valueDate
+    )
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -1200,62 +785,158 @@ def impl_plandefinition_6(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert inst.name == "ObesityAssessmentProtocol"
-    assert inst.purpose == (
-        "Example of A medical algorithm for assessment and treatment "
-        "of overweight and obesity"
-    )
+    assert inst.name == "GemcitabineCARBOplatin"
+    assert inst.publisher == "National Comprehensive Cancer Network, Inc."
     assert (
-        inst.relatedArtifact[0].display == "Overweight and Obesity Treatment Guidelines"
+        inst.relatedArtifact[0].display == "NCCN Guidelines for Kidney Cancer. V.2.2016"
     )
     assert (
         inst.relatedArtifact[0].document.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUrl": "http://www.nhlbi.nih.gov/health-pro/guidelines/current/obesity-guidelines/e_textbook/txgd/algorthm/algorthm.htm"
+                "valueUrl": "http://www.example.org/professionals/physician_gls/PDF/kidney.pdf"
             }
         ).valueUrl
     )
     assert inst.relatedArtifact[0].type == "derived-from"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "Obesity Assessment Protocol"
-    assert inst.type.coding[0].code == "clinical-protocol"
-    assert inst.useContext[0].code.code == "focus"
-    assert inst.useContext[0].valueCodeableConcept.coding[0].code == "414916001"
     assert (
-        inst.useContext[0].valueCodeableConcept.coding[0].display
-        == "Obesity (disorder)"
+        inst.relatedArtifact[1].citation
+        == "Oudard S, et al. J Urol. 2007;177(5):1698-702"
     )
     assert (
-        inst.useContext[0].valueCodeableConcept.coding[0].system
+        inst.relatedArtifact[1].document.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
+            {"valueUrl": "http://www.ncbi.nlm.nih.gov/pubmed/17437788"}
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[1].type == "citation"
+    assert inst.status == "draft"
+    assert inst.text.status == "additional"
+    assert inst.title == "Gemcitabine/CARBOplatin"
+    assert inst.type.text == "Chemotherapy Order Template"
+    assert inst.useContext[0].code.code == "treamentSetting-or-diseaseStatus"
+    assert (
+        inst.useContext[0].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
         ).valueUri
     )
+    assert (
+        inst.useContext[0].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
+        ).valueUri
+    )
+    assert inst.useContext[0].extension[0].valueString == "A"
+    assert inst.useContext[0].valueCodeableConcept.text == "Metastatic"
+    assert inst.useContext[1].code.code == "disease-or-histology"
+    assert (
+        inst.useContext[1].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
+        ).valueUri
+    )
+    assert (
+        inst.useContext[1].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
+        ).valueUri
+    )
+    assert inst.useContext[1].extension[0].valueString == "A"
+    assert (
+        inst.useContext[1].valueCodeableConcept.text
+        == "Collecting Duct/Medullary Subtypes"
+    )
+    assert inst.useContext[2].code.code == "focus"
+    assert (
+        inst.useContext[2].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
+        ).valueUri
+    )
+    assert (
+        inst.useContext[2].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
+        ).valueUri
+    )
+    assert inst.useContext[2].extension[0].valueString == "A"
+    assert inst.useContext[2].valueCodeableConcept.text == "Kidney Cancer"
+    assert inst.useContext[3].code.code == "treatmentSetting-or-diseaseStatus"
+    assert (
+        inst.useContext[3].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
+        ).valueUri
+    )
+    assert (
+        inst.useContext[3].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
+        ).valueUri
+    )
+    assert inst.useContext[3].extension[0].valueString == "B"
+    assert inst.useContext[3].valueCodeableConcept.text == "Relapsed"
+    assert inst.useContext[4].code.code == "disease-or-histology"
+    assert (
+        inst.useContext[4].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/CodeSystem/indications"}
+        ).valueUri
+    )
+    assert (
+        inst.useContext[4].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
+        ).valueUri
+    )
+    assert inst.useContext[4].extension[0].valueString == "B"
+    assert (
+        inst.useContext[4].valueCodeableConcept.text
+        == "Collecting Duct/Medullary Subtypes"
+    )
+    assert inst.useContext[5].code.code == "focus"
+    assert (
+        inst.useContext[5].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
+        ).valueUri
+    )
+    assert (
+        inst.useContext[5].extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/usagecontext-group"}
+        ).valueUri
+    )
+    assert inst.useContext[5].extension[0].valueString == "B"
+    assert inst.useContext[5].valueCodeableConcept.text == (
+        "Kidney Cancer – Collecting Duct/Medullary Subtypes - " "Metastatic"
+    )
+    assert inst.version == "1"
 
 
-def test_plandefinition_6(base_settings):
-    """No. 6 tests collection for PlanDefinition.
-    Test File: plandefinition-protocol-example.json
+def test_plandefinition_3(base_settings):
+    """No. 3 tests collection for PlanDefinition.
+    Test File: plandefinition-example-kdn5-simplified.json
     """
     filename = (
-        base_settings["unittest_data_dir"] / "plandefinition-protocol-example.json"
+        base_settings["unittest_data_dir"]
+        / "plandefinition-example-kdn5-simplified.json"
     )
     inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
     assert "PlanDefinition" == inst.get_resource_type()
 
-    impl_plandefinition_6(inst)
+    impl_plandefinition_3(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "PlanDefinition" == data["resourceType"]
 
     inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_6(inst2)
+    impl_plandefinition_3(inst2)
 
 
-def impl_plandefinition_7(inst):
+def impl_plandefinition_4(inst):
     assert (
         inst.action[0].action[0].action[0].definitionCanonical
         == "#referralToMentalHealthCare"
@@ -1830,11 +1511,293 @@ def impl_plandefinition_7(inst):
     assert inst.version == "1.0.0"
 
 
-def test_plandefinition_7(base_settings):
-    """No. 7 tests collection for PlanDefinition.
+def test_plandefinition_4(base_settings):
+    """No. 4 tests collection for PlanDefinition.
     Test File: plandefinition-example.json
     """
     filename = base_settings["unittest_data_dir"] / "plandefinition-example.json"
+    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
+    assert "PlanDefinition" == inst.get_resource_type()
+
+    impl_plandefinition_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "PlanDefinition" == data["resourceType"]
+
+    inst2 = plandefinition.PlanDefinition(**data)
+    impl_plandefinition_4(inst2)
+
+
+def impl_plandefinition_5(inst):
+    assert (
+        inst.action[0].action[0].dynamicValue[0].expression.expression
+        == "Create Breastfeeding Risk Assessment"
+    )
+    assert inst.action[0].action[0].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].action[0].dynamicValue[0].path == "/"
+    assert (
+        inst.action[0].action[0].textEquivalent
+        == "Administer a breastfeeding readiness assessment."
+    )
+    assert (
+        inst.action[0].action[0].title
+        == "Create the breastfeeding readiness assessment order."
+    )
+    assert inst.action[0].action[0].type.coding[0].code == "create"
+    assert (
+        inst.action[0].action[1].dynamicValue[0].expression.expression
+        == "Communication Request to Provider"
+    )
+    assert inst.action[0].action[1].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].action[1].dynamicValue[0].path == "/"
+    assert inst.action[0].action[1].textEquivalent == (
+        "A Breastfeeding Readiness Assessment is recommended, please "
+        "authorize or reject the order."
+    )
+    assert inst.action[0].action[1].title == "Notify the provider to sign the order."
+    assert inst.action[0].action[1].type.coding[0].code == "create"
+    assert (
+        inst.action[0].condition[0].expression.expression
+        == "Should Create Assessment Order"
+    )
+    assert inst.action[0].condition[0].expression.language == "text/cql"
+    assert inst.action[0].condition[0].kind == "applicability"
+    assert inst.action[0].title == (
+        "Mother should be administered a breastfeeding readiness " "assessment."
+    )
+    assert inst.action[0].trigger[0].name == "Admission"
+    assert inst.action[0].trigger[0].type == "named-event"
+    assert inst.action[0].trigger[1].name == "Birth"
+    assert inst.action[0].trigger[1].type == "named-event"
+    assert inst.action[0].trigger[2].name == "Infant Transfer to Recovery"
+    assert inst.action[0].trigger[2].type == "named-event"
+    assert inst.action[0].trigger[3].name == "Transfer to Post-Partum"
+    assert inst.action[0].trigger[3].type == "named-event"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-03-08"}
+        ).valueDateTime
+    )
+    assert inst.id == "exclusive-breastfeeding-intervention-01"
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "exclusive-breastfeeding-intervention-01"
+    assert inst.library[0] == (
+        "http://example.org/fhir/Library/library-exclusive-" "breastfeeding-cds-logic"
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name == "ExclusiveBreastfeedingIntervention01"
+    assert inst.relatedArtifact[0].resource == (
+        "http://example.org/fhir/Measure/measure-exclusive-" "breastfeeding"
+    )
+    assert inst.relatedArtifact[0].type == "derived-from"
+    assert inst.status == "active"
+    assert inst.text.status == "generated"
+    assert inst.title == "Exclusive Breastfeeding Intervention-01"
+    assert inst.topic[0].text == "Exclusive Breastfeeding"
+    assert inst.version == "1.0.0"
+
+
+def test_plandefinition_5(base_settings):
+    """No. 5 tests collection for PlanDefinition.
+    Test File: plandefinition-exclusive-breastfeeding-intervention-01.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "plandefinition-exclusive-breastfeeding-intervention-01.json"
+    )
+    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
+    assert "PlanDefinition" == inst.get_resource_type()
+
+    impl_plandefinition_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "PlanDefinition" == data["resourceType"]
+
+    inst2 = plandefinition.PlanDefinition(**data)
+    impl_plandefinition_5(inst2)
+
+
+def impl_plandefinition_6(inst):
+    assert (
+        inst.action[0].action[0].dynamicValue[0].expression.expression
+        == "Communication Request to Provider"
+    )
+    assert inst.action[0].action[0].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].action[0].dynamicValue[0].path == "/"
+    assert inst.action[0].action[0].textEquivalent == (
+        "A Breastfeeding Readiness Assessment is recommended, please "
+        "authorize or reject the order."
+    )
+    assert inst.action[0].action[0].title == "Notify the provider to sign the order."
+    assert inst.action[0].action[0].type.coding[0].code == "create"
+    assert (
+        inst.action[0].condition[0].expression.expression
+        == "Should Notify Provider to Sign Assessment Order"
+    )
+    assert inst.action[0].condition[0].expression.language == "text/cql"
+    assert inst.action[0].condition[0].kind == "applicability"
+    assert inst.action[0].title == (
+        "Mother should be administered a breastfeeding readiness " "assessment."
+    )
+    assert inst.action[0].trigger[0].name == "Admission"
+    assert inst.action[0].trigger[0].type == "named-event"
+    assert inst.action[0].trigger[1].name == "Birth"
+    assert inst.action[0].trigger[1].type == "named-event"
+    assert inst.action[0].trigger[2].name == "Infant Transfer to Recovery"
+    assert inst.action[0].trigger[2].type == "named-event"
+    assert inst.action[0].trigger[3].name == "Transfer to Post-Partum"
+    assert inst.action[0].trigger[3].type == "named-event"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-03-08"}
+        ).valueDateTime
+    )
+    assert inst.id == "exclusive-breastfeeding-intervention-02"
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "exclusive-breastfeeding-intervention-02"
+    assert inst.library[0] == (
+        "http://example.org/fhir/Library/library-exclusive-" "breastfeeding-cds-logic"
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name == "ExclusiveBreastfeedingIntervention02"
+    assert inst.relatedArtifact[0].resource == (
+        "http://example.org/fhir/Measure/measure-exclusive-" "breastfeeding"
+    )
+    assert inst.relatedArtifact[0].type == "derived-from"
+    assert inst.status == "active"
+    assert inst.text.status == "generated"
+    assert inst.title == "Exclusive Breastfeeding Intervention-02"
+    assert inst.topic[0].text == "Exclusive Breastfeeding"
+    assert inst.version == "1.0.0"
+
+
+def test_plandefinition_6(base_settings):
+    """No. 6 tests collection for PlanDefinition.
+    Test File: plandefinition-exclusive-breastfeeding-intervention-02.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "plandefinition-exclusive-breastfeeding-intervention-02.json"
+    )
+    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
+    assert "PlanDefinition" == inst.get_resource_type()
+
+    impl_plandefinition_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "PlanDefinition" == data["resourceType"]
+
+    inst2 = plandefinition.PlanDefinition(**data)
+    impl_plandefinition_6(inst2)
+
+
+def impl_plandefinition_7(inst):
+    assert (
+        inst.action[0].action[0].dynamicValue[0].expression.expression
+        == "Communication Request to Charge Nurse"
+    )
+    assert inst.action[0].action[0].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].action[0].dynamicValue[0].path == "/"
+    assert inst.action[0].action[0].textEquivalent == (
+        "A Breastfeeding Readiness Assessment is recommended, please "
+        "administer the assessment."
+    )
+    assert (
+        inst.action[0].action[0].title
+        == "Notify the charge nurse to perform the assessment."
+    )
+    assert inst.action[0].action[0].type.coding[0].code == "create"
+    assert (
+        inst.action[0].action[1].dynamicValue[0].expression.expression
+        == "Communication Request to Bedside Nurse"
+    )
+    assert inst.action[0].action[1].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].action[1].dynamicValue[0].path == "/"
+    assert inst.action[0].action[1].textEquivalent == (
+        "A Breastfeeding Readiness Assessment is recommended, please "
+        "administer the assessment."
+    )
+    assert (
+        inst.action[0].action[1].title
+        == "Notify the bedside nurse to perform the assessment."
+    )
+    assert inst.action[0].action[1].type.coding[0].code == "create"
+    assert (
+        inst.action[0].condition[0].expression.expression
+        == "Should Notify Nurse to Perform Assessment"
+    )
+    assert inst.action[0].condition[0].expression.language == "text/cql"
+    assert inst.action[0].condition[0].kind == "applicability"
+    assert inst.action[0].title == (
+        "Mother should be administered a breastfeeding readiness " "assessment."
+    )
+    assert inst.action[0].trigger[0].name == "Admission"
+    assert inst.action[0].trigger[0].type == "named-event"
+    assert inst.action[0].trigger[1].name == "Birth"
+    assert inst.action[0].trigger[1].type == "named-event"
+    assert inst.action[0].trigger[2].name == "Infant Transfer to Recovery"
+    assert inst.action[0].trigger[2].type == "named-event"
+    assert inst.action[0].trigger[3].name == "Transfer to Post-Partum"
+    assert inst.action[0].trigger[3].type == "named-event"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-03-08"}
+        ).valueDateTime
+    )
+    assert inst.id == "exclusive-breastfeeding-intervention-03"
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "exclusive-breastfeeding-intervention-03"
+    assert inst.library[0] == (
+        "http://example.org/fhir/Library/library-exclusive-" "breastfeeding-cds-logic"
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name == "ExclusiveBreastfeedingIntervention03"
+    assert inst.relatedArtifact[0].resource == (
+        "http://example.org/fhir/Measure/measure-exclusive-" "breastfeeding"
+    )
+    assert inst.relatedArtifact[0].type == "derived-from"
+    assert inst.status == "active"
+    assert inst.text.status == "generated"
+    assert inst.title == "Exclusive Breastfeeding Intervention-03"
+    assert inst.topic[0].text == "Exclusive Breastfeeding"
+    assert inst.version == "1.0.0"
+
+
+def test_plandefinition_7(base_settings):
+    """No. 7 tests collection for PlanDefinition.
+    Test File: plandefinition-exclusive-breastfeeding-intervention-03.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "plandefinition-exclusive-breastfeeding-intervention-03.json"
+    )
     inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
     assert "PlanDefinition" == inst.get_resource_type()
 
@@ -1849,248 +1812,6 @@ def test_plandefinition_7(base_settings):
 
 
 def impl_plandefinition_8(inst):
-    assert inst.action[0].action[0].description == "Will offer Naloxone instead"
-    assert inst.action[0].action[1].description == (
-        "Risk of overdose carefully considered and outweighed by "
-        "benefit; snooze 3 mo"
-    )
-    assert inst.action[0].action[2].description == "N/A - see comment; snooze 3 mo"
-    assert inst.action[0].condition[0].expression.expression == "Inclusion Criteria"
-    assert inst.action[0].condition[0].expression.language == "text/cql"
-    assert inst.action[0].condition[0].kind == "applicability"
-    assert inst.action[0].description == (
-        "Checking if the trigger prescription meets the inclusion "
-        "criteria for recommendation #8 workflow."
-    )
-    assert (
-        inst.action[0].documentation[0].document.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/cqf-strengthOfRecommendation"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.action[0]
-        .documentation[0]
-        .document.extension[0]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "strong"
-    )
-    assert (
-        inst.action[0]
-        .documentation[0]
-        .document.extension[0]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Strong"
-    )
-    assert (
-        inst.action[0]
-        .documentation[0]
-        .document.extension[0]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/recommendation-strength"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.action[0].documentation[0].document.extension[1].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/cqf-qualityOfEvidence"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.action[0]
-        .documentation[0]
-        .document.extension[1]
-        .valueCodeableConcept.coding[0]
-        .code
-        == "low"
-    )
-    assert (
-        inst.action[0]
-        .documentation[0]
-        .document.extension[1]
-        .valueCodeableConcept.coding[0]
-        .display
-        == "Low quality"
-    )
-    assert (
-        inst.action[0]
-        .documentation[0]
-        .document.extension[1]
-        .valueCodeableConcept.coding[0]
-        .system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/evidence-quality"}
-        ).valueUri
-    )
-    assert inst.action[0].documentation[0].type == "documentation"
-    assert inst.action[0].dynamicValue[0].expression.expression == "Get Detail"
-    assert inst.action[0].dynamicValue[0].expression.language == "text/cql"
-    assert inst.action[0].dynamicValue[0].path == "action.description"
-    assert inst.action[0].dynamicValue[1].expression.expression == "Get Summary"
-    assert inst.action[0].dynamicValue[1].expression.language == "text/cql"
-    assert inst.action[0].dynamicValue[1].path == "action.title"
-    assert inst.action[0].dynamicValue[2].expression.expression == "Get Indicator"
-    assert inst.action[0].dynamicValue[2].expression.language == "text/cql"
-    assert inst.action[0].dynamicValue[2].path == "action.extension"
-    assert inst.action[0].groupingBehavior == "visual-group"
-    assert inst.action[0].selectionBehavior == "exactly-one"
-    assert inst.action[0].title == (
-        "Existing patient exhibits risk factors for opioid-related " "harms."
-    )
-    assert inst.action[0].trigger[0].name == "medication-prescribe"
-    assert inst.action[0].trigger[0].type == "named-event"
-    assert inst.author[0].name == "Kensaku Kawamoto, MD, PhD, MHS"
-    assert inst.author[1].name == "Bryn Rhodes"
-    assert inst.author[2].name == "Floyd Eisenberg, MD, MPH"
-    assert inst.author[3].name == "Robert McClure, MD, MPH"
-    assert inst.copyright == "© CDC 2016+."
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2018-03-19"}
-        ).valueDateTime
-    )
-    assert inst.id == "opioidcds-08"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.11.10"
-    assert inst.identifier[1].use == "official"
-    assert inst.identifier[1].value == "cdc-opioid-guidance"
-    assert inst.jurisdiction[0].coding[0].code == "US"
-    assert inst.jurisdiction[0].coding[0].display == "United States of America"
-    assert (
-        inst.jurisdiction[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:iso:std:iso:3166"}
-        ).valueUri
-    )
-    assert (
-        inst.library[0] == "http://example.org/fhir/Library/opioidcds-recommendation-08"
-    )
-    assert inst.name == "Cdcopioid08"
-    assert inst.publisher == "Centers for Disease Control and Prevention (CDC)"
-    assert (
-        inst.relatedArtifact[0].display
-        == "CDC guideline for prescribing opioids for chronic pain"
-    )
-    assert (
-        inst.relatedArtifact[0].document.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "https://guidelines.gov/summaries/summary/50153/cdc-guideline-for-prescribing-opioids-for-chronic-pain---united-states-2016#420"
-            }
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[0].type == "documentation"
-    assert inst.relatedArtifact[1].display == "MME Conversion Tables"
-    assert (
-        inst.relatedArtifact[1].document.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "https://www.cdc.gov/drugoverdose/pdf/calculating_total_daily_dose-a.pdf"
-            }
-        ).valueUrl
-    )
-    assert inst.relatedArtifact[1].type == "documentation"
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "CDC Opioid Prescribing Guideline Recommendation #8"
-    assert inst.topic[0].text == "Opioid Prescribing"
-    assert inst.type.coding[0].code == "eca-rule"
-    assert inst.type.coding[0].display == "ECA Rule"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/plan-definition-type"}
-        ).valueUri
-    )
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/ig/opioid-cds/PlanDefinition/opioidcds-08"
-            }
-        ).valueUri
-    )
-    assert inst.usage == (
-        "Before starting and periodically during continuation of "
-        "opioid therapy, clinicians should evaluate risk factors for "
-        "opioid-related harms."
-    )
-    assert inst.useContext[0].code.code == "focus"
-    assert inst.useContext[0].code.display == "Clinical Focus"
-    assert (
-        inst.useContext[0].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
-        ).valueUri
-    )
-    assert inst.useContext[0].valueCodeableConcept.coding[0].code == "182888003"
-    assert (
-        inst.useContext[0].valueCodeableConcept.coding[0].display
-        == "Medication requested (situation)"
-    )
-    assert (
-        inst.useContext[0].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.useContext[1].code.code == "focus"
-    assert inst.useContext[1].code.display == "Clinical Focus"
-    assert (
-        inst.useContext[1].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
-        ).valueUri
-    )
-    assert inst.useContext[1].valueCodeableConcept.coding[0].code == "82423001"
-    assert (
-        inst.useContext[1].valueCodeableConcept.coding[0].display
-        == "Chronic pain (finding)"
-    )
-    assert (
-        inst.useContext[1].valueCodeableConcept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.version == "0.1.0"
-
-
-def test_plandefinition_8(base_settings):
-    """No. 8 tests collection for PlanDefinition.
-    Test File: plandefinition-opioidcds-08.json
-    """
-    filename = base_settings["unittest_data_dir"] / "plandefinition-opioidcds-08.json"
-    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
-    assert "PlanDefinition" == inst.get_resource_type()
-
-    impl_plandefinition_8(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "PlanDefinition" == data["resourceType"]
-
-    inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_8(inst2)
-
-
-def impl_plandefinition_9(inst):
     assert (
         inst.action[0].action[0].dynamicValue[0].expression.expression
         == "Create Lactation Consult Request"
@@ -2156,8 +1877,8 @@ def impl_plandefinition_9(inst):
     assert inst.version == "1.0.0"
 
 
-def test_plandefinition_9(base_settings):
-    """No. 9 tests collection for PlanDefinition.
+def test_plandefinition_8(base_settings):
+    """No. 8 tests collection for PlanDefinition.
     Test File: plandefinition-exclusive-breastfeeding-intervention-04.json
     """
     filename = (
@@ -2167,17 +1888,17 @@ def test_plandefinition_9(base_settings):
     inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
     assert "PlanDefinition" == inst.get_resource_type()
 
-    impl_plandefinition_9(inst)
+    impl_plandefinition_8(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "PlanDefinition" == data["resourceType"]
 
     inst2 = plandefinition.PlanDefinition(**data)
-    impl_plandefinition_9(inst2)
+    impl_plandefinition_8(inst2)
 
 
-def impl_plandefinition_10(inst):
+def impl_plandefinition_9(inst):
     assert inst.action[0].action[0].description == "Will precribe immediate release"
     assert inst.action[0].action[1].description == (
         "Risk of overdose carefully considered and outweighed by "
@@ -2410,11 +2131,254 @@ def impl_plandefinition_10(inst):
     assert inst.version == "0.1.0"
 
 
-def test_plandefinition_10(base_settings):
-    """No. 10 tests collection for PlanDefinition.
+def test_plandefinition_9(base_settings):
+    """No. 9 tests collection for PlanDefinition.
     Test File: plandefinition-opioidcds-04.json
     """
     filename = base_settings["unittest_data_dir"] / "plandefinition-opioidcds-04.json"
+    inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
+    assert "PlanDefinition" == inst.get_resource_type()
+
+    impl_plandefinition_9(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "PlanDefinition" == data["resourceType"]
+
+    inst2 = plandefinition.PlanDefinition(**data)
+    impl_plandefinition_9(inst2)
+
+
+def impl_plandefinition_10(inst):
+    assert inst.action[0].action[0].description == "Will reduce dosage"
+    assert inst.action[0].action[1].description == (
+        "Risk of overdose carefully considered and outweighed by "
+        "benefit; snooze 3 mo"
+    )
+    assert inst.action[0].action[2].description == "Acute pain; snooze 1 mo"
+    assert inst.action[0].action[3].description == (
+        "N/A - see comment (will be reviewed by medical director); " "snooze 3 mo"
+    )
+    assert inst.action[0].condition[0].expression.description == "Is total MME >= 50?"
+    assert inst.action[0].condition[0].expression.expression == "Is MME 50 Or More?"
+    assert inst.action[0].condition[0].expression.language == "text/cql"
+    assert inst.action[0].condition[0].kind == "applicability"
+    assert inst.action[0].description == (
+        "Total morphine milligram equivalent (MME) exceeds "
+        "recommended amount. Taper to less than 50."
+    )
+    assert (
+        inst.action[0].documentation[0].document.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/cqf-strengthOfRecommendation"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.action[0]
+        .documentation[0]
+        .document.extension[0]
+        .valueCodeableConcept.coding[0]
+        .code
+        == "strong"
+    )
+    assert (
+        inst.action[0]
+        .documentation[0]
+        .document.extension[0]
+        .valueCodeableConcept.coding[0]
+        .display
+        == "Strong"
+    )
+    assert (
+        inst.action[0]
+        .documentation[0]
+        .document.extension[0]
+        .valueCodeableConcept.coding[0]
+        .system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/recommendation-strength"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.action[0].documentation[0].document.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/StructureDefinition/cqf-qualityOfEvidence"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.action[0]
+        .documentation[0]
+        .document.extension[1]
+        .valueCodeableConcept.coding[0]
+        .code
+        == "low"
+    )
+    assert (
+        inst.action[0]
+        .documentation[0]
+        .document.extension[1]
+        .valueCodeableConcept.coding[0]
+        .display
+        == "Low quality"
+    )
+    assert (
+        inst.action[0]
+        .documentation[0]
+        .document.extension[1]
+        .valueCodeableConcept.coding[0]
+        .system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/evidence-quality"}
+        ).valueUri
+    )
+    assert inst.action[0].documentation[0].type == "documentation"
+    assert inst.action[0].dynamicValue[0].expression.expression == "getSummary"
+    assert inst.action[0].dynamicValue[0].expression.language == "text/cql"
+    assert inst.action[0].dynamicValue[0].path == "action.title"
+    assert inst.action[0].dynamicValue[1].expression.expression == "getDetail"
+    assert inst.action[0].dynamicValue[1].expression.language == "text/cql"
+    assert inst.action[0].dynamicValue[1].path == "action.description"
+    assert inst.action[0].dynamicValue[2].expression.expression == "getIndicator"
+    assert inst.action[0].dynamicValue[2].expression.language == "text/cql"
+    assert inst.action[0].dynamicValue[2].path == "activity.extension"
+    assert inst.action[0].groupingBehavior == "visual-group"
+    assert inst.action[0].selectionBehavior == "exactly-one"
+    assert inst.action[0].title == "High risk for opioid overdose."
+    assert inst.action[0].trigger[0].name == "medication-prescribe"
+    assert inst.action[0].trigger[0].type == "named-event"
+    assert inst.author[0].name == "Kensaku Kawamoto, MD, PhD, MHS"
+    assert inst.author[1].name == "Bryn Rhodes"
+    assert inst.author[2].name == "Floyd Eisenberg, MD, MPH"
+    assert inst.author[3].name == "Robert McClure, MD, MPH"
+    assert inst.copyright == "© CDC 2016+."
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2017-04-23"}
+        ).valueDateTime
+    )
+    assert inst.description == (
+        "When opioids are started, providers should prescribe the "
+        "lowest effective dosage."
+    )
+    assert inst.id == "opioidcds-05"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "urn:oid:2.16.840.1.113883.4.642.11.1"
+    assert inst.identifier[1].use == "official"
+    assert inst.identifier[1].value == "cdc-opioid-guidance"
+    assert inst.jurisdiction[0].coding[0].code == "US"
+    assert inst.jurisdiction[0].coding[0].display == "United States of America"
+    assert (
+        inst.jurisdiction[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:iso:std:iso:3166"}
+        ).valueUri
+    )
+    assert (
+        inst.library[0] == "http://example.org/fhir/Library/opioidcds-recommendation-05"
+    )
+    assert inst.name == "Cdcopioid05"
+    assert inst.publisher == "Centers for Disease Control and Prevention (CDC)"
+    assert (
+        inst.relatedArtifact[0].display
+        == "CDC guideline for prescribing opioids for chronic pain"
+    )
+    assert (
+        inst.relatedArtifact[0].document.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUrl": "https://guidelines.gov/summaries/summary/50153/cdc-guideline-for-prescribing-opioids-for-chronic-pain---united-states-2016#420"
+            }
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[0].type == "documentation"
+    assert inst.relatedArtifact[1].display == "MME Conversion Tables"
+    assert (
+        inst.relatedArtifact[1].document.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUrl": "https://www.cdc.gov/drugoverdose/pdf/calculating_total_daily_dose-a.pdf"
+            }
+        ).valueUrl
+    )
+    assert inst.relatedArtifact[1].type == "documentation"
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "CDC Opioid Prescribing Guideline Recommendation #5"
+    assert inst.topic[0].text == "Opioid Prescribing"
+    assert inst.type.coding[0].code == "eca-rule"
+    assert inst.type.coding[0].display == "ECA Rule"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/plan-definition-type"}
+        ).valueUri
+    )
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/ig/opioid-cds/PlanDefinition/opioidcds-05"
+            }
+        ).valueUri
+    )
+    assert inst.useContext[0].code.code == "focus"
+    assert inst.useContext[0].code.display == "Clinical Focus"
+    assert (
+        inst.useContext[0].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
+        ).valueUri
+    )
+    assert inst.useContext[0].valueCodeableConcept.coding[0].code == "182888003"
+    assert (
+        inst.useContext[0].valueCodeableConcept.coding[0].display
+        == "Medication requested (situation)"
+    )
+    assert (
+        inst.useContext[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.useContext[1].code.code == "focus"
+    assert inst.useContext[1].code.display == "Clinical Focus"
+    assert (
+        inst.useContext[1].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
+        ).valueUri
+    )
+    assert inst.useContext[1].valueCodeableConcept.coding[0].code == "82423001"
+    assert (
+        inst.useContext[1].valueCodeableConcept.coding[0].display
+        == "Chronic pain (finding)"
+    )
+    assert (
+        inst.useContext[1].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.version == "0.1.0"
+
+
+def test_plandefinition_10(base_settings):
+    """No. 10 tests collection for PlanDefinition.
+    Test File: plandefinition-opioidcds-05.json
+    """
+    filename = base_settings["unittest_data_dir"] / "plandefinition-opioidcds-05.json"
     inst = plandefinition.PlanDefinition.model_validate_json(filename.read_bytes())
     assert "PlanDefinition" == inst.get_resource_type()
 

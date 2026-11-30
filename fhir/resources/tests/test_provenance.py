@@ -19,31 +19,15 @@ def impl_provenance_1(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DocumentCompletion"}
         ).valueUri
     )
-    assert inst.agent[0].type.coding[0].code == "VERF"
+    assert inst.agent[0].role[0].coding[0].code == "AUT"
     assert (
-        inst.agent[0].type.coding[0].system
+        inst.agent[0].role[0].coding[0].system
         == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/contractsignertypecodes"
-            }
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
         ).valueUri
     )
-    assert (
-        inst.agent[0].who.identifier.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:rfc:3986"}
-        ).valueUri
-    )
-    assert inst.agent[0].who.identifier.value == "mailto://hhd@ssa.gov"
-    assert inst.authorization[0].concept.coding[0].code == "TREAT"
-    assert inst.authorization[0].concept.coding[0].display == "treatment"
-    assert (
-        inst.authorization[0].concept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.id == "signature"
+    assert inst.agent[0].who.reference == "Patient/72"
+    assert inst.id == "consent-signature"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -52,22 +36,23 @@ def impl_provenance_1(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
+    assert inst.patient.reference == "Patient/example"
     assert (
         inst.recorded
         == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2015-08-27T08:39:24+10:00"}
+            {"valueInstant": "2016-05-26T00:41:10-04:00"}
         ).valueInstant
     )
     assert (
         inst.signature[0].data
         == ExternalValidatorModel.model_validate(
-            {"valueBase64Binary": "Li4u"}
+            {"valueBase64Binary": "dGhpcyBibG9iIGlzIHNuaXBwZWQ="}
         ).valueBase64Binary
     )
     assert inst.signature[0].sigFormat == "application/signature+xml"
     assert inst.signature[0].targetFormat == "application/fhir+xml"
-    assert inst.signature[0].type[0].code == "1.2.840.10065.1.12.1.5"
-    assert inst.signature[0].type[0].display == "Verification Signature"
+    assert inst.signature[0].type[0].code == "1.2.840.10065.1.12.1.1"
+    assert inst.signature[0].type[0].display == "Author's Signature"
     assert (
         inst.signature[0].type[0].system
         == ExternalValidatorModel.model_validate(
@@ -77,19 +62,19 @@ def impl_provenance_1(inst):
     assert (
         inst.signature[0].when
         == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2015-08-27T08:39:24+10:00"}
+            {"valueInstant": "2016-05-26T00:41:10-04:00"}
         ).valueInstant
     )
-    assert inst.signature[0].who.reference == "Practitioner/xcda-author"
-    assert inst.target[0].reference == "DocumentReference/example/_history/4"
+    assert inst.signature[0].who.reference == "Patient/72"
+    assert inst.target[0].reference == "Consent/consent-example-basic/_history/1"
     assert inst.text.status == "generated"
 
 
 def test_provenance_1(base_settings):
     """No. 1 tests collection for Provenance.
-    Test File: provenance-example-sig.json
+    Test File: provenance-consent-signature.json
     """
-    filename = base_settings["unittest_data_dir"] / "provenance-example-sig.json"
+    filename = base_settings["unittest_data_dir"] / "provenance-consent-signature.json"
     inst = provenance.Provenance.model_validate_json(filename.read_bytes())
     assert "Provenance" == inst.get_resource_type()
 
@@ -215,15 +200,37 @@ def test_provenance_2(base_settings):
 
 
 def impl_provenance_3(inst):
-    assert inst.agent[0].type.coding[0].code == "INF"
+    assert inst.activity.coding[0].code == "CREATE"
+    assert inst.activity.coding[0].display == "create"
+    assert (
+        inst.activity.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DataOperation"}
+        ).valueUri
+    )
+    assert inst.activity.text == "antiviral resistance detection"
+    assert inst.agent[0].type.coding[0].code == "AUT"
     assert (
         inst.agent[0].type.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
         ).valueUri
     )
-    assert inst.agent[0].who.reference == "Patient/pat3"
-    assert inst.id == "example1"
+    assert inst.agent[0].who.reference == "Practitioner/example"
+    assert inst.entity[0].role == "source"
+    assert inst.entity[0].what.identifier.type.coding[0].code == "biocompute"
+    assert inst.entity[0].what.identifier.type.coding[0].display == "obj.1001"
+    assert (
+        inst.entity[0].what.identifier.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "https://hive.biochemistry.gwu.edu"}
+        ).valueUri
+    )
+    assert inst.entity[0].what.identifier.value == (
+        "https://hive.biochemistry.gwu.edu/cgi-"
+        "bin/prd/htscsrs/servlet.cgi?pageid=bcoexample_1"
+    )
+    assert inst.id == "example-biocompute-object"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -233,30 +240,28 @@ def impl_provenance_3(inst):
         ).valueUri
     )
     assert (
+        inst.occurredPeriod.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2017-06-06"}
+        ).valueDateTime
+    )
+    assert (
         inst.recorded
         == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2021-12-07T12:23:45+11:00"}
+            {"valueInstant": "2016-06-09T08:12:14+10:00"}
         ).valueInstant
     )
-    assert (
-        inst.target[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/targetElement"}
-        ).valueUri
-    )
-    assert (
-        inst.target[0].extension[0].valueUri
-        == ExternalValidatorModel.model_validate({"valueUri": "n1"}).valueUri
-    )
-    assert inst.target[0].reference == "Patient/pat3/_history/1"
+    assert inst.target[0].reference == "MolecularSequence/example/_history/1"
     assert inst.text.status == "generated"
 
 
 def test_provenance_3(base_settings):
     """No. 3 tests collection for Provenance.
-    Test File: provenance-example1.json
+    Test File: provenance-example-biocompute-object.json
     """
-    filename = base_settings["unittest_data_dir"] / "provenance-example1.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "provenance-example-biocompute-object.json"
+    )
     inst = provenance.Provenance.model_validate_json(filename.read_bytes())
     assert "Provenance" == inst.get_resource_type()
 
@@ -271,23 +276,30 @@ def test_provenance_3(base_settings):
 
 
 def impl_provenance_4(inst):
-    assert inst.activity.coding[0].code == "AU"
-    assert inst.activity.coding[0].display == "authenticated"
+    assert inst.activity.coding[0].code == "CREATE"
+    assert inst.activity.coding[0].display == "create"
     assert (
         inst.activity.coding[0].system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DocumentCompletion"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DataOperation"}
         ).valueUri
     )
-    assert inst.agent[0].role[0].coding[0].code == "AUT"
+    assert inst.agent[0].type.coding[0].code == "assembler"
+    assert inst.agent[0].type.coding[0].display == "Assembler"
     assert (
-        inst.agent[0].role[0].coding[0].system
+        inst.agent[0].type.coding[0].system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+            }
         ).valueUri
     )
-    assert inst.agent[0].who.reference == "Patient/72"
-    assert inst.id == "consent-signature"
+    assert inst.agent[0].who.display == "LEAP Consent Management Service"
+    assert inst.entity[0].role == "source"
+    assert inst.entity[0].what.reference == (
+        "http://example.org/fhir/QuestionnaireResponse/some-" "questionnaire-response"
+    )
+    assert inst.id == "example-create-consent"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -300,41 +312,20 @@ def impl_provenance_4(inst):
     assert (
         inst.recorded
         == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2016-05-26T00:41:10-04:00"}
+            {"valueInstant": "2021-09-10T07:08:21.722+00:00"}
         ).valueInstant
     )
-    assert (
-        inst.signature[0].data
-        == ExternalValidatorModel.model_validate(
-            {"valueBase64Binary": "dGhpcyBibG9iIGlzIHNuaXBwZWQ="}
-        ).valueBase64Binary
-    )
-    assert inst.signature[0].sigFormat == "application/signature+xml"
-    assert inst.signature[0].targetFormat == "application/fhir+xml"
-    assert inst.signature[0].type[0].code == "1.2.840.10065.1.12.1.1"
-    assert inst.signature[0].type[0].display == "Author's Signature"
-    assert (
-        inst.signature[0].type[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:iso-astm:E1762-95:2013"}
-        ).valueUri
-    )
-    assert (
-        inst.signature[0].when
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2016-05-26T00:41:10-04:00"}
-        ).valueInstant
-    )
-    assert inst.signature[0].who.reference == "Patient/72"
     assert inst.target[0].reference == "Consent/consent-example-basic/_history/1"
     assert inst.text.status == "generated"
 
 
 def test_provenance_4(base_settings):
     """No. 4 tests collection for Provenance.
-    Test File: provenance-consent-signature.json
+    Test File: provenance-example-create-consent.json
     """
-    filename = base_settings["unittest_data_dir"] / "provenance-consent-signature.json"
+    filename = (
+        base_settings["unittest_data_dir"] / "provenance-example-create-consent.json"
+    )
     inst = provenance.Provenance.model_validate_json(filename.read_bytes())
     assert "Provenance" == inst.get_resource_type()
 
@@ -426,70 +417,6 @@ def test_provenance_5(base_settings):
 
 
 def impl_provenance_6(inst):
-    assert inst.activity.coding[0].code == "CREATE"
-    assert inst.activity.coding[0].display == "create"
-    assert (
-        inst.activity.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DataOperation"}
-        ).valueUri
-    )
-    assert inst.agent[0].type.coding[0].code == "assembler"
-    assert inst.agent[0].type.coding[0].display == "Assembler"
-    assert (
-        inst.agent[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
-            }
-        ).valueUri
-    )
-    assert inst.agent[0].who.display == "LEAP Consent Management Service"
-    assert inst.entity[0].role == "source"
-    assert inst.entity[0].what.reference == (
-        "http://example.org/fhir/QuestionnaireResponse/some-" "questionnaire-response"
-    )
-    assert inst.id == "example-create-consent"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.patient.reference == "Patient/example"
-    assert (
-        inst.recorded
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2021-09-10T07:08:21.722+00:00"}
-        ).valueInstant
-    )
-    assert inst.target[0].reference == "Consent/consent-example-basic/_history/1"
-    assert inst.text.status == "generated"
-
-
-def test_provenance_6(base_settings):
-    """No. 6 tests collection for Provenance.
-    Test File: provenance-example-create-consent.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "provenance-example-create-consent.json"
-    )
-    inst = provenance.Provenance.model_validate_json(filename.read_bytes())
-    assert "Provenance" == inst.get_resource_type()
-
-    impl_provenance_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Provenance" == data["resourceType"]
-
-    inst2 = provenance.Provenance(**data)
-    impl_provenance_6(inst2)
-
-
-def impl_provenance_7(inst):
     assert inst.activity.coding[0].code == "DELETE"
     assert (
         inst.activity.coding[0].system
@@ -539,157 +466,25 @@ def impl_provenance_7(inst):
     assert inst.text.status == "generated"
 
 
-def test_provenance_7(base_settings):
-    """No. 7 tests collection for Provenance.
+def test_provenance_6(base_settings):
+    """No. 6 tests collection for Provenance.
     Test File: provenance-example-delete.json
     """
     filename = base_settings["unittest_data_dir"] / "provenance-example-delete.json"
     inst = provenance.Provenance.model_validate_json(filename.read_bytes())
     assert "Provenance" == inst.get_resource_type()
 
-    impl_provenance_7(inst)
+    impl_provenance_6(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Provenance" == data["resourceType"]
 
     inst2 = provenance.Provenance(**data)
-    impl_provenance_7(inst2)
+    impl_provenance_6(inst2)
 
 
-def impl_provenance_8(inst):
-    assert inst.agent[0].type.coding[0].code == "INF"
-    assert (
-        inst.agent[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
-        ).valueUri
-    )
-    assert inst.agent[0].who.reference == "RelatedPerson/f001"
-    assert inst.id == "example2"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert (
-        inst.recorded
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2021-12-08T16:54:24+11:00"}
-        ).valueInstant
-    )
-    assert (
-        inst.target[0].extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/targetElement"}
-        ).valueUri
-    )
-    assert (
-        inst.target[0].extension[0].valueUri
-        == ExternalValidatorModel.model_validate({"valueUri": "n2"}).valueUri
-    )
-    assert inst.target[0].reference == "Patient/pat3/_history/1"
-    assert inst.text.status == "generated"
-
-
-def test_provenance_8(base_settings):
-    """No. 8 tests collection for Provenance.
-    Test File: provenance-example2.json
-    """
-    filename = base_settings["unittest_data_dir"] / "provenance-example2.json"
-    inst = provenance.Provenance.model_validate_json(filename.read_bytes())
-    assert "Provenance" == inst.get_resource_type()
-
-    impl_provenance_8(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Provenance" == data["resourceType"]
-
-    inst2 = provenance.Provenance(**data)
-    impl_provenance_8(inst2)
-
-
-def impl_provenance_9(inst):
-    assert inst.activity.coding[0].code == "CREATE"
-    assert inst.activity.coding[0].display == "create"
-    assert (
-        inst.activity.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DataOperation"}
-        ).valueUri
-    )
-    assert inst.activity.text == "antiviral resistance detection"
-    assert inst.agent[0].type.coding[0].code == "AUT"
-    assert (
-        inst.agent[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
-        ).valueUri
-    )
-    assert inst.agent[0].who.reference == "Practitioner/example"
-    assert inst.entity[0].role == "source"
-    assert inst.entity[0].what.identifier.type.coding[0].code == "biocompute"
-    assert inst.entity[0].what.identifier.type.coding[0].display == "obj.1001"
-    assert (
-        inst.entity[0].what.identifier.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "https://hive.biochemistry.gwu.edu"}
-        ).valueUri
-    )
-    assert inst.entity[0].what.identifier.value == (
-        "https://hive.biochemistry.gwu.edu/cgi-"
-        "bin/prd/htscsrs/servlet.cgi?pageid=bcoexample_1"
-    )
-    assert inst.id == "example-biocompute-object"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert (
-        inst.occurredPeriod.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-06-06"}
-        ).valueDateTime
-    )
-    assert (
-        inst.recorded
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2016-06-09T08:12:14+10:00"}
-        ).valueInstant
-    )
-    assert inst.target[0].reference == "MolecularSequence/example/_history/1"
-    assert inst.text.status == "generated"
-
-
-def test_provenance_9(base_settings):
-    """No. 9 tests collection for Provenance.
-    Test File: provenance-example-biocompute-object.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "provenance-example-biocompute-object.json"
-    )
-    inst = provenance.Provenance.model_validate_json(filename.read_bytes())
-    assert "Provenance" == inst.get_resource_type()
-
-    impl_provenance_9(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Provenance" == data["resourceType"]
-
-    inst2 = provenance.Provenance(**data)
-    impl_provenance_9(inst2)
-
-
-def impl_provenance_10(inst):
+def impl_provenance_7(inst):
     assert inst.activity.coding[0].code == "verify"
     assert (
         inst.activity.coding[0].system
@@ -755,14 +550,260 @@ def impl_provenance_10(inst):
     assert inst.text.status == "generated"
 
 
-def test_provenance_10(base_settings):
-    """No. 10 tests collection for Provenance.
+def test_provenance_7(base_settings):
+    """No. 7 tests collection for Provenance.
     Test File: provenance-example-diagnosticreport-sig.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "provenance-example-diagnosticreport-sig.json"
     )
+    inst = provenance.Provenance.model_validate_json(filename.read_bytes())
+    assert "Provenance" == inst.get_resource_type()
+
+    impl_provenance_7(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Provenance" == data["resourceType"]
+
+    inst2 = provenance.Provenance(**data)
+    impl_provenance_7(inst2)
+
+
+def impl_provenance_8(inst):
+    assert inst.activity.coding[0].code == "Derivation"
+    assert (
+        inst.activity.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/w3c-provenance-activity-type"}
+        ).valueUri
+    )
+    assert inst.agent[0].id == "a1"
+    assert inst.agent[0].type.coding[0].code == "assembler"
+    assert (
+        inst.agent[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+            }
+        ).valueUri
+    )
+    assert inst.agent[0].who.display == "Device/software"
+    assert inst.entity[0].role == "source"
+    assert inst.entity[0].what.reference == "DocumentReference/example"
+    assert inst.id == "example-import"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.patient.reference == "Patient/example"
+    assert (
+        inst.policy[0]
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ihe:pcc:qedm:2017:document-provenance-policy"}
+        ).valueUri
+    )
+    assert (
+        inst.recorded
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2015-06-27T08:39:24+10:00"}
+        ).valueInstant
+    )
+    assert inst.target[0].reference == "Condition/example"
+    assert inst.target[1].reference == "Condition/example2"
+    assert inst.target[2].reference == "Encounter/example"
+    assert inst.target[3].reference == "Immunization/example"
+    assert inst.text.status == "generated"
+
+
+def test_provenance_8(base_settings):
+    """No. 8 tests collection for Provenance.
+    Test File: provenance-example-import.json
+    """
+    filename = base_settings["unittest_data_dir"] / "provenance-example-import.json"
+    inst = provenance.Provenance.model_validate_json(filename.read_bytes())
+    assert "Provenance" == inst.get_resource_type()
+
+    impl_provenance_8(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Provenance" == data["resourceType"]
+
+    inst2 = provenance.Provenance(**data)
+    impl_provenance_8(inst2)
+
+
+def impl_provenance_9(inst):
+    assert inst.activity.coding[0].code == "AU"
+    assert inst.activity.coding[0].display == "authenticated"
+    assert (
+        inst.activity.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-DocumentCompletion"}
+        ).valueUri
+    )
+    assert inst.agent[0].type.coding[0].code == "VERF"
+    assert (
+        inst.agent[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/contractsignertypecodes"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.agent[0].who.identifier.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:ietf:rfc:3986"}
+        ).valueUri
+    )
+    assert inst.agent[0].who.identifier.value == "mailto://hhd@ssa.gov"
+    assert inst.authorization[0].concept.coding[0].code == "TREAT"
+    assert inst.authorization[0].concept.coding[0].display == "treatment"
+    assert (
+        inst.authorization[0].concept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.id == "signature"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.recorded
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2015-08-27T08:39:24+10:00"}
+        ).valueInstant
+    )
+    assert (
+        inst.signature[0].data
+        == ExternalValidatorModel.model_validate(
+            {"valueBase64Binary": "Li4u"}
+        ).valueBase64Binary
+    )
+    assert inst.signature[0].sigFormat == "application/signature+xml"
+    assert inst.signature[0].targetFormat == "application/fhir+xml"
+    assert inst.signature[0].type[0].code == "1.2.840.10065.1.12.1.5"
+    assert inst.signature[0].type[0].display == "Verification Signature"
+    assert (
+        inst.signature[0].type[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:iso-astm:E1762-95:2013"}
+        ).valueUri
+    )
+    assert (
+        inst.signature[0].when
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2015-08-27T08:39:24+10:00"}
+        ).valueInstant
+    )
+    assert inst.signature[0].who.reference == "Practitioner/xcda-author"
+    assert inst.target[0].reference == "DocumentReference/example/_history/4"
+    assert inst.text.status == "generated"
+
+
+def test_provenance_9(base_settings):
+    """No. 9 tests collection for Provenance.
+    Test File: provenance-example-sig.json
+    """
+    filename = base_settings["unittest_data_dir"] / "provenance-example-sig.json"
+    inst = provenance.Provenance.model_validate_json(filename.read_bytes())
+    assert "Provenance" == inst.get_resource_type()
+
+    impl_provenance_9(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Provenance" == data["resourceType"]
+
+    inst2 = provenance.Provenance(**data)
+    impl_provenance_9(inst2)
+
+
+def impl_provenance_10(inst):
+    assert inst.activity.coding[0].code == "3457005"
+    assert inst.activity.coding[0].display == "Referral"
+    assert (
+        inst.activity.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.agent[0].type.coding[0].code == "AUT"
+    assert (
+        inst.agent[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
+        ).valueUri
+    )
+    assert inst.agent[0].who.reference == "Practitioner/xcda-author"
+    assert inst.agent[1].id == "a1"
+    assert inst.agent[1].type.coding[0].code == "DEV"
+    assert (
+        inst.agent[1].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"}
+        ).valueUri
+    )
+    assert inst.agent[1].who.display == "Device/software"
+    assert inst.entity[0].role == "source"
+    assert inst.entity[0].what.display == "CDA Document in XDS repository"
+    assert inst.entity[0].what.reference == "DocumentReference/example"
+    assert inst.id == "example"
+    assert inst.location.reference == "Location/1"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.occurredPeriod.end
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-06-28"}
+        ).valueDateTime
+    )
+    assert (
+        inst.occurredPeriod.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-06-27"}
+        ).valueDateTime
+    )
+    assert (
+        inst.policy[0]
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://acme.com/fhir/Consent/25"}
+        ).valueUri
+    )
+    assert (
+        inst.recorded
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2015-06-27T08:39:24+10:00"}
+        ).valueInstant
+    )
+    assert inst.target[0].reference == "Procedure/example/_history/1"
+    assert inst.text.status == "generated"
+
+
+def test_provenance_10(base_settings):
+    """No. 10 tests collection for Provenance.
+    Test File: provenance-example.json
+    """
+    filename = base_settings["unittest_data_dir"] / "provenance-example.json"
     inst = provenance.Provenance.model_validate_json(filename.read_bytes())
     assert "Provenance" == inst.get_resource_type()
 

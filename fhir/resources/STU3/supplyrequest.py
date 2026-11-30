@@ -397,12 +397,7 @@ class SupplyRequestOrderedItem(backboneelement.BackboneElement):
         """returning all element names (those have summary mode are enabled) from ``SupplyRequestOrderedItem`` according to specification,
         with preserving the original sequence order.
         """
-        return [
-            "modifierExtension",
-            "quantity",
-            "itemCodeableConcept",
-            "itemReference",
-        ]
+        return ["modifierExtension", "quantity", "itemCodeableConcept", "itemReference"]
 
     def get_one_of_many_fields(self) -> typing.Dict[str, typing.List[str]]:
         """https://www.hl7.org/fhir/formats.html#choice

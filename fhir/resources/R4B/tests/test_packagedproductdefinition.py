@@ -7,10 +7,63 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import packagedproductdefinition
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_packagedproductdefinition_1(inst):
+    assert inst.contained[0].id == "syringeDevice"
+    assert inst.contained[1].id == "liquidItem"
+    assert inst.id == "package-with-liquid-and-syringe"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.package.containedItem[0].amount.code == "mL"
+    assert (
+        inst.package.containedItem[0].amount.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://unitsofmeasure.org"}
+        ).valueUri
+    )
+    assert inst.package.containedItem[0].amount.unit == "ml"
+    assert float(inst.package.containedItem[0].amount.value) == float(20)
+    assert inst.package.containedItem[0].item.reference.reference == "#liquidItem"
+    assert inst.package.containedItem[1].item.reference.reference == "#syringeDevice"
+    assert (
+        inst.packageFor[0].reference
+        == "MedicinalProductDefinition/ProductThatHasThisPackType"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_packagedproductdefinition_1(base_settings):
+    """No. 1 tests collection for PackagedProductDefinition.
+    Test File: packagedproductdefinition-example-co-packaged-liquid-and-syringe.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "packagedproductdefinition-example-co-packaged-liquid-and-syringe.json"
+    )
+    inst = packagedproductdefinition.PackagedProductDefinition.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "PackagedProductDefinition" == inst.get_resource_type()
+
+    impl_packagedproductdefinition_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "PackagedProductDefinition" == data["resourceType"]
+
+    inst2 = packagedproductdefinition.PackagedProductDefinition(**data)
+    impl_packagedproductdefinition_1(inst2)
+
+
+def impl_packagedproductdefinition_2(inst):
     assert (
         inst.description == "ALU-PVC/PVDC BLISTERS. CARTONS OF 10 FILM-COATED TABLETS."
     )
@@ -173,65 +226,12 @@ def impl_packagedproductdefinition_1(inst):
     assert inst.text.status == "generated"
 
 
-def test_packagedproductdefinition_1(base_settings):
-    """No. 1 tests collection for PackagedProductDefinition.
+def test_packagedproductdefinition_2(base_settings):
+    """No. 2 tests collection for PackagedProductDefinition.
     Test File: packagedproductdefinition-example.json
     """
     filename = (
         base_settings["unittest_data_dir"] / "packagedproductdefinition-example.json"
-    )
-    inst = packagedproductdefinition.PackagedProductDefinition.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "PackagedProductDefinition" == inst.get_resource_type()
-
-    impl_packagedproductdefinition_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "PackagedProductDefinition" == data["resourceType"]
-
-    inst2 = packagedproductdefinition.PackagedProductDefinition(**data)
-    impl_packagedproductdefinition_1(inst2)
-
-
-def impl_packagedproductdefinition_2(inst):
-    assert inst.contained[0].id == "syringeDevice"
-    assert inst.contained[1].id == "liquidItem"
-    assert inst.id == "package-with-liquid-and-syringe"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.package.containedItem[0].amount.code == "mL"
-    assert (
-        inst.package.containedItem[0].amount.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://unitsofmeasure.org"}
-        ).valueUri
-    )
-    assert inst.package.containedItem[0].amount.unit == "ml"
-    assert float(inst.package.containedItem[0].amount.value) == float(20)
-    assert inst.package.containedItem[0].item.reference.reference == "#liquidItem"
-    assert inst.package.containedItem[1].item.reference.reference == "#syringeDevice"
-    assert (
-        inst.packageFor[0].reference
-        == "MedicinalProductDefinition/ProductThatHasThisPackType"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_packagedproductdefinition_2(base_settings):
-    """No. 2 tests collection for PackagedProductDefinition.
-    Test File: packagedproductdefinition-example-co-packaged-liquid-and-syringe.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "packagedproductdefinition-example-co-packaged-liquid-and-syringe.json"
     )
     inst = packagedproductdefinition.PackagedProductDefinition.model_validate_json(
         filename.read_bytes()

@@ -7,59 +7,10 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import endpoint
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_endpoint_1(inst):
-    assert (
-        inst.address
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "https://pacs.hospital.org/IHEInvokeImageDisplay"}
-        ).valueUrl
-    )
-    assert inst.connectionType.code == "ihe-iid"
-    assert (
-        inst.connectionType.system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
-            }
-        ).valueUri
-    )
-    assert inst.id == "example-iid"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name == "PACS Hospital Invoke Image Display endpoint"
-    assert inst.payloadType[0].text == "DICOM IID"
-    assert inst.status == "active"
-    assert inst.text.status == "generated"
-
-
-def test_endpoint_1(base_settings):
-    """No. 1 tests collection for Endpoint.
-    Test File: endpoint-example-iid.json
-    """
-    filename = base_settings["unittest_data_dir"] / "endpoint-example-iid.json"
-    inst = endpoint.Endpoint.model_validate_json(filename.read_bytes())
-    assert "Endpoint" == inst.get_resource_type()
-
-    impl_endpoint_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Endpoint" == data["resourceType"]
-
-    inst2 = endpoint.Endpoint(**data)
-    impl_endpoint_1(inst2)
-
-
-def impl_endpoint_2(inst):
     assert (
         inst.address
         == ExternalValidatorModel.model_validate(
@@ -91,11 +42,60 @@ def impl_endpoint_2(inst):
     assert inst.text.status == "generated"
 
 
-def test_endpoint_2(base_settings):
-    """No. 2 tests collection for Endpoint.
+def test_endpoint_1(base_settings):
+    """No. 1 tests collection for Endpoint.
     Test File: endpoint-example-direct.json
     """
     filename = base_settings["unittest_data_dir"] / "endpoint-example-direct.json"
+    inst = endpoint.Endpoint.model_validate_json(filename.read_bytes())
+    assert "Endpoint" == inst.get_resource_type()
+
+    impl_endpoint_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Endpoint" == data["resourceType"]
+
+    inst2 = endpoint.Endpoint(**data)
+    impl_endpoint_1(inst2)
+
+
+def impl_endpoint_2(inst):
+    assert (
+        inst.address
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "https://pacs.hospital.org/IHEInvokeImageDisplay"}
+        ).valueUrl
+    )
+    assert inst.connectionType.code == "ihe-iid"
+    assert (
+        inst.connectionType.system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+            }
+        ).valueUri
+    )
+    assert inst.id == "example-iid"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name == "PACS Hospital Invoke Image Display endpoint"
+    assert inst.payloadType[0].text == "DICOM IID"
+    assert inst.status == "active"
+    assert inst.text.status == "generated"
+
+
+def test_endpoint_2(base_settings):
+    """No. 2 tests collection for Endpoint.
+    Test File: endpoint-example-iid.json
+    """
+    filename = base_settings["unittest_data_dir"] / "endpoint-example-iid.json"
     inst = endpoint.Endpoint.model_validate_json(filename.read_bytes())
     assert "Endpoint" == inst.get_resource_type()
 

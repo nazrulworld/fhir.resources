@@ -11,6 +11,52 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_searchparameter_1(inst):
+    assert inst.base[0] == "Bundle"
+    assert inst.code == "example-constraint"
+    assert inst.constraint == (
+        "Bundle.type = 'document' and Bundle.entry[0].resource is " "Composition"
+    )
+    assert inst.description == "Search Composition Bundle"
+    assert inst.experimental is True
+    assert inst.expression == "Bundle.entry[0].resource"
+    assert inst.id == "example-constraint"
+    assert inst.name == "Exampleconstraint"
+    assert inst.processingMode == "normal"
+    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
+    assert inst.status == "draft"
+    assert inst.target[0] == "Composition"
+    assert inst.text.status == "generated"
+    assert inst.title == "example-constraint"
+    assert inst.type == "reference"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/SearchParameter/example-constraint"}
+        ).valueUri
+    )
+
+
+def test_searchparameter_1(base_settings):
+    """No. 1 tests collection for SearchParameter.
+    Test File: searchparameter-example-constraint.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "searchparameter-example-constraint.json"
+    )
+    inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
+    assert "SearchParameter" == inst.get_resource_type()
+
+    impl_searchparameter_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "SearchParameter" == data["resourceType"]
+
+    inst2 = searchparameter.SearchParameter(**data)
+    impl_searchparameter_1(inst2)
+
+
+def impl_searchparameter_2(inst):
     assert inst.base[0] == "Patient"
     assert inst.code == "part-agree"
     assert inst.contact[0].telecom[0].system == "url"
@@ -41,69 +87,13 @@ def impl_searchparameter_1(inst):
     )
 
 
-def test_searchparameter_1(base_settings):
-    """No. 1 tests collection for SearchParameter.
+def test_searchparameter_2(base_settings):
+    """No. 2 tests collection for SearchParameter.
     Test File: searchparameter-example-extension.json
     """
     filename = (
         base_settings["unittest_data_dir"] / "searchparameter-example-extension.json"
     )
-    inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
-    assert "SearchParameter" == inst.get_resource_type()
-
-    impl_searchparameter_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "SearchParameter" == data["resourceType"]
-
-    inst2 = searchparameter.SearchParameter(**data)
-    impl_searchparameter_1(inst2)
-
-
-def impl_searchparameter_2(inst):
-    assert inst.base[0] == "Resource"
-    assert inst.code == "_filter"
-    assert inst.contact[0].name == "FHIR Project"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2018-07-26"}
-        ).valueDateTime
-    )
-    assert inst.description == (
-        "This is the formal declaration for the _filter parameter, "
-        "documented at [http://hl7.org/fhir/search_filter.html](http:"
-        "//hl7.org/fhir/search_filter.html)"
-    )
-    assert inst.experimental is False
-    assert inst.id == "filter"
-    assert inst.name == "FilterSearchParameter"
-    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
-    assert inst.purpose == (
-        "Support combination searches when the simple name=value "
-        "basis of search cannot express what is required"
-    )
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert inst.title == "Filter Search Parameter"
-    assert inst.type == "special"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/SearchParameter/filter"}
-        ).valueUri
-    )
-    assert inst.version == "1"
-
-
-def test_searchparameter_2(base_settings):
-    """No. 2 tests collection for SearchParameter.
-    Test File: searchparameter-filter.json
-    """
-    filename = base_settings["unittest_data_dir"] / "searchparameter-filter.json"
     inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
     assert "SearchParameter" == inst.get_resource_type()
 
@@ -118,52 +108,6 @@ def test_searchparameter_2(base_settings):
 
 
 def impl_searchparameter_3(inst):
-    assert inst.base[0] == "Bundle"
-    assert inst.code == "example-constraint"
-    assert inst.constraint == (
-        "Bundle.type = 'document' and Bundle.entry[0].resource is " "Composition"
-    )
-    assert inst.description == "Search Composition Bundle"
-    assert inst.experimental is True
-    assert inst.expression == "Bundle.entry[0].resource"
-    assert inst.id == "example-constraint"
-    assert inst.name == "Exampleconstraint"
-    assert inst.processingMode == "normal"
-    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
-    assert inst.status == "draft"
-    assert inst.target[0] == "Composition"
-    assert inst.text.status == "generated"
-    assert inst.title == "example-constraint"
-    assert inst.type == "reference"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/SearchParameter/example-constraint"}
-        ).valueUri
-    )
-
-
-def test_searchparameter_3(base_settings):
-    """No. 3 tests collection for SearchParameter.
-    Test File: searchparameter-example-constraint.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "searchparameter-example-constraint.json"
-    )
-    inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
-    assert "SearchParameter" == inst.get_resource_type()
-
-    impl_searchparameter_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "SearchParameter" == data["resourceType"]
-
-    inst2 = searchparameter.SearchParameter(**data)
-    impl_searchparameter_3(inst2)
-
-
-def impl_searchparameter_4(inst):
     assert inst.base[0] == "Condition"
     assert inst.chain[0] == "name"
     assert inst.chain[1] == "identifier"
@@ -199,8 +143,8 @@ def impl_searchparameter_4(inst):
     )
 
 
-def test_searchparameter_4(base_settings):
-    """No. 4 tests collection for SearchParameter.
+def test_searchparameter_3(base_settings):
+    """No. 3 tests collection for SearchParameter.
     Test File: searchparameter-example-reference.json
     """
     filename = (
@@ -209,17 +153,17 @@ def test_searchparameter_4(base_settings):
     inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
     assert "SearchParameter" == inst.get_resource_type()
 
-    impl_searchparameter_4(inst)
+    impl_searchparameter_3(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "SearchParameter" == data["resourceType"]
 
     inst2 = searchparameter.SearchParameter(**data)
-    impl_searchparameter_4(inst2)
+    impl_searchparameter_3(inst2)
 
 
-def impl_searchparameter_5(inst):
+def impl_searchparameter_4(inst):
     assert inst.base[0] == "Resource"
     assert inst.code == "_id"
     assert inst.contact[0].name == "[string]"
@@ -282,11 +226,67 @@ def impl_searchparameter_5(inst):
     assert inst.version == "1"
 
 
-def test_searchparameter_5(base_settings):
-    """No. 5 tests collection for SearchParameter.
+def test_searchparameter_4(base_settings):
+    """No. 4 tests collection for SearchParameter.
     Test File: searchparameter-example.json
     """
     filename = base_settings["unittest_data_dir"] / "searchparameter-example.json"
+    inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
+    assert "SearchParameter" == inst.get_resource_type()
+
+    impl_searchparameter_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "SearchParameter" == data["resourceType"]
+
+    inst2 = searchparameter.SearchParameter(**data)
+    impl_searchparameter_4(inst2)
+
+
+def impl_searchparameter_5(inst):
+    assert inst.base[0] == "Resource"
+    assert inst.code == "_filter"
+    assert inst.contact[0].name == "FHIR Project"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2018-07-26"}
+        ).valueDateTime
+    )
+    assert inst.description == (
+        "This is the formal declaration for the _filter parameter, "
+        "documented at [http://hl7.org/fhir/search_filter.html](http:"
+        "//hl7.org/fhir/search_filter.html)"
+    )
+    assert inst.experimental is False
+    assert inst.id == "filter"
+    assert inst.name == "FilterSearchParameter"
+    assert inst.publisher == "Health Level Seven International (FHIR Infrastructure)"
+    assert inst.purpose == (
+        "Support combination searches when the simple name=value "
+        "basis of search cannot express what is required"
+    )
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert inst.title == "Filter Search Parameter"
+    assert inst.type == "special"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/SearchParameter/filter"}
+        ).valueUri
+    )
+    assert inst.version == "1"
+
+
+def test_searchparameter_5(base_settings):
+    """No. 5 tests collection for SearchParameter.
+    Test File: searchparameter-filter.json
+    """
+    filename = base_settings["unittest_data_dir"] / "searchparameter-filter.json"
     inst = searchparameter.SearchParameter.model_validate_json(filename.read_bytes())
     assert "SearchParameter" == inst.get_resource_type()
 

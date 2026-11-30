@@ -7,205 +7,12 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import evidence
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_evidence_1(inst):
-    assert inst.description == (
-        "0.4% incidence of fatal intracranial hemorrhage within 7 "
-        "days without alteplase in patients with acute ischemic "
-        "stroke"
-    )
-    assert inst.id == "example-stroke-no-alteplase-fatalICH"
-    assert inst.relatedArtifact[0].label == "Emberson 2014"
-    assert inst.relatedArtifact[0].type == "citation"
-    assert (
-        inst.relatedArtifact[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "https://doi.org/10.1016/S0140-6736(14)60584-5"}
-        ).valueUrl
-    )
-    assert inst.statistic[0].numberOfEvents == 13
-    assert float(inst.statistic[0].quantity.value) == float(0.00386298627)
-    assert inst.statistic[0].sampleSize.numberOfParticipants == 3365
-    assert inst.statistic[0].sampleSize.numberOfStudies == 9
-    assert inst.statistic[0].statisticType.coding[0].code == "C44256"
-    assert inst.statistic[0].statisticType.coding[0].display == "Proportion"
-    assert (
-        inst.statistic[0].statisticType.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/statistic-type"}
-        ).valueUri
-    )
-    assert inst.status == "draft"
-    assert inst.studyType.coding[0].code == "RCT"
-    assert inst.studyType.coding[0].display == "randomized trial"
-    assert (
-        inst.studyType.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/study-type"}
-        ).valueUri
-    )
-    assert inst.synthesisType.coding[0].code == "IPD-MA"
-    assert (
-        inst.synthesisType.coding[0].display == "individual patient data meta-analysis"
-    )
-    assert (
-        inst.synthesisType.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/synthesis-type"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-    assert inst.title == "Risk of fatal ICH without alteplase for stroke"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/Evidence/example-stroke-no-alteplase-fatalICH"
-            }
-        ).valueUri
-    )
-    assert inst.useContext[0].code.code == "focus"
-    assert (
-        inst.useContext[0].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
-        ).valueUri
-    )
-    assert inst.useContext[0].valueCodeableConcept.text == "Stroke"
-    assert inst.useContext[1].code.code == "1386000"
-    assert inst.useContext[1].code.display == "Intracranial hemorrhage"
-    assert (
-        inst.useContext[1].code.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.useContext[1].valueRange.high.unit == "d"
-    assert float(inst.useContext[1].valueRange.high.value) == float(7)
-    assert inst.useContext[1].valueRange.low.unit == "d"
-    assert float(inst.useContext[1].valueRange.low.value) == float(0)
-    assert (
-        inst.variableDefinition[0].intended.display
-        == "adults with acute ischemic stroke"
-    )
-    assert inst.variableDefinition[0].intended.reference == "Group/AcuteIschemicStroke"
-    assert (
-        inst.variableDefinition[0].intended.type
-        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
-    )
-    assert (
-        inst.variableDefinition[0].observed.display
-        == "adults with acute ischemic stroke"
-    )
-    assert inst.variableDefinition[0].observed.reference == "Group/AcuteIschemicStroke"
-    assert (
-        inst.variableDefinition[0].observed.type
-        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
-    )
-    assert inst.variableDefinition[0].variableRole.coding[0].code == "population"
-    assert inst.variableDefinition[0].variableRole.coding[0].display == "population"
-    assert (
-        inst.variableDefinition[0].variableRole.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
-        ).valueUri
-    )
-    assert (
-        inst.variableDefinition[1].intended.display
-        == "adults with acute ischemic stroke treated without alteplase"
-    )
-    assert (
-        inst.variableDefinition[1].intended.reference
-        == "Group/AcuteIschemicStrokeTreatedWithoutAlteplase"
-    )
-    assert (
-        inst.variableDefinition[1].intended.type
-        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
-    )
-    assert (
-        inst.variableDefinition[1].observed.display
-        == "Emberson 2014 IPD-MA No Alteplase Cohort"
-    )
-    assert (
-        inst.variableDefinition[1].observed.reference
-        == "Group/Emberson-2014-IPD-MA-No-Alteplase-Cohort"
-    )
-    assert (
-        inst.variableDefinition[1].observed.type
-        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
-    )
-    assert inst.variableDefinition[1].variableRole.coding[0].code == "population"
-    assert inst.variableDefinition[1].variableRole.coding[0].display == "population"
-    assert (
-        inst.variableDefinition[1].variableRole.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[2].intended.display == "fatal ICH"
-    assert (
-        inst.variableDefinition[2].intended.reference
-        == "EvidenceVariable/example-fatal-ICH-in-7-days"
-    )
-    assert (
-        inst.variableDefinition[2].intended.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[2].observed.display == "fatal ICH"
-    assert (
-        inst.variableDefinition[2].observed.reference
-        == "EvidenceVariable/example-fatal-ICH-in-7-days"
-    )
-    assert (
-        inst.variableDefinition[2].observed.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[2].variableRole.coding[0].code == "measuredVariable"
-    assert (
-        inst.variableDefinition[2].variableRole.coding[0].display == "measured variable"
-    )
-    assert (
-        inst.variableDefinition[2].variableRole.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
-        ).valueUri
-    )
-
-
-def test_evidence_1(base_settings):
-    """No. 1 tests collection for Evidence.
-    Test File: evidence-example-stroke-no-alteplase-fatalICH.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "evidence-example-stroke-no-alteplase-fatalICH.json"
-    )
-    inst = evidence.Evidence.model_validate_json(filename.read_bytes())
-    assert "Evidence" == inst.get_resource_type()
-
-    impl_evidence_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Evidence" == data["resourceType"]
-
-    inst2 = evidence.Evidence(**data)
-    impl_evidence_1(inst2)
-
-
-def impl_evidence_2(inst):
-    assert inst.certainty[0].description == (
-        "Very low certainty due to risk of bias, inconsistency, "
-        "imprecision, and indirectness"
-    )
-    assert inst.certainty[0].rating.coding[0].code == "very-low"
-    assert inst.certainty[0].rating.coding[0].display == "Very low quality"
+    assert inst.certainty[0].rating.coding[0].code == "high"
+    assert inst.certainty[0].rating.coding[0].display == "High quality"
     assert (
         inst.certainty[0].rating.coding[0].system
         == ExternalValidatorModel.model_validate(
@@ -223,22 +30,23 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[0].type.coding[0].code == "PublicationBias"
-    assert (
-        inst.certainty[0].subcomponent[0].type.coding[0].display == "Publication bias"
-    )
+    assert inst.certainty[0].subcomponent[0].type.coding[0].code == "RiskOfBias"
+    assert inst.certainty[0].subcomponent[0].type.coding[0].display == "Risk of bias"
     assert (
         inst.certainty[0].subcomponent[0].type.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[1].note[0].text == (
-        "IST-3 had inconsistent results and contributed large " "proportion of data"
+    assert inst.certainty[0].subcomponent[1].description == (
+        "Estimated risk from validation calibration plot consistent "
+        "with predicted risk; observed risk in subgroup with ASTRAL "
+        "score = 12 consistent with validation calibration plot"
     )
-    assert inst.certainty[0].subcomponent[1].rating.coding[0].code == "serious-concern"
+    assert inst.certainty[0].subcomponent[1].rating.coding[0].code == "no-concern"
     assert (
-        inst.certainty[0].subcomponent[1].rating.coding[0].display == "serious concern"
+        inst.certainty[0].subcomponent[1].rating.coding[0].display
+        == "no serious concern"
     )
     assert (
         inst.certainty[0].subcomponent[1].rating.coding[0].system
@@ -254,9 +62,10 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[2].rating.coding[0].code == "serious-concern"
+    assert inst.certainty[0].subcomponent[2].rating.coding[0].code == "no-concern"
     assert (
-        inst.certainty[0].subcomponent[2].rating.coding[0].display == "serious concern"
+        inst.certainty[0].subcomponent[2].rating.coding[0].display
+        == "no serious concern"
     )
     assert (
         inst.certainty[0].subcomponent[2].rating.coding[0].system
@@ -264,21 +73,19 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[2].type.coding[0].code == "Imprecision"
-    assert inst.certainty[0].subcomponent[2].type.coding[0].display == "Imprecision"
+    assert inst.certainty[0].subcomponent[2].type.coding[0].code == "Indirectness"
+    assert inst.certainty[0].subcomponent[2].type.coding[0].display == "Indirectness"
     assert (
         inst.certainty[0].subcomponent[2].type.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[3].note[0].text == (
-        "resuts derived for 3 - 4.5 hours assume data from 0 - 6 "
-        "hours is informative"
-    )
-    assert inst.certainty[0].subcomponent[3].rating.coding[0].code == "serious-concern"
+    assert inst.certainty[0].subcomponent[3].description == "Narrow confidence interval"
+    assert inst.certainty[0].subcomponent[3].rating.coding[0].code == "no-concern"
     assert (
-        inst.certainty[0].subcomponent[3].rating.coding[0].display == "serious concern"
+        inst.certainty[0].subcomponent[3].rating.coding[0].display
+        == "no serious concern"
     )
     assert (
         inst.certainty[0].subcomponent[3].rating.coding[0].system
@@ -286,21 +93,18 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[3].type.coding[0].code == "Indirectness"
-    assert inst.certainty[0].subcomponent[3].type.coding[0].display == "Indirectness"
+    assert inst.certainty[0].subcomponent[3].type.coding[0].code == "Imprecision"
+    assert inst.certainty[0].subcomponent[3].type.coding[0].display == "Imprecision"
     assert (
         inst.certainty[0].subcomponent[3].type.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[4].note[0].text == (
-        "results largely influenced by IST-3 trial which was "
-        "unblinded and ECASS III which had baseline imbalances"
-    )
-    assert inst.certainty[0].subcomponent[4].rating.coding[0].code == "serious-concern"
+    assert inst.certainty[0].subcomponent[4].rating.coding[0].code == "no-concern"
     assert (
-        inst.certainty[0].subcomponent[4].rating.coding[0].display == "serious concern"
+        inst.certainty[0].subcomponent[4].rating.coding[0].display
+        == "no serious concern"
     )
     assert (
         inst.certainty[0].subcomponent[4].rating.coding[0].system
@@ -308,8 +112,10 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
         ).valueUri
     )
-    assert inst.certainty[0].subcomponent[4].type.coding[0].code == "RiskOfBias"
-    assert inst.certainty[0].subcomponent[4].type.coding[0].display == "Risk of bias"
+    assert inst.certainty[0].subcomponent[4].type.coding[0].code == "PublicationBias"
+    assert (
+        inst.certainty[0].subcomponent[4].type.coding[0].display == "Publication bias"
+    )
     assert (
         inst.certainty[0].subcomponent[4].type.coding[0].system
         == ExternalValidatorModel.model_validate(
@@ -324,77 +130,50 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
         ).valueUri
     )
-    assert inst.description == (
-        "mRS 0-2 at 90 days Odds Ratio 1.2 for Alteplase vs. No "
-        "Alteplase in patients with acute ischemic stroke 3-4.5 hours"
-        " prior"
+    assert inst.description == "5.3% risk of mRS 3-6 at 90 days"
+    assert inst.id == "example-ASTRAL-12-alteplase-mRS3-6"
+    assert inst.relatedArtifact[0].display == (
+        "External Validation of the ASTRAL and DRAGON Scores for "
+        "Prediction of Functional Outcome in Stroke."
     )
-    assert inst.id == "example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2"
-    assert inst.relatedArtifact[0].display == "Figure 2 Lees 2016"
-    assert inst.relatedArtifact[0].label == "Lees 2016"
+    assert inst.relatedArtifact[0].label == "Cooray 2016 Validation Study"
     assert inst.relatedArtifact[0].type == "citation"
     assert (
         inst.relatedArtifact[0].url
         == ExternalValidatorModel.model_validate(
-            {"valueUrl": "https://doi.org/10.1161/STROKEAHA.116.013644"}
+            {"valueUrl": "https://doi.org/10.1161/STROKEAHA.116.012802"}
         ).valueUrl
     )
-    assert inst.statistic[0].attributeEstimate[0].description == "95% CI 1.06 to 1.3"
-    assert float(inst.statistic[0].attributeEstimate[0].level) == float(0.95)
-    assert float(inst.statistic[0].attributeEstimate[0].range.high.value) == float(1.3)
-    assert float(inst.statistic[0].attributeEstimate[0].range.low.value) == float(1.06)
-    assert inst.statistic[0].attributeEstimate[0].type.coding[0].code == "C53324"
-    assert (
-        inst.statistic[0].attributeEstimate[0].type.coding[0].display
-        == "Confidence interval"
-    )
-    assert (
-        inst.statistic[0].attributeEstimate[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/attribute-estimate-type"
-            }
-        ).valueUri
-    )
-    assert float(inst.statistic[0].quantity.value) == float(1.2)
-    assert inst.statistic[0].sampleSize.numberOfStudies == 9
-    assert inst.statistic[0].statisticType.coding[0].code == "C16932"
-    assert inst.statistic[0].statisticType.coding[0].display == "Odds Ratio"
+    assert inst.statistic[0].description == "5.3% risk"
+    assert float(inst.statistic[0].quantity.value) == float(0.0525)
+    assert inst.statistic[0].sampleSize.numberOfParticipants == 36131
+    assert inst.statistic[0].statisticType.coding[0].code == "C44256"
+    assert inst.statistic[0].statisticType.coding[0].display == "Proportion"
     assert (
         inst.statistic[0].statisticType.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/statistic-type"}
         ).valueUri
     )
+    assert inst.statistic[0].statisticType.text == "derived proportion"
     assert inst.status == "draft"
-    assert inst.studyType.coding[0].code == "RCT"
-    assert inst.studyType.coding[0].display == "randomized trial"
+    assert inst.studyType.coding[0].code == "series"
+    assert inst.studyType.coding[0].display == "uncontrolled cohort or case series"
     assert (
         inst.studyType.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/study-type"}
         ).valueUri
     )
-    assert inst.synthesisType.coding[0].code == "IPD-MA"
-    assert (
-        inst.synthesisType.coding[0].display == "individual patient data meta-analysis"
-    )
-    assert (
-        inst.synthesisType.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/synthesis-type"}
-        ).valueUri
-    )
     assert inst.text.status == "generated"
     assert inst.title == (
-        "Effect of Alteplase vs No alteplase on mRS 0-2 at 90 days in"
-        " Stroke 3-4.5 hours prior"
+        "Risk of mRS3-6 at 90 days after Alteplase for Stroke if " "ASTRAL score 12"
     )
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/Evidence/example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2"
+                "valueUri": "http://hl7.org/fhir/Evidence/example-ASTRAL-12-alteplase-mRS3-6"
             }
         ).valueUri
     )
@@ -406,38 +185,23 @@ def impl_evidence_2(inst):
         ).valueUri
     )
     assert inst.useContext[0].valueCodeableConcept.text == "Stroke"
-    assert inst.variableDefinition[0].directnessMatch.coding[0].code == "moderate"
-    assert (
-        inst.variableDefinition[0].directnessMatch.coding[0].display
-        == "Moderate quality match"
+    assert inst.variableDefinition[0].intended.display == (
+        "patients 0-4.5 hours after acute ischemic stroke onset with "
+        "ASTRAL score = 12"
     )
-    assert (
-        inst.variableDefinition[0].directnessMatch.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/directness"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[0].intended.display == "stroke at 3-4.5 hours"
-    assert (
-        inst.variableDefinition[0].intended.reference
-        == "Group/AcuteIschemicStroke3-4halfHours"
-    )
+    assert inst.variableDefinition[0].intended.reference == "Group/ASTRAL-12"
     assert (
         inst.variableDefinition[0].intended.type
         == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
     )
+    assert inst.variableDefinition[0].observed.display == "ASTRAL validation cohort"
     assert (
-        inst.variableDefinition[0].observed.display
-        == "Stroke Thrombolysis Trialists’ 2014-2016 IPD-MA Cohort"
-    )
-    assert inst.variableDefinition[0].observed.reference == (
-        "EvidenceVariable/Stroke-Thrombolysis-" "Trialists-2014-2016-IPD-MA-Cohort"
+        inst.variableDefinition[0].observed.reference
+        == "Group/ASTRAL-Cooray-validation-cohort"
     )
     assert (
         inst.variableDefinition[0].observed.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
     )
     assert inst.variableDefinition[0].variableRole.coding[0].code == "population"
     assert inst.variableDefinition[0].variableRole.coding[0].display == "population"
@@ -448,12 +212,27 @@ def impl_evidence_2(inst):
         ).valueUri
     )
     assert (
+        inst.variableDefinition[1].description
+        == "functionally dependent or dead at 3 months"
+    )
+    assert inst.variableDefinition[1].directnessMatch.coding[0].code == "high"
+    assert (
+        inst.variableDefinition[1].directnessMatch.coding[0].display
+        == "High quality match"
+    )
+    assert (
+        inst.variableDefinition[1].directnessMatch.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/directness"}
+        ).valueUri
+    )
+    assert (
         inst.variableDefinition[1].intended.display
-        == "Alive and not functionally dependent at 90 days"
+        == "Dead or functionally dependent at 90 days"
     )
     assert (
         inst.variableDefinition[1].intended.reference
-        == "EvidenceVariable/example-alive-independent-90day"
+        == "EvidenceVariable/example-dead-or-dependent-90day"
     )
     assert (
         inst.variableDefinition[1].intended.type
@@ -461,10 +240,10 @@ def impl_evidence_2(inst):
             {"valueUri": "EvidenceVariable"}
         ).valueUri
     )
-    assert inst.variableDefinition[1].observed.display == "mRS 0-2 at 90 days"
+    assert inst.variableDefinition[1].observed.display == "mRS 3-6 at 90 days"
     assert (
         inst.variableDefinition[1].observed.reference
-        == "EvidenceVariable/example-mRS0-2-at-90days"
+        == "EvidenceVariable/example-mRS3-6-at-90days"
     )
     assert (
         inst.variableDefinition[1].observed.type
@@ -480,6 +259,14 @@ def impl_evidence_2(inst):
         inst.variableDefinition[1].variableRole.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[2].directnessMatch.coding[0].code == "exact"
+    assert inst.variableDefinition[2].directnessMatch.coding[0].display == "Exact match"
+    assert (
+        inst.variableDefinition[2].directnessMatch.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/directness"}
         ).valueUri
     )
     assert inst.variableDefinition[2].intended.display == "Alteplase for Stroke"
@@ -512,63 +299,30 @@ def impl_evidence_2(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
         ).valueUri
     )
-    assert inst.variableDefinition[3].intended.display == "no alteplase"
-    assert (
-        inst.variableDefinition[3].intended.reference
-        == "EvidenceVariable/example-no-alteplase"
-    )
-    assert (
-        inst.variableDefinition[3].intended.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[3].observed.display == "no alteplase"
-    assert (
-        inst.variableDefinition[3].observed.reference
-        == "EvidenceVariable/example-no-alteplase"
-    )
-    assert (
-        inst.variableDefinition[3].observed.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[3].variableRole.coding[0].code == "referenceExposure"
-    assert (
-        inst.variableDefinition[3].variableRole.coding[0].display
-        == "reference exposure"
-    )
-    assert (
-        inst.variableDefinition[3].variableRole.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
-        ).valueUri
-    )
 
 
-def test_evidence_2(base_settings):
-    """No. 2 tests collection for Evidence.
-    Test File: evidence-example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2.json
+def test_evidence_1(base_settings):
+    """No. 1 tests collection for Evidence.
+    Test File: evidence-example-ASTRAL-12-alteplase-mRS3-6.json
     """
     filename = (
         base_settings["unittest_data_dir"]
-        / "evidence-example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2.json"
+        / "evidence-example-ASTRAL-12-alteplase-mRS3-6.json"
     )
     inst = evidence.Evidence.model_validate_json(filename.read_bytes())
     assert "Evidence" == inst.get_resource_type()
 
-    impl_evidence_2(inst)
+    impl_evidence_1(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Evidence" == data["resourceType"]
 
     inst2 = evidence.Evidence(**data)
-    impl_evidence_2(inst2)
+    impl_evidence_1(inst2)
 
 
-def impl_evidence_3(inst):
+def impl_evidence_2(inst):
     assert inst.certainty[0].description == "Moderate certainty due to risk of bias"
     assert inst.certainty[0].rating.coding[0].code == "moderate"
     assert inst.certainty[0].rating.coding[0].display == "Moderate"
@@ -942,13 +696,382 @@ def impl_evidence_3(inst):
     )
 
 
-def test_evidence_3(base_settings):
-    """No. 3 tests collection for Evidence.
+def test_evidence_2(base_settings):
+    """No. 2 tests collection for Evidence.
     Test File: evidence-example-stroke-0-3-alteplase-vs-no-alteplase-mRS3-6.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "evidence-example-stroke-0-3-alteplase-vs-no-alteplase-mRS3-6.json"
+    )
+    inst = evidence.Evidence.model_validate_json(filename.read_bytes())
+    assert "Evidence" == inst.get_resource_type()
+
+    impl_evidence_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Evidence" == data["resourceType"]
+
+    inst2 = evidence.Evidence(**data)
+    impl_evidence_2(inst2)
+
+
+def impl_evidence_3(inst):
+    assert inst.certainty[0].description == (
+        "Very low certainty due to risk of bias, inconsistency, "
+        "imprecision, and indirectness"
+    )
+    assert inst.certainty[0].rating.coding[0].code == "very-low"
+    assert inst.certainty[0].rating.coding[0].display == "Very low quality"
+    assert (
+        inst.certainty[0].rating.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[0].rating.coding[0].code == "no-concern"
+    assert (
+        inst.certainty[0].subcomponent[0].rating.coding[0].display
+        == "no serious concern"
+    )
+    assert (
+        inst.certainty[0].subcomponent[0].rating.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[0].type.coding[0].code == "PublicationBias"
+    assert (
+        inst.certainty[0].subcomponent[0].type.coding[0].display == "Publication bias"
+    )
+    assert (
+        inst.certainty[0].subcomponent[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[1].note[0].text == (
+        "IST-3 had inconsistent results and contributed large " "proportion of data"
+    )
+    assert inst.certainty[0].subcomponent[1].rating.coding[0].code == "serious-concern"
+    assert (
+        inst.certainty[0].subcomponent[1].rating.coding[0].display == "serious concern"
+    )
+    assert (
+        inst.certainty[0].subcomponent[1].rating.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[1].type.coding[0].code == "Inconsistency"
+    assert inst.certainty[0].subcomponent[1].type.coding[0].display == "Inconsistency"
+    assert (
+        inst.certainty[0].subcomponent[1].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[2].rating.coding[0].code == "serious-concern"
+    assert (
+        inst.certainty[0].subcomponent[2].rating.coding[0].display == "serious concern"
+    )
+    assert (
+        inst.certainty[0].subcomponent[2].rating.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[2].type.coding[0].code == "Imprecision"
+    assert inst.certainty[0].subcomponent[2].type.coding[0].display == "Imprecision"
+    assert (
+        inst.certainty[0].subcomponent[2].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[3].note[0].text == (
+        "resuts derived for 3 - 4.5 hours assume data from 0 - 6 "
+        "hours is informative"
+    )
+    assert inst.certainty[0].subcomponent[3].rating.coding[0].code == "serious-concern"
+    assert (
+        inst.certainty[0].subcomponent[3].rating.coding[0].display == "serious concern"
+    )
+    assert (
+        inst.certainty[0].subcomponent[3].rating.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[3].type.coding[0].code == "Indirectness"
+    assert inst.certainty[0].subcomponent[3].type.coding[0].display == "Indirectness"
+    assert (
+        inst.certainty[0].subcomponent[3].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[4].note[0].text == (
+        "results largely influenced by IST-3 trial which was "
+        "unblinded and ECASS III which had baseline imbalances"
+    )
+    assert inst.certainty[0].subcomponent[4].rating.coding[0].code == "serious-concern"
+    assert (
+        inst.certainty[0].subcomponent[4].rating.coding[0].display == "serious concern"
+    )
+    assert (
+        inst.certainty[0].subcomponent[4].rating.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
+        ).valueUri
+    )
+    assert inst.certainty[0].subcomponent[4].type.coding[0].code == "RiskOfBias"
+    assert inst.certainty[0].subcomponent[4].type.coding[0].display == "Risk of bias"
+    assert (
+        inst.certainty[0].subcomponent[4].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
+        ).valueUri
+    )
+    assert inst.certainty[0].type.coding[0].code == "Overall"
+    assert inst.certainty[0].type.coding[0].display == "Overall quality"
+    assert (
+        inst.certainty[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
+        ).valueUri
+    )
+    assert inst.description == (
+        "mRS 0-2 at 90 days Odds Ratio 1.2 for Alteplase vs. No "
+        "Alteplase in patients with acute ischemic stroke 3-4.5 hours"
+        " prior"
+    )
+    assert inst.id == "example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2"
+    assert inst.relatedArtifact[0].display == "Figure 2 Lees 2016"
+    assert inst.relatedArtifact[0].label == "Lees 2016"
+    assert inst.relatedArtifact[0].type == "citation"
+    assert (
+        inst.relatedArtifact[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "https://doi.org/10.1161/STROKEAHA.116.013644"}
+        ).valueUrl
+    )
+    assert inst.statistic[0].attributeEstimate[0].description == "95% CI 1.06 to 1.3"
+    assert float(inst.statistic[0].attributeEstimate[0].level) == float(0.95)
+    assert float(inst.statistic[0].attributeEstimate[0].range.high.value) == float(1.3)
+    assert float(inst.statistic[0].attributeEstimate[0].range.low.value) == float(1.06)
+    assert inst.statistic[0].attributeEstimate[0].type.coding[0].code == "C53324"
+    assert (
+        inst.statistic[0].attributeEstimate[0].type.coding[0].display
+        == "Confidence interval"
+    )
+    assert (
+        inst.statistic[0].attributeEstimate[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/attribute-estimate-type"
+            }
+        ).valueUri
+    )
+    assert float(inst.statistic[0].quantity.value) == float(1.2)
+    assert inst.statistic[0].sampleSize.numberOfStudies == 9
+    assert inst.statistic[0].statisticType.coding[0].code == "C16932"
+    assert inst.statistic[0].statisticType.coding[0].display == "Odds Ratio"
+    assert (
+        inst.statistic[0].statisticType.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/statistic-type"}
+        ).valueUri
+    )
+    assert inst.status == "draft"
+    assert inst.studyType.coding[0].code == "RCT"
+    assert inst.studyType.coding[0].display == "randomized trial"
+    assert (
+        inst.studyType.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/study-type"}
+        ).valueUri
+    )
+    assert inst.synthesisType.coding[0].code == "IPD-MA"
+    assert (
+        inst.synthesisType.coding[0].display == "individual patient data meta-analysis"
+    )
+    assert (
+        inst.synthesisType.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/synthesis-type"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+    assert inst.title == (
+        "Effect of Alteplase vs No alteplase on mRS 0-2 at 90 days in"
+        " Stroke 3-4.5 hours prior"
+    )
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://hl7.org/fhir/Evidence/example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2"
+            }
+        ).valueUri
+    )
+    assert inst.useContext[0].code.code == "focus"
+    assert (
+        inst.useContext[0].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/usage-context-type"}
+        ).valueUri
+    )
+    assert inst.useContext[0].valueCodeableConcept.text == "Stroke"
+    assert inst.variableDefinition[0].directnessMatch.coding[0].code == "moderate"
+    assert (
+        inst.variableDefinition[0].directnessMatch.coding[0].display
+        == "Moderate quality match"
+    )
+    assert (
+        inst.variableDefinition[0].directnessMatch.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/directness"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[0].intended.display == "stroke at 3-4.5 hours"
+    assert (
+        inst.variableDefinition[0].intended.reference
+        == "Group/AcuteIschemicStroke3-4halfHours"
+    )
+    assert (
+        inst.variableDefinition[0].intended.type
+        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
+    )
+    assert (
+        inst.variableDefinition[0].observed.display
+        == "Stroke Thrombolysis Trialists’ 2014-2016 IPD-MA Cohort"
+    )
+    assert inst.variableDefinition[0].observed.reference == (
+        "EvidenceVariable/Stroke-Thrombolysis-" "Trialists-2014-2016-IPD-MA-Cohort"
+    )
+    assert (
+        inst.variableDefinition[0].observed.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[0].variableRole.coding[0].code == "population"
+    assert inst.variableDefinition[0].variableRole.coding[0].display == "population"
+    assert (
+        inst.variableDefinition[0].variableRole.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
+        ).valueUri
+    )
+    assert (
+        inst.variableDefinition[1].intended.display
+        == "Alive and not functionally dependent at 90 days"
+    )
+    assert (
+        inst.variableDefinition[1].intended.reference
+        == "EvidenceVariable/example-alive-independent-90day"
+    )
+    assert (
+        inst.variableDefinition[1].intended.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[1].observed.display == "mRS 0-2 at 90 days"
+    assert (
+        inst.variableDefinition[1].observed.reference
+        == "EvidenceVariable/example-mRS0-2-at-90days"
+    )
+    assert (
+        inst.variableDefinition[1].observed.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[1].variableRole.coding[0].code == "measuredVariable"
+    assert (
+        inst.variableDefinition[1].variableRole.coding[0].display == "measured variable"
+    )
+    assert (
+        inst.variableDefinition[1].variableRole.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[2].intended.display == "Alteplase for Stroke"
+    assert (
+        inst.variableDefinition[2].intended.reference
+        == "EvidenceVariable/example-alteplase-for-stroke"
+    )
+    assert (
+        inst.variableDefinition[2].intended.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[2].observed.display == "Alteplase for Stroke"
+    assert (
+        inst.variableDefinition[2].observed.reference
+        == "EvidenceVariable/example-alteplase-for-stroke"
+    )
+    assert (
+        inst.variableDefinition[2].observed.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[2].variableRole.coding[0].code == "exposure"
+    assert inst.variableDefinition[2].variableRole.coding[0].display == "exposure"
+    assert (
+        inst.variableDefinition[2].variableRole.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[3].intended.display == "no alteplase"
+    assert (
+        inst.variableDefinition[3].intended.reference
+        == "EvidenceVariable/example-no-alteplase"
+    )
+    assert (
+        inst.variableDefinition[3].intended.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[3].observed.display == "no alteplase"
+    assert (
+        inst.variableDefinition[3].observed.reference
+        == "EvidenceVariable/example-no-alteplase"
+    )
+    assert (
+        inst.variableDefinition[3].observed.type
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "EvidenceVariable"}
+        ).valueUri
+    )
+    assert inst.variableDefinition[3].variableRole.coding[0].code == "referenceExposure"
+    assert (
+        inst.variableDefinition[3].variableRole.coding[0].display
+        == "reference exposure"
+    )
+    assert (
+        inst.variableDefinition[3].variableRole.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
+        ).valueUri
+    )
+
+
+def test_evidence_3(base_settings):
+    """No. 3 tests collection for Evidence.
+    Test File: evidence-example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "evidence-example-stroke-3-4half-alteplase-vs-no-alteplase-mRS0-2.json"
     )
     inst = evidence.Evidence.model_validate_json(filename.read_bytes())
     assert "Evidence" == inst.get_resource_type()
@@ -1152,142 +1275,24 @@ def test_evidence_4(base_settings):
 
 
 def impl_evidence_5(inst):
-    assert inst.certainty[0].rating.coding[0].code == "high"
-    assert inst.certainty[0].rating.coding[0].display == "High quality"
-    assert (
-        inst.certainty[0].rating.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
-        ).valueUri
+    assert inst.description == (
+        "0.4% incidence of fatal intracranial hemorrhage within 7 "
+        "days without alteplase in patients with acute ischemic "
+        "stroke"
     )
-    assert inst.certainty[0].subcomponent[0].rating.coding[0].code == "no-concern"
-    assert (
-        inst.certainty[0].subcomponent[0].rating.coding[0].display
-        == "no serious concern"
-    )
-    assert (
-        inst.certainty[0].subcomponent[0].rating.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[0].type.coding[0].code == "RiskOfBias"
-    assert inst.certainty[0].subcomponent[0].type.coding[0].display == "Risk of bias"
-    assert (
-        inst.certainty[0].subcomponent[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[1].description == (
-        "Estimated risk from validation calibration plot consistent "
-        "with predicted risk; observed risk in subgroup with ASTRAL "
-        "score = 12 consistent with validation calibration plot"
-    )
-    assert inst.certainty[0].subcomponent[1].rating.coding[0].code == "no-concern"
-    assert (
-        inst.certainty[0].subcomponent[1].rating.coding[0].display
-        == "no serious concern"
-    )
-    assert (
-        inst.certainty[0].subcomponent[1].rating.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[1].type.coding[0].code == "Inconsistency"
-    assert inst.certainty[0].subcomponent[1].type.coding[0].display == "Inconsistency"
-    assert (
-        inst.certainty[0].subcomponent[1].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[2].rating.coding[0].code == "no-concern"
-    assert (
-        inst.certainty[0].subcomponent[2].rating.coding[0].display
-        == "no serious concern"
-    )
-    assert (
-        inst.certainty[0].subcomponent[2].rating.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[2].type.coding[0].code == "Indirectness"
-    assert inst.certainty[0].subcomponent[2].type.coding[0].display == "Indirectness"
-    assert (
-        inst.certainty[0].subcomponent[2].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[3].description == "Narrow confidence interval"
-    assert inst.certainty[0].subcomponent[3].rating.coding[0].code == "no-concern"
-    assert (
-        inst.certainty[0].subcomponent[3].rating.coding[0].display
-        == "no serious concern"
-    )
-    assert (
-        inst.certainty[0].subcomponent[3].rating.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[3].type.coding[0].code == "Imprecision"
-    assert inst.certainty[0].subcomponent[3].type.coding[0].display == "Imprecision"
-    assert (
-        inst.certainty[0].subcomponent[3].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[4].rating.coding[0].code == "no-concern"
-    assert (
-        inst.certainty[0].subcomponent[4].rating.coding[0].display
-        == "no serious concern"
-    )
-    assert (
-        inst.certainty[0].subcomponent[4].rating.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-rating"}
-        ).valueUri
-    )
-    assert inst.certainty[0].subcomponent[4].type.coding[0].code == "PublicationBias"
-    assert (
-        inst.certainty[0].subcomponent[4].type.coding[0].display == "Publication bias"
-    )
-    assert (
-        inst.certainty[0].subcomponent[4].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
-        ).valueUri
-    )
-    assert inst.certainty[0].type.coding[0].code == "Overall"
-    assert inst.certainty[0].type.coding[0].display == "Overall quality"
-    assert (
-        inst.certainty[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/certainty-type"}
-        ).valueUri
-    )
-    assert inst.description == "5.3% risk of mRS 3-6 at 90 days"
-    assert inst.id == "example-ASTRAL-12-alteplase-mRS3-6"
-    assert inst.relatedArtifact[0].display == (
-        "External Validation of the ASTRAL and DRAGON Scores for "
-        "Prediction of Functional Outcome in Stroke."
-    )
-    assert inst.relatedArtifact[0].label == "Cooray 2016 Validation Study"
+    assert inst.id == "example-stroke-no-alteplase-fatalICH"
+    assert inst.relatedArtifact[0].label == "Emberson 2014"
     assert inst.relatedArtifact[0].type == "citation"
     assert (
         inst.relatedArtifact[0].url
         == ExternalValidatorModel.model_validate(
-            {"valueUrl": "https://doi.org/10.1161/STROKEAHA.116.012802"}
+            {"valueUrl": "https://doi.org/10.1016/S0140-6736(14)60584-5"}
         ).valueUrl
     )
-    assert inst.statistic[0].description == "5.3% risk"
-    assert float(inst.statistic[0].quantity.value) == float(0.0525)
-    assert inst.statistic[0].sampleSize.numberOfParticipants == 36131
+    assert inst.statistic[0].numberOfEvents == 13
+    assert float(inst.statistic[0].quantity.value) == float(0.00386298627)
+    assert inst.statistic[0].sampleSize.numberOfParticipants == 3365
+    assert inst.statistic[0].sampleSize.numberOfStudies == 9
     assert inst.statistic[0].statisticType.coding[0].code == "C44256"
     assert inst.statistic[0].statisticType.coding[0].display == "Proportion"
     assert (
@@ -1296,25 +1301,32 @@ def impl_evidence_5(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/statistic-type"}
         ).valueUri
     )
-    assert inst.statistic[0].statisticType.text == "derived proportion"
     assert inst.status == "draft"
-    assert inst.studyType.coding[0].code == "series"
-    assert inst.studyType.coding[0].display == "uncontrolled cohort or case series"
+    assert inst.studyType.coding[0].code == "RCT"
+    assert inst.studyType.coding[0].display == "randomized trial"
     assert (
         inst.studyType.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/study-type"}
         ).valueUri
     )
-    assert inst.text.status == "generated"
-    assert inst.title == (
-        "Risk of mRS3-6 at 90 days after Alteplase for Stroke if " "ASTRAL score 12"
+    assert inst.synthesisType.coding[0].code == "IPD-MA"
+    assert (
+        inst.synthesisType.coding[0].display == "individual patient data meta-analysis"
     )
+    assert (
+        inst.synthesisType.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/synthesis-type"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+    assert inst.title == "Risk of fatal ICH without alteplase for stroke"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
             {
-                "valueUri": "http://hl7.org/fhir/Evidence/example-ASTRAL-12-alteplase-mRS3-6"
+                "valueUri": "http://hl7.org/fhir/Evidence/example-stroke-no-alteplase-fatalICH"
             }
         ).valueUri
     )
@@ -1326,20 +1338,32 @@ def impl_evidence_5(inst):
         ).valueUri
     )
     assert inst.useContext[0].valueCodeableConcept.text == "Stroke"
-    assert inst.variableDefinition[0].intended.display == (
-        "patients 0-4.5 hours after acute ischemic stroke onset with "
-        "ASTRAL score = 12"
+    assert inst.useContext[1].code.code == "1386000"
+    assert inst.useContext[1].code.display == "Intracranial hemorrhage"
+    assert (
+        inst.useContext[1].code.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
     )
-    assert inst.variableDefinition[0].intended.reference == "Group/ASTRAL-12"
+    assert inst.useContext[1].valueRange.high.unit == "d"
+    assert float(inst.useContext[1].valueRange.high.value) == float(7)
+    assert inst.useContext[1].valueRange.low.unit == "d"
+    assert float(inst.useContext[1].valueRange.low.value) == float(0)
+    assert (
+        inst.variableDefinition[0].intended.display
+        == "adults with acute ischemic stroke"
+    )
+    assert inst.variableDefinition[0].intended.reference == "Group/AcuteIschemicStroke"
     assert (
         inst.variableDefinition[0].intended.type
         == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
     )
-    assert inst.variableDefinition[0].observed.display == "ASTRAL validation cohort"
     assert (
-        inst.variableDefinition[0].observed.reference
-        == "Group/ASTRAL-Cooray-validation-cohort"
+        inst.variableDefinition[0].observed.display
+        == "adults with acute ischemic stroke"
     )
+    assert inst.variableDefinition[0].observed.reference == "Group/AcuteIschemicStroke"
     assert (
         inst.variableDefinition[0].observed.type
         == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
@@ -1353,67 +1377,41 @@ def impl_evidence_5(inst):
         ).valueUri
     )
     assert (
-        inst.variableDefinition[1].description
-        == "functionally dependent or dead at 3 months"
-    )
-    assert inst.variableDefinition[1].directnessMatch.coding[0].code == "high"
-    assert (
-        inst.variableDefinition[1].directnessMatch.coding[0].display
-        == "High quality match"
-    )
-    assert (
-        inst.variableDefinition[1].directnessMatch.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/directness"}
-        ).valueUri
-    )
-    assert (
         inst.variableDefinition[1].intended.display
-        == "Dead or functionally dependent at 90 days"
+        == "adults with acute ischemic stroke treated without alteplase"
     )
     assert (
         inst.variableDefinition[1].intended.reference
-        == "EvidenceVariable/example-dead-or-dependent-90day"
+        == "Group/AcuteIschemicStrokeTreatedWithoutAlteplase"
     )
     assert (
         inst.variableDefinition[1].intended.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
     )
-    assert inst.variableDefinition[1].observed.display == "mRS 3-6 at 90 days"
+    assert (
+        inst.variableDefinition[1].observed.display
+        == "Emberson 2014 IPD-MA No Alteplase Cohort"
+    )
     assert (
         inst.variableDefinition[1].observed.reference
-        == "EvidenceVariable/example-mRS3-6-at-90days"
+        == "Group/Emberson-2014-IPD-MA-No-Alteplase-Cohort"
     )
     assert (
         inst.variableDefinition[1].observed.type
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "EvidenceVariable"}
-        ).valueUri
+        == ExternalValidatorModel.model_validate({"valueUri": "Group"}).valueUri
     )
-    assert inst.variableDefinition[1].variableRole.coding[0].code == "measuredVariable"
-    assert (
-        inst.variableDefinition[1].variableRole.coding[0].display == "measured variable"
-    )
+    assert inst.variableDefinition[1].variableRole.coding[0].code == "population"
+    assert inst.variableDefinition[1].variableRole.coding[0].display == "population"
     assert (
         inst.variableDefinition[1].variableRole.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/variable-role"}
         ).valueUri
     )
-    assert inst.variableDefinition[2].directnessMatch.coding[0].code == "exact"
-    assert inst.variableDefinition[2].directnessMatch.coding[0].display == "Exact match"
-    assert (
-        inst.variableDefinition[2].directnessMatch.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/directness"}
-        ).valueUri
-    )
-    assert inst.variableDefinition[2].intended.display == "Alteplase for Stroke"
+    assert inst.variableDefinition[2].intended.display == "fatal ICH"
     assert (
         inst.variableDefinition[2].intended.reference
-        == "EvidenceVariable/example-alteplase-for-stroke"
+        == "EvidenceVariable/example-fatal-ICH-in-7-days"
     )
     assert (
         inst.variableDefinition[2].intended.type
@@ -1421,10 +1419,10 @@ def impl_evidence_5(inst):
             {"valueUri": "EvidenceVariable"}
         ).valueUri
     )
-    assert inst.variableDefinition[2].observed.display == "Alteplase for Stroke"
+    assert inst.variableDefinition[2].observed.display == "fatal ICH"
     assert (
         inst.variableDefinition[2].observed.reference
-        == "EvidenceVariable/example-alteplase-for-stroke"
+        == "EvidenceVariable/example-fatal-ICH-in-7-days"
     )
     assert (
         inst.variableDefinition[2].observed.type
@@ -1432,8 +1430,10 @@ def impl_evidence_5(inst):
             {"valueUri": "EvidenceVariable"}
         ).valueUri
     )
-    assert inst.variableDefinition[2].variableRole.coding[0].code == "exposure"
-    assert inst.variableDefinition[2].variableRole.coding[0].display == "exposure"
+    assert inst.variableDefinition[2].variableRole.coding[0].code == "measuredVariable"
+    assert (
+        inst.variableDefinition[2].variableRole.coding[0].display == "measured variable"
+    )
     assert (
         inst.variableDefinition[2].variableRole.coding[0].system
         == ExternalValidatorModel.model_validate(
@@ -1444,11 +1444,11 @@ def impl_evidence_5(inst):
 
 def test_evidence_5(base_settings):
     """No. 5 tests collection for Evidence.
-    Test File: evidence-example-ASTRAL-12-alteplase-mRS3-6.json
+    Test File: evidence-example-stroke-no-alteplase-fatalICH.json
     """
     filename = (
         base_settings["unittest_data_dir"]
-        / "evidence-example-ASTRAL-12-alteplase-mRS3-6.json"
+        / "evidence-example-stroke-no-alteplase-fatalICH.json"
     )
     inst = evidence.Evidence.model_validate_json(filename.read_bytes())
     assert "Evidence" == inst.get_resource_type()

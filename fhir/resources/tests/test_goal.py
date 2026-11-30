@@ -11,6 +11,64 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_goal_1(inst):
+    assert inst.achievementStatus.coding[0].code == "achieved"
+    assert inst.achievementStatus.coding[0].display == "Achieved"
+    assert (
+        inst.achievementStatus.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/goal-achievement"}
+        ).valueUri
+    )
+    assert inst.achievementStatus.text == "Achieved"
+    assert inst.description.text == "Stop smoking"
+    assert inst.id == "stop-smoking"
+    assert inst.identifier[0].value == "123"
+    assert inst.lifecycleStatus == "completed"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.outcome[0].concept.coding[0].code == "8517006"
+    assert inst.outcome[0].concept.coding[0].display == "Ex-smoker (finding)"
+    assert (
+        inst.outcome[0].concept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.outcome[0].concept.text == "Former smoker"
+    assert (
+        inst.startDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2015-04-05"}).valueDate
+    )
+    assert inst.subject.display == "Peter James Chalmers"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.status == "additional"
+
+
+def test_goal_1(base_settings):
+    """No. 1 tests collection for Goal.
+    Test File: goal-example-stop-smoking.json
+    """
+    filename = base_settings["unittest_data_dir"] / "goal-example-stop-smoking.json"
+    inst = goal.Goal.model_validate_json(filename.read_bytes())
+    assert "Goal" == inst.get_resource_type()
+
+    impl_goal_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Goal" == data["resourceType"]
+
+    inst2 = goal.Goal(**data)
+    impl_goal_1(inst2)
+
+
+def impl_goal_2(inst):
     assert inst.addresses[0].display == "obesity condition"
     assert inst.category[0].coding[0].code == "dietary"
     assert (
@@ -91,69 +149,11 @@ def impl_goal_1(inst):
     assert inst.text.status == "additional"
 
 
-def test_goal_1(base_settings):
-    """No. 1 tests collection for Goal.
+def test_goal_2(base_settings):
+    """No. 2 tests collection for Goal.
     Test File: goal-example.json
     """
     filename = base_settings["unittest_data_dir"] / "goal-example.json"
-    inst = goal.Goal.model_validate_json(filename.read_bytes())
-    assert "Goal" == inst.get_resource_type()
-
-    impl_goal_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Goal" == data["resourceType"]
-
-    inst2 = goal.Goal(**data)
-    impl_goal_1(inst2)
-
-
-def impl_goal_2(inst):
-    assert inst.achievementStatus.coding[0].code == "achieved"
-    assert inst.achievementStatus.coding[0].display == "Achieved"
-    assert (
-        inst.achievementStatus.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/goal-achievement"}
-        ).valueUri
-    )
-    assert inst.achievementStatus.text == "Achieved"
-    assert inst.description.text == "Stop smoking"
-    assert inst.id == "stop-smoking"
-    assert inst.identifier[0].value == "123"
-    assert inst.lifecycleStatus == "completed"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.outcome[0].concept.coding[0].code == "8517006"
-    assert inst.outcome[0].concept.coding[0].display == "Ex-smoker (finding)"
-    assert (
-        inst.outcome[0].concept.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.outcome[0].concept.text == "Former smoker"
-    assert (
-        inst.startDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2015-04-05"}).valueDate
-    )
-    assert inst.subject.display == "Peter James Chalmers"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.status == "additional"
-
-
-def test_goal_2(base_settings):
-    """No. 2 tests collection for Goal.
-    Test File: goal-example-stop-smoking.json
-    """
-    filename = base_settings["unittest_data_dir"] / "goal-example-stop-smoking.json"
     inst = goal.Goal.model_validate_json(filename.read_bytes())
     assert "Goal" == inst.get_resource_type()
 

@@ -352,12 +352,7 @@ class ProvenanceAgent(backboneelement.BackboneElement):
         """returning all element names (those have summary mode are enabled) from ``ProvenanceAgent`` according to specification,
         with preserving the original sequence order.
         """
-        return [
-            "modifierExtension",
-            "role",
-            "whoUri",
-            "whoReference",
-        ]
+        return ["modifierExtension", "role", "whoUri", "whoReference"]
 
     def get_one_of_many_fields(self) -> typing.Dict[str, typing.List[str]]:
         """https://www.hl7.org/fhir/formats.html#choice

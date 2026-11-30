@@ -7,83 +7,10 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import media
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_media_1(inst):
-    assert inst.content.contentType == "image/gif"
-    assert (
-        inst.content.creation
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2009-09-03"}
-        ).valueDateTime
-    )
-    assert inst.content.id == "a1"
-    assert (
-        inst.createdDateTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-12-17"}
-        ).valueDateTime
-    )
-    assert inst.device.display == "Acme Camera"
-    assert inst.frames == 1
-    assert inst.height == 145
-    assert inst.id == "example"
-    assert (
-        inst.issued
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2017-12-17T14:56:18Z"}
-        ).valueInstant
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.modality.coding[0].code == "diagram"
-    assert (
-        inst.modality.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/media-modality"}
-        ).valueUri
-    )
-    assert inst.operator.reference == "Practitioner/xcda-author"
-    assert inst.status == "completed"
-    assert inst.subject.reference == "Patient/xcda"
-    assert inst.text.status == "generated"
-    assert inst.type.coding[0].code == "image"
-    assert inst.type.coding[0].display == "Image"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/media-type"}
-        ).valueUri
-    )
-    assert inst.width == 126
-
-
-def test_media_1(base_settings):
-    """No. 1 tests collection for Media.
-    Test File: media-example.json
-    """
-    filename = base_settings["unittest_data_dir"] / "media-example.json"
-    inst = media.Media.model_validate_json(filename.read_bytes())
-    assert "Media" == inst.get_resource_type()
-
-    impl_media_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Media" == data["resourceType"]
-
-    inst2 = media.Media(**data)
-    impl_media_1(inst2)
-
-
-def impl_media_2(inst):
     assert inst.content.contentType == "application/dicom"
     assert inst.device.display == "G.E. Medical Systems"
     assert (
@@ -164,11 +91,59 @@ def impl_media_2(inst):
     assert inst.width == 640
 
 
-def test_media_2(base_settings):
-    """No. 2 tests collection for Media.
+def test_media_1(base_settings):
+    """No. 1 tests collection for Media.
     Test File: media-example-dicom.json
     """
     filename = base_settings["unittest_data_dir"] / "media-example-dicom.json"
+    inst = media.Media.model_validate_json(filename.read_bytes())
+    assert "Media" == inst.get_resource_type()
+
+    impl_media_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Media" == data["resourceType"]
+
+    inst2 = media.Media(**data)
+    impl_media_1(inst2)
+
+
+def impl_media_2(inst):
+    assert inst.content.contentType == "audio/mpeg"
+    assert (
+        inst.content.data
+        == ExternalValidatorModel.model_validate(
+            {"valueBase64Binary": "dG9vIGJpZyB0b28gaW5jbHVkZSB0aGUgd2hvbGU="}
+        ).valueBase64Binary
+    )
+    assert inst.content.id == "a1"
+    assert float(inst.duration) == float(65)
+    assert inst.id == "sound"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.operator.reference == "Practitioner/xcda-author"
+    assert inst.status == "completed"
+    assert inst.subject.reference == "Patient/xcda"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">Sound recording '
+        "of speech example for Patient Henry Levin (MRN "
+        '12345):<br/><img src="#11" alt="diagram"/></div>'
+    )
+    assert inst.text.status == "generated"
+
+
+def test_media_2(base_settings):
+    """No. 2 tests collection for Media.
+    Test File: media-example-sound.json
+    """
+    filename = base_settings["unittest_data_dir"] / "media-example-sound.json"
     inst = media.Media.model_validate_json(filename.read_bytes())
     assert "Media" == inst.get_resource_type()
 
@@ -267,16 +242,30 @@ def test_media_3(base_settings):
 
 
 def impl_media_4(inst):
-    assert inst.content.contentType == "audio/mpeg"
+    assert inst.content.contentType == "image/gif"
     assert (
-        inst.content.data
+        inst.content.creation
         == ExternalValidatorModel.model_validate(
-            {"valueBase64Binary": "dG9vIGJpZyB0b28gaW5jbHVkZSB0aGUgd2hvbGU="}
-        ).valueBase64Binary
+            {"valueDateTime": "2009-09-03"}
+        ).valueDateTime
     )
     assert inst.content.id == "a1"
-    assert float(inst.duration) == float(65)
-    assert inst.id == "sound"
+    assert (
+        inst.createdDateTime
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2017-12-17"}
+        ).valueDateTime
+    )
+    assert inst.device.display == "Acme Camera"
+    assert inst.frames == 1
+    assert inst.height == 145
+    assert inst.id == "example"
+    assert (
+        inst.issued
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2017-12-17T14:56:18Z"}
+        ).valueInstant
+    )
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -285,22 +274,33 @@ def impl_media_4(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
+    assert inst.modality.coding[0].code == "diagram"
+    assert (
+        inst.modality.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/media-modality"}
+        ).valueUri
+    )
     assert inst.operator.reference == "Practitioner/xcda-author"
     assert inst.status == "completed"
     assert inst.subject.reference == "Patient/xcda"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">Sound recording '
-        "of speech example for Patient Henry Levin (MRN "
-        '12345):<br/><img src="#11" alt="diagram"/></div>'
-    )
     assert inst.text.status == "generated"
+    assert inst.type.coding[0].code == "image"
+    assert inst.type.coding[0].display == "Image"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/media-type"}
+        ).valueUri
+    )
+    assert inst.width == 126
 
 
 def test_media_4(base_settings):
     """No. 4 tests collection for Media.
-    Test File: media-example-sound.json
+    Test File: media-example.json
     """
-    filename = base_settings["unittest_data_dir"] / "media-example-sound.json"
+    filename = base_settings["unittest_data_dir"] / "media-example.json"
     inst = media.Media.model_validate_json(filename.read_bytes())
     assert "Media" == inst.get_resource_type()
 

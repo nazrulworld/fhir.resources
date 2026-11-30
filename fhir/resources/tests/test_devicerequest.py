@@ -84,6 +84,41 @@ def test_devicerequest_1(base_settings):
 
 
 def impl_devicerequest_2(inst):
+    assert inst.code.reference.reference == "Device/example"
+    assert inst.id == "example"
+    assert inst.intent == "original-order"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.status == "completed"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.status == "generated"
+
+
+def test_devicerequest_2(base_settings):
+    """No. 2 tests collection for DeviceRequest.
+    Test File: devicerequest-example.json
+    """
+    filename = base_settings["unittest_data_dir"] / "devicerequest-example.json"
+    inst = devicerequest.DeviceRequest.model_validate_json(filename.read_bytes())
+    assert "DeviceRequest" == inst.get_resource_type()
+
+    impl_devicerequest_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "DeviceRequest" == data["resourceType"]
+
+    inst2 = devicerequest.DeviceRequest(**data)
+    impl_devicerequest_2(inst2)
+
+
+def impl_devicerequest_3(inst):
     assert inst.code.concept.coding[0].code == "lens"
     assert (
         inst.code.concept.coding[0].system
@@ -192,25 +227,25 @@ def impl_devicerequest_2(inst):
     assert inst.text.status == "generated"
 
 
-def test_devicerequest_2(base_settings):
-    """No. 2 tests collection for DeviceRequest.
+def test_devicerequest_3(base_settings):
+    """No. 3 tests collection for DeviceRequest.
     Test File: devicerequest-left-lens.json
     """
     filename = base_settings["unittest_data_dir"] / "devicerequest-left-lens.json"
     inst = devicerequest.DeviceRequest.model_validate_json(filename.read_bytes())
     assert "DeviceRequest" == inst.get_resource_type()
 
-    impl_devicerequest_2(inst)
+    impl_devicerequest_3(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "DeviceRequest" == data["resourceType"]
 
     inst2 = devicerequest.DeviceRequest(**data)
-    impl_devicerequest_2(inst2)
+    impl_devicerequest_3(inst2)
 
 
-def impl_devicerequest_3(inst):
+def impl_devicerequest_4(inst):
     assert inst.code.concept.coding[0].code == "lens"
     assert (
         inst.code.concept.coding[0].system
@@ -316,46 +351,11 @@ def impl_devicerequest_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_devicerequest_3(base_settings):
-    """No. 3 tests collection for DeviceRequest.
+def test_devicerequest_4(base_settings):
+    """No. 4 tests collection for DeviceRequest.
     Test File: devicerequest-right-lens.json
     """
     filename = base_settings["unittest_data_dir"] / "devicerequest-right-lens.json"
-    inst = devicerequest.DeviceRequest.model_validate_json(filename.read_bytes())
-    assert "DeviceRequest" == inst.get_resource_type()
-
-    impl_devicerequest_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "DeviceRequest" == data["resourceType"]
-
-    inst2 = devicerequest.DeviceRequest(**data)
-    impl_devicerequest_3(inst2)
-
-
-def impl_devicerequest_4(inst):
-    assert inst.code.reference.reference == "Device/example"
-    assert inst.id == "example"
-    assert inst.intent == "original-order"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.status == "completed"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.status == "generated"
-
-
-def test_devicerequest_4(base_settings):
-    """No. 4 tests collection for DeviceRequest.
-    Test File: devicerequest-example.json
-    """
-    filename = base_settings["unittest_data_dir"] / "devicerequest-example.json"
     inst = devicerequest.DeviceRequest.model_validate_json(filename.read_bytes())
     assert "DeviceRequest" == inst.get_resource_type()
 

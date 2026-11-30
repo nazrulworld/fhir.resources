@@ -11,47 +11,6 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_communicationrequest_1(inst):
-    assert inst.encounter.reference == "Encounter/example"
-    assert inst.id == "example"
-    assert inst.intent == "proposal"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.status == "active"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">To be filled out'
-        " at a later time</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_communicationrequest_1(base_settings):
-    """No. 1 tests collection for CommunicationRequest.
-    Test File: communicationrequest-example.json
-    """
-    filename = base_settings["unittest_data_dir"] / "communicationrequest-example.json"
-    inst = communicationrequest.CommunicationRequest.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "CommunicationRequest" == inst.get_resource_type()
-
-    impl_communicationrequest_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CommunicationRequest" == data["resourceType"]
-
-    inst2 = communicationrequest.CommunicationRequest(**data)
-    impl_communicationrequest_1(inst2)
-
-
-def impl_communicationrequest_2(inst):
     assert (
         inst.authoredOn
         == ExternalValidatorModel.model_validate(
@@ -119,14 +78,55 @@ def impl_communicationrequest_2(inst):
     assert inst.text.status == "generated"
 
 
-def test_communicationrequest_2(base_settings):
-    """No. 2 tests collection for CommunicationRequest.
+def test_communicationrequest_1(base_settings):
+    """No. 1 tests collection for CommunicationRequest.
     Test File: communicationrequest-example-fm-solicit-attachment.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "communicationrequest-example-fm-solicit-attachment.json"
     )
+    inst = communicationrequest.CommunicationRequest.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "CommunicationRequest" == inst.get_resource_type()
+
+    impl_communicationrequest_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CommunicationRequest" == data["resourceType"]
+
+    inst2 = communicationrequest.CommunicationRequest(**data)
+    impl_communicationrequest_1(inst2)
+
+
+def impl_communicationrequest_2(inst):
+    assert inst.encounter.reference == "Encounter/example"
+    assert inst.id == "example"
+    assert inst.intent == "proposal"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.status == "active"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">To be filled out'
+        " at a later time</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_communicationrequest_2(base_settings):
+    """No. 2 tests collection for CommunicationRequest.
+    Test File: communicationrequest-example.json
+    """
+    filename = base_settings["unittest_data_dir"] / "communicationrequest-example.json"
     inst = communicationrequest.CommunicationRequest.model_validate_json(
         filename.read_bytes()
     )

@@ -11,8 +11,24 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_riskassessment_1(inst):
-    assert inst.contained[0].id == "group1"
-    assert inst.id == "population"
+    assert inst.basis[0].reference == "Observation/example-genetics-brcapat"
+    assert inst.code.coding[0].code == "709510001"
+    assert inst.code.coding[0].display == "Assessment of risk for disease (procedure)"
+    assert (
+        inst.code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://browser.ihtsdotools.org/"}
+        ).valueUri
+    )
+    assert inst.id == "breastcancer-risk"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "official"
+    assert inst.identifier[0].value == "risk-assessment-breastcancer1"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -21,17 +37,22 @@ def impl_riskassessment_1(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
+    assert inst.note[0].text == (
+        "This risk assessment is based on BRCA1 and BRCA2 genetic " "mutation test"
+    )
+    assert inst.performer.reference == "Practitioner/example"
+    assert inst.prediction[0].outcome.text == "Unknown risk of developing breast cancer"
     assert inst.status == "final"
-    assert inst.subject.reference == "#group1"
-    assert inst.text.status == "generated"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.status == "additional"
 
 
 def test_riskassessment_1(base_settings):
     """No. 1 tests collection for RiskAssessment.
-    Test File: riskassessment-example-population.json
+    Test File: riskassessment-example-breastcancer.json
     """
     filename = (
-        base_settings["unittest_data_dir"] / "riskassessment-example-population.json"
+        base_settings["unittest_data_dir"] / "riskassessment-example-breastcancer.json"
     )
     inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
     assert "RiskAssessment" == inst.get_resource_type()
@@ -121,6 +142,104 @@ def test_riskassessment_2(base_settings):
 
 
 def impl_riskassessment_3(inst):
+    assert inst.contained[0].id == "group1"
+    assert inst.id == "population"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.status == "final"
+    assert inst.subject.reference == "#group1"
+    assert inst.text.status == "generated"
+
+
+def test_riskassessment_3(base_settings):
+    """No. 3 tests collection for RiskAssessment.
+    Test File: riskassessment-example-population.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "riskassessment-example-population.json"
+    )
+    inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
+    assert "RiskAssessment" == inst.get_resource_type()
+
+    impl_riskassessment_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "RiskAssessment" == data["resourceType"]
+
+    inst2 = riskassessment.RiskAssessment(**data)
+    impl_riskassessment_3(inst2)
+
+
+def impl_riskassessment_4(inst):
+    assert inst.condition.display == "Ischemic Stroke"
+    assert inst.condition.reference == "Condition/stroke"
+    assert inst.id == "prognosis"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.occurrenceDateTime
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2010-11-22"}
+        ).valueDateTime
+    )
+    assert (
+        inst.prediction[0].outcome.coding[0].code
+        == "249943000:363698007=72098002,260868000=6934004"
+    )
+    assert (
+        inst.prediction[0].outcome.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.prediction[0].outcome.text == "permanent weakness of the left arm"
+    assert inst.prediction[0].qualitativeRisk.coding[0].code == "moderate"
+    assert inst.prediction[0].qualitativeRisk.coding[0].display == "moderate likelihood"
+    assert (
+        inst.prediction[0].qualitativeRisk.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/risk-probability"}
+        ).valueUri
+    )
+    assert inst.status == "final"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.status == "additional"
+
+
+def test_riskassessment_4(base_settings):
+    """No. 4 tests collection for RiskAssessment.
+    Test File: riskassessment-example-prognosis.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "riskassessment-example-prognosis.json"
+    )
+    inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
+    assert "RiskAssessment" == inst.get_resource_type()
+
+    impl_riskassessment_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "RiskAssessment" == data["resourceType"]
+
+    inst2 = riskassessment.RiskAssessment(**data)
+    impl_riskassessment_4(inst2)
+
+
+def impl_riskassessment_5(inst):
     assert inst.basis[0].reference == "List/prognosis"
     assert inst.id == "genetic"
     assert inst.meta.tag[0].code == "HTEST"
@@ -295,25 +414,25 @@ def impl_riskassessment_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_riskassessment_3(base_settings):
-    """No. 3 tests collection for RiskAssessment.
+def test_riskassessment_5(base_settings):
+    """No. 5 tests collection for RiskAssessment.
     Test File: riskassessment-example.json
     """
     filename = base_settings["unittest_data_dir"] / "riskassessment-example.json"
     inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
     assert "RiskAssessment" == inst.get_resource_type()
 
-    impl_riskassessment_3(inst)
+    impl_riskassessment_5(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "RiskAssessment" == data["resourceType"]
 
     inst2 = riskassessment.RiskAssessment(**data)
-    impl_riskassessment_3(inst2)
+    impl_riskassessment_5(inst2)
 
 
-def impl_riskassessment_4(inst):
+def impl_riskassessment_6(inst):
     assert inst.basedOn.reference == "ImmunizationRecommendation/example"
     assert inst.basis[0].reference == "DiagnosticReport/example"
     assert inst.basis[1].reference == "Observation/example"
@@ -383,130 +502,11 @@ def impl_riskassessment_4(inst):
     assert inst.text.status == "generated"
 
 
-def test_riskassessment_4(base_settings):
-    """No. 4 tests collection for RiskAssessment.
+def test_riskassessment_6(base_settings):
+    """No. 6 tests collection for RiskAssessment.
     Test File: riskassessment-riskexample.json
     """
     filename = base_settings["unittest_data_dir"] / "riskassessment-riskexample.json"
-    inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
-    assert "RiskAssessment" == inst.get_resource_type()
-
-    impl_riskassessment_4(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "RiskAssessment" == data["resourceType"]
-
-    inst2 = riskassessment.RiskAssessment(**data)
-    impl_riskassessment_4(inst2)
-
-
-def impl_riskassessment_5(inst):
-    assert inst.basis[0].reference == "Observation/example-genetics-brcapat"
-    assert inst.code.coding[0].code == "709510001"
-    assert inst.code.coding[0].display == "Assessment of risk for disease (procedure)"
-    assert (
-        inst.code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://browser.ihtsdotools.org/"}
-        ).valueUri
-    )
-    assert inst.id == "breastcancer-risk"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "official"
-    assert inst.identifier[0].value == "risk-assessment-breastcancer1"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.note[0].text == (
-        "This risk assessment is based on BRCA1 and BRCA2 genetic " "mutation test"
-    )
-    assert inst.performer.reference == "Practitioner/example"
-    assert inst.prediction[0].outcome.text == "Unknown risk of developing breast cancer"
-    assert inst.status == "final"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.status == "additional"
-
-
-def test_riskassessment_5(base_settings):
-    """No. 5 tests collection for RiskAssessment.
-    Test File: riskassessment-example-breastcancer.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "riskassessment-example-breastcancer.json"
-    )
-    inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
-    assert "RiskAssessment" == inst.get_resource_type()
-
-    impl_riskassessment_5(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "RiskAssessment" == data["resourceType"]
-
-    inst2 = riskassessment.RiskAssessment(**data)
-    impl_riskassessment_5(inst2)
-
-
-def impl_riskassessment_6(inst):
-    assert inst.condition.display == "Ischemic Stroke"
-    assert inst.condition.reference == "Condition/stroke"
-    assert inst.id == "prognosis"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert (
-        inst.occurrenceDateTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2010-11-22"}
-        ).valueDateTime
-    )
-    assert (
-        inst.prediction[0].outcome.coding[0].code
-        == "249943000:363698007=72098002,260868000=6934004"
-    )
-    assert (
-        inst.prediction[0].outcome.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.prediction[0].outcome.text == "permanent weakness of the left arm"
-    assert inst.prediction[0].qualitativeRisk.coding[0].code == "moderate"
-    assert inst.prediction[0].qualitativeRisk.coding[0].display == "moderate likelihood"
-    assert (
-        inst.prediction[0].qualitativeRisk.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/risk-probability"}
-        ).valueUri
-    )
-    assert inst.status == "final"
-    assert inst.subject.reference == "Patient/example"
-    assert inst.text.status == "additional"
-
-
-def test_riskassessment_6(base_settings):
-    """No. 6 tests collection for RiskAssessment.
-    Test File: riskassessment-example-prognosis.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "riskassessment-example-prognosis.json"
-    )
     inst = riskassessment.RiskAssessment.model_validate_json(filename.read_bytes())
     assert "RiskAssessment" == inst.get_resource_type()
 

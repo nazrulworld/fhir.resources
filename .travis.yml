@@ -37,16 +37,32 @@ jobs:
       python: 3.12
       env: python_version=3.12
 
-    -   name: "Python 3.13 on Linux (dist:jammy)"
-        os: linux
-        dist: jammy
-        language: python
-        python: 3.13
-        env: python_version=3.13
+    - name: "Python 3.13 on Linux (dist:jammy)"
+      os: linux
+      dist: jammy
+      language: python
+      python: 3.13
+      env: python_version=3.13
+
+    - name: "Python 3.14 on Linux (dist:jammy)"
+      os: linux
+      dist: jammy
+      language: python
+      python: 3.14
+      env: python_version=3.14
+
+    - name: "Python 3.15 on Linux (dist:jammy)"
+      os: linux
+      dist: jammy
+      language: python
+      python: 3.15
+      env: python_version=3.15
 
   allow_failures:
     - python: 3.12
     - python: 3.13
+    - python: 3.14
+    - python: 3.15
 
 cache:
   directories:

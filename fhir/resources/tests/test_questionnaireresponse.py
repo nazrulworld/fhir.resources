@@ -11,67 +11,74 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_questionnaireresponse_1(inst):
-    assert inst.author.reference == "#questauth"
+    assert inst.author.reference == "http://hl7.org/fhir/Practitioner/example"
+    assert (
+        inst.author.type
+        == ExternalValidatorModel.model_validate({"valueUri": "Practitioner"}).valueUri
+    )
     assert (
         inst.authored
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2013-02-19T14:15:00-05:00"}
+            {"valueDateTime": "2013-02-19T14:15:00+10:00"}
         ).valueDateTime
     )
-    assert inst.basedOn[0].reference == "#order"
-    assert inst.contained[0].id == "patsub"
-    assert inst.contained[1].id == "order"
-    assert inst.contained[2].id == "questauth"
-    assert inst.encounter.reference == "Encounter/example"
-    assert inst.id == "3141"
+    assert inst.id == "bb"
+    assert inst.item[0].item[0].item[0].answer[0].valueString == "Cathy Jones"
+    assert inst.item[0].item[0].item[0].linkId == "nameOfChild"
+    assert inst.item[0].item[0].item[0].text == "Name of child"
+    assert inst.item[0].item[0].item[1].answer[0].valueCoding.code == "F"
+    assert inst.item[0].item[0].item[1].linkId == "sex"
+    assert inst.item[0].item[0].item[1].text == "Sex"
+    assert inst.item[0].item[0].linkId == "group"
+    assert float(inst.item[0].item[1].item[0].answer[0].valueDecimal) == float(3.25)
+    assert inst.item[0].item[1].item[0].linkId == "birthWeight"
+    assert inst.item[0].item[1].item[0].text == "Birth weight (kg)"
+    assert float(inst.item[0].item[1].item[1].answer[0].valueDecimal) == float(44.3)
+    assert inst.item[0].item[1].item[1].linkId == "birthLength"
+    assert inst.item[0].item[1].item[1].text == "Birth length (cm)"
     assert (
-        inst.identifier[0].system
+        inst.item[0].item[1].item[2].answer[0].item[0].item[0].answer[0].valueDateTime
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/NamingSystem/questionnaire-ids"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "Q12349876"
-    assert (
-        inst.item[0].item[0].answer[0].item[0].item[0].answer[0].valueCoding.code == "1"
+            {"valueDateTime": "1972-11-30"}
+        ).valueDateTime
     )
     assert (
-        inst.item[0].item[0].answer[0].item[0].item[0].answer[0].valueCoding.system
+        inst.item[0].item[1].item[2].answer[0].item[0].item[0].linkId == "vitaminKDose1"
+    )
+    assert inst.item[0].item[1].item[2].answer[0].item[0].item[0].text == "1st dose"
+    assert (
+        inst.item[0].item[1].item[2].answer[0].item[0].item[1].answer[0].valueDateTime
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
-        ).valueUri
-    )
-    assert inst.item[0].item[0].answer[0].item[0].item[0].linkId == "1.1.1.1"
-    assert (
-        inst.item[0].item[0].answer[0].item[0].item[1].answer[0].valueCoding.code == "1"
+            {"valueDateTime": "1972-12-11"}
+        ).valueDateTime
     )
     assert (
-        inst.item[0].item[0].answer[0].item[0].item[1].answer[0].valueCoding.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
-        ).valueUri
+        inst.item[0].item[1].item[2].answer[0].item[0].item[1].linkId == "vitaminKDose2"
     )
-    assert inst.item[0].item[0].answer[0].item[0].item[1].linkId == "1.1.1.2"
+    assert inst.item[0].item[1].item[2].answer[0].item[0].item[1].text == "2nd dose"
+    assert inst.item[0].item[1].item[2].answer[0].item[0].linkId == "vitaminKgivenDoses"
+    assert inst.item[0].item[1].item[2].answer[0].valueCoding.code == "INJECTION"
+    assert inst.item[0].item[1].item[2].linkId == "vitaminKgiven"
+    assert inst.item[0].item[1].item[2].text == "Vitamin K given"
     assert (
-        inst.item[0].item[0].answer[0].item[0].item[2].answer[0].valueCoding.code == "0"
+        inst.item[0].item[1].item[3].answer[0].item[0].answer[0].valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "1972-12-04"}).valueDate
     )
+    assert inst.item[0].item[1].item[3].answer[0].item[0].linkId == "hepBgivenDate"
+    assert inst.item[0].item[1].item[3].answer[0].item[0].text == "Date given"
+    assert inst.item[0].item[1].item[3].answer[0].valueBoolean is True
+    assert inst.item[0].item[1].item[3].linkId == "hepBgiven"
+    assert inst.item[0].item[1].item[3].text == "Hep B given y / n"
     assert (
-        inst.item[0].item[0].answer[0].item[0].item[2].answer[0].valueCoding.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
-        ).valueUri
+        inst.item[0].item[1].item[4].answer[0].valueString
+        == "Already able to speak Chinese"
     )
-    assert inst.item[0].item[0].answer[0].item[0].item[2].linkId == "1.1.1.3"
-    assert inst.item[0].item[0].answer[0].item[0].linkId == "1.1.1"
-    assert inst.item[0].item[0].answer[0].valueCoding.code == "1"
-    assert inst.item[0].item[0].answer[0].valueCoding.display == "Yes"
-    assert (
-        inst.item[0].item[0].answer[0].valueCoding.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
-        ).valueUri
-    )
-    assert inst.item[0].item[0].linkId == "1.1"
-    assert inst.item[0].linkId == "1"
+    assert inst.item[0].item[1].item[4].linkId == "abnormalitiesAtBirth"
+    assert inst.item[0].item[1].item[4].text == "Abnormalities noted at birth"
+    assert inst.item[0].item[1].linkId == "neonatalInformation"
+    assert inst.item[0].item[1].text == "Neonatal Information"
+    assert inst.item[0].linkId == "birthDetails"
+    assert inst.item[0].text == "Birth details - To be completed by health professional"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -80,18 +87,24 @@ def impl_questionnaireresponse_1(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert inst.partOf[0].reference == "Procedure/f201"
-    assert inst.questionnaire == "urn:uuid:95eaedf7-8a24-478a-8300-39acc44c746b"
+    assert inst.questionnaire == "http://hl7.org/fhir/Questionnaire/bb"
     assert inst.status == "completed"
-    assert inst.subject.reference == "#patsub"
+    assert inst.subject.reference == "http://hl7.org/fhir/Patient/1"
+    assert (
+        inst.subject.type
+        == ExternalValidatorModel.model_validate({"valueUri": "Patient"}).valueUri
+    )
     assert inst.text.status == "generated"
 
 
 def test_questionnaireresponse_1(base_settings):
     """No. 1 tests collection for QuestionnaireResponse.
-    Test File: questionnaireresponse-example.json
+    Test File: questionnaireresponse-example-bluebook.json
     """
-    filename = base_settings["unittest_data_dir"] / "questionnaireresponse-example.json"
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "questionnaireresponse-example-bluebook.json"
+    )
     inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
         filename.read_bytes()
     )
@@ -108,6 +121,181 @@ def test_questionnaireresponse_1(base_settings):
 
 
 def impl_questionnaireresponse_2(inst):
+    assert inst.author.reference == "Practitioner/f201"
+    assert (
+        inst.authored
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2013-06-18T00:00:00+01:00"}
+        ).valueDateTime
+    )
+    assert inst.id == "f201"
+    assert inst.item[0].answer[0].valueBoolean is True
+    assert inst.item[0].linkId == "1"
+    assert inst.item[0].text == "Do you have allergies?"
+    assert inst.item[1].item[0].answer[0].valueString == "Male"
+    assert inst.item[1].item[0].linkId == "2.1"
+    assert inst.item[1].item[0].text == "What is your gender?"
+    assert (
+        inst.item[1].item[1].answer[0].valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "1960-03-13"}).valueDate
+    )
+    assert inst.item[1].item[1].linkId == "2.2"
+    assert inst.item[1].item[1].text == "What is your date of birth?"
+    assert inst.item[1].item[2].answer[0].valueString == "The Netherlands"
+    assert inst.item[1].item[2].linkId == "2.3"
+    assert inst.item[1].item[2].text == "What is your country of birth?"
+    assert inst.item[1].item[3].answer[0].valueString == "married"
+    assert inst.item[1].item[3].linkId == "2.4"
+    assert inst.item[1].item[3].text == "What is your marital status?"
+    assert inst.item[1].linkId == "2"
+    assert inst.item[1].text == "General questions"
+    assert inst.item[2].item[0].answer[0].valueBoolean is False
+    assert inst.item[2].item[0].linkId == "3.1"
+    assert inst.item[2].item[0].text == "Do you smoke?"
+    assert inst.item[2].item[1].answer[0].valueBoolean is False
+    assert inst.item[2].item[1].linkId == "3.2"
+    assert inst.item[2].item[1].text == "Do you drink alchohol?"
+    assert inst.item[2].linkId == "3"
+    assert inst.item[2].text == "Intoxications"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.source.reference == "Practitioner/f201"
+    assert inst.status == "completed"
+    assert inst.subject.display == "Roel"
+    assert inst.subject.reference == "Patient/f201"
+    assert inst.text.status == "generated"
+
+
+def test_questionnaireresponse_2(base_settings):
+    """No. 2 tests collection for QuestionnaireResponse.
+    Test File: questionnaireresponse-example-f201-lifelines.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "questionnaireresponse-example-f201-lifelines.json"
+    )
+    inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "QuestionnaireResponse" == inst.get_resource_type()
+
+    impl_questionnaireresponse_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "QuestionnaireResponse" == data["resourceType"]
+
+    inst2 = questionnaireresponse.QuestionnaireResponse(**data)
+    impl_questionnaireresponse_2(inst2)
+
+
+def impl_questionnaireresponse_3(inst):
+    assert (
+        inst.authored
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2014-12-11T04:44:16Z"}
+        ).valueDateTime
+    )
+    assert inst.id == "gcs"
+    assert inst.item[0].answer[0].valueCoding.code == "LA6560-2"
+    assert inst.item[0].answer[0].valueCoding.display == "Confused"
+    assert (
+        inst.item[0].answer[0].valueCoding.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/itemWeight"}
+        ).valueUri
+    )
+    assert float(inst.item[0].answer[0].valueCoding.extension[0].valueDecimal) == float(
+        4
+    )
+    assert (
+        inst.item[0].answer[0].valueCoding.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://loinc.org"}
+        ).valueUri
+    )
+    assert inst.item[0].linkId == "1.1"
+    assert inst.item[1].answer[0].valueCoding.code == "LA6566-9"
+    assert inst.item[1].answer[0].valueCoding.display == "Localizing pain"
+    assert (
+        inst.item[1].answer[0].valueCoding.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/itemWeight"}
+        ).valueUri
+    )
+    assert float(inst.item[1].answer[0].valueCoding.extension[0].valueDecimal) == float(
+        5
+    )
+    assert (
+        inst.item[1].answer[0].valueCoding.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://loinc.org"}
+        ).valueUri
+    )
+    assert inst.item[1].linkId == "1.2"
+    assert inst.item[2].answer[0].valueCoding.code == "LA6556-0"
+    assert inst.item[2].answer[0].valueCoding.display == "Eyes open spontaneously"
+    assert (
+        inst.item[2].answer[0].valueCoding.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/itemWeight"}
+        ).valueUri
+    )
+    assert float(inst.item[2].answer[0].valueCoding.extension[0].valueDecimal) == float(
+        4
+    )
+    assert (
+        inst.item[2].answer[0].valueCoding.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://loinc.org"}
+        ).valueUri
+    )
+    assert inst.item[2].linkId == "1.3"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.questionnaire == "http://hl7.org/fhir/Questionnaire/gcs"
+    assert inst.source.reference == "Practitioner/f007"
+    assert inst.status == "completed"
+    assert inst.subject.display == "Peter James Chalmers"
+    assert inst.subject.reference == "Patient/example"
+    assert inst.text.status == "generated"
+
+
+def test_questionnaireresponse_3(base_settings):
+    """No. 3 tests collection for QuestionnaireResponse.
+    Test File: questionnaireresponse-example-gcs.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "questionnaireresponse-example-gcs.json"
+    )
+    inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "QuestionnaireResponse" == inst.get_resource_type()
+
+    impl_questionnaireresponse_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "QuestionnaireResponse" == data["resourceType"]
+
+    inst2 = questionnaireresponse.QuestionnaireResponse(**data)
+    impl_questionnaireresponse_3(inst2)
+
+
+def impl_questionnaireresponse_4(inst):
     assert (
         inst.authored
         == ExternalValidatorModel.model_validate(
@@ -1857,198 +2045,13 @@ def impl_questionnaireresponse_2(inst):
     assert inst.text.status == "generated"
 
 
-def test_questionnaireresponse_2(base_settings):
-    """No. 2 tests collection for QuestionnaireResponse.
+def test_questionnaireresponse_4(base_settings):
+    """No. 4 tests collection for QuestionnaireResponse.
     Test File: questionnaireresponse-example-ussg-fht-answers.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "questionnaireresponse-example-ussg-fht-answers.json"
-    )
-    inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "QuestionnaireResponse" == inst.get_resource_type()
-
-    impl_questionnaireresponse_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "QuestionnaireResponse" == data["resourceType"]
-
-    inst2 = questionnaireresponse.QuestionnaireResponse(**data)
-    impl_questionnaireresponse_2(inst2)
-
-
-def impl_questionnaireresponse_3(inst):
-    assert inst.author.reference == "Practitioner/f201"
-    assert (
-        inst.authored
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2013-06-18T00:00:00+01:00"}
-        ).valueDateTime
-    )
-    assert inst.id == "f201"
-    assert inst.item[0].answer[0].valueBoolean is True
-    assert inst.item[0].linkId == "1"
-    assert inst.item[0].text == "Do you have allergies?"
-    assert inst.item[1].item[0].answer[0].valueString == "Male"
-    assert inst.item[1].item[0].linkId == "2.1"
-    assert inst.item[1].item[0].text == "What is your gender?"
-    assert (
-        inst.item[1].item[1].answer[0].valueDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1960-03-13"}).valueDate
-    )
-    assert inst.item[1].item[1].linkId == "2.2"
-    assert inst.item[1].item[1].text == "What is your date of birth?"
-    assert inst.item[1].item[2].answer[0].valueString == "The Netherlands"
-    assert inst.item[1].item[2].linkId == "2.3"
-    assert inst.item[1].item[2].text == "What is your country of birth?"
-    assert inst.item[1].item[3].answer[0].valueString == "married"
-    assert inst.item[1].item[3].linkId == "2.4"
-    assert inst.item[1].item[3].text == "What is your marital status?"
-    assert inst.item[1].linkId == "2"
-    assert inst.item[1].text == "General questions"
-    assert inst.item[2].item[0].answer[0].valueBoolean is False
-    assert inst.item[2].item[0].linkId == "3.1"
-    assert inst.item[2].item[0].text == "Do you smoke?"
-    assert inst.item[2].item[1].answer[0].valueBoolean is False
-    assert inst.item[2].item[1].linkId == "3.2"
-    assert inst.item[2].item[1].text == "Do you drink alchohol?"
-    assert inst.item[2].linkId == "3"
-    assert inst.item[2].text == "Intoxications"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.source.reference == "Practitioner/f201"
-    assert inst.status == "completed"
-    assert inst.subject.display == "Roel"
-    assert inst.subject.reference == "Patient/f201"
-    assert inst.text.status == "generated"
-
-
-def test_questionnaireresponse_3(base_settings):
-    """No. 3 tests collection for QuestionnaireResponse.
-    Test File: questionnaireresponse-example-f201-lifelines.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "questionnaireresponse-example-f201-lifelines.json"
-    )
-    inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "QuestionnaireResponse" == inst.get_resource_type()
-
-    impl_questionnaireresponse_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "QuestionnaireResponse" == data["resourceType"]
-
-    inst2 = questionnaireresponse.QuestionnaireResponse(**data)
-    impl_questionnaireresponse_3(inst2)
-
-
-def impl_questionnaireresponse_4(inst):
-    assert inst.author.reference == "http://hl7.org/fhir/Practitioner/example"
-    assert (
-        inst.author.type
-        == ExternalValidatorModel.model_validate({"valueUri": "Practitioner"}).valueUri
-    )
-    assert (
-        inst.authored
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2013-02-19T14:15:00+10:00"}
-        ).valueDateTime
-    )
-    assert inst.id == "bb"
-    assert inst.item[0].item[0].item[0].answer[0].valueString == "Cathy Jones"
-    assert inst.item[0].item[0].item[0].linkId == "nameOfChild"
-    assert inst.item[0].item[0].item[0].text == "Name of child"
-    assert inst.item[0].item[0].item[1].answer[0].valueCoding.code == "F"
-    assert inst.item[0].item[0].item[1].linkId == "sex"
-    assert inst.item[0].item[0].item[1].text == "Sex"
-    assert inst.item[0].item[0].linkId == "group"
-    assert float(inst.item[0].item[1].item[0].answer[0].valueDecimal) == float(3.25)
-    assert inst.item[0].item[1].item[0].linkId == "birthWeight"
-    assert inst.item[0].item[1].item[0].text == "Birth weight (kg)"
-    assert float(inst.item[0].item[1].item[1].answer[0].valueDecimal) == float(44.3)
-    assert inst.item[0].item[1].item[1].linkId == "birthLength"
-    assert inst.item[0].item[1].item[1].text == "Birth length (cm)"
-    assert (
-        inst.item[0].item[1].item[2].answer[0].item[0].item[0].answer[0].valueDateTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "1972-11-30"}
-        ).valueDateTime
-    )
-    assert (
-        inst.item[0].item[1].item[2].answer[0].item[0].item[0].linkId == "vitaminKDose1"
-    )
-    assert inst.item[0].item[1].item[2].answer[0].item[0].item[0].text == "1st dose"
-    assert (
-        inst.item[0].item[1].item[2].answer[0].item[0].item[1].answer[0].valueDateTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "1972-12-11"}
-        ).valueDateTime
-    )
-    assert (
-        inst.item[0].item[1].item[2].answer[0].item[0].item[1].linkId == "vitaminKDose2"
-    )
-    assert inst.item[0].item[1].item[2].answer[0].item[0].item[1].text == "2nd dose"
-    assert inst.item[0].item[1].item[2].answer[0].item[0].linkId == "vitaminKgivenDoses"
-    assert inst.item[0].item[1].item[2].answer[0].valueCoding.code == "INJECTION"
-    assert inst.item[0].item[1].item[2].linkId == "vitaminKgiven"
-    assert inst.item[0].item[1].item[2].text == "Vitamin K given"
-    assert (
-        inst.item[0].item[1].item[3].answer[0].item[0].answer[0].valueDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1972-12-04"}).valueDate
-    )
-    assert inst.item[0].item[1].item[3].answer[0].item[0].linkId == "hepBgivenDate"
-    assert inst.item[0].item[1].item[3].answer[0].item[0].text == "Date given"
-    assert inst.item[0].item[1].item[3].answer[0].valueBoolean is True
-    assert inst.item[0].item[1].item[3].linkId == "hepBgiven"
-    assert inst.item[0].item[1].item[3].text == "Hep B given y / n"
-    assert (
-        inst.item[0].item[1].item[4].answer[0].valueString
-        == "Already able to speak Chinese"
-    )
-    assert inst.item[0].item[1].item[4].linkId == "abnormalitiesAtBirth"
-    assert inst.item[0].item[1].item[4].text == "Abnormalities noted at birth"
-    assert inst.item[0].item[1].linkId == "neonatalInformation"
-    assert inst.item[0].item[1].text == "Neonatal Information"
-    assert inst.item[0].linkId == "birthDetails"
-    assert inst.item[0].text == "Birth details - To be completed by health professional"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.questionnaire == "http://hl7.org/fhir/Questionnaire/bb"
-    assert inst.status == "completed"
-    assert inst.subject.reference == "http://hl7.org/fhir/Patient/1"
-    assert (
-        inst.subject.type
-        == ExternalValidatorModel.model_validate({"valueUri": "Patient"}).valueUri
-    )
-    assert inst.text.status == "generated"
-
-
-def test_questionnaireresponse_4(base_settings):
-    """No. 4 tests collection for QuestionnaireResponse.
-    Test File: questionnaireresponse-example-bluebook.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "questionnaireresponse-example-bluebook.json"
     )
     inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
         filename.read_bytes()
@@ -2066,67 +2069,67 @@ def test_questionnaireresponse_4(base_settings):
 
 
 def impl_questionnaireresponse_5(inst):
+    assert inst.author.reference == "#questauth"
     assert (
         inst.authored
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2014-12-11T04:44:16Z"}
+            {"valueDateTime": "2013-02-19T14:15:00-05:00"}
         ).valueDateTime
     )
-    assert inst.id == "gcs"
-    assert inst.item[0].answer[0].valueCoding.code == "LA6560-2"
-    assert inst.item[0].answer[0].valueCoding.display == "Confused"
+    assert inst.basedOn[0].reference == "#order"
+    assert inst.contained[0].id == "patsub"
+    assert inst.contained[1].id == "order"
+    assert inst.contained[2].id == "questauth"
+    assert inst.encounter.reference == "Encounter/example"
+    assert inst.id == "3141"
     assert (
-        inst.item[0].answer[0].valueCoding.extension[0].url
+        inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/itemWeight"}
+            {"valueUri": "http://example.org/fhir/NamingSystem/questionnaire-ids"}
         ).valueUri
     )
-    assert float(inst.item[0].answer[0].valueCoding.extension[0].valueDecimal) == float(
-        4
+    assert inst.identifier[0].value == "Q12349876"
+    assert (
+        inst.item[0].item[0].answer[0].item[0].item[0].answer[0].valueCoding.code == "1"
     )
     assert (
-        inst.item[0].answer[0].valueCoding.system
+        inst.item[0].item[0].answer[0].item[0].item[0].answer[0].valueCoding.system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://loinc.org"}
+            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
         ).valueUri
     )
-    assert inst.item[0].linkId == "1.1"
-    assert inst.item[1].answer[0].valueCoding.code == "LA6566-9"
-    assert inst.item[1].answer[0].valueCoding.display == "Localizing pain"
+    assert inst.item[0].item[0].answer[0].item[0].item[0].linkId == "1.1.1.1"
     assert (
-        inst.item[1].answer[0].valueCoding.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/itemWeight"}
-        ).valueUri
-    )
-    assert float(inst.item[1].answer[0].valueCoding.extension[0].valueDecimal) == float(
-        5
+        inst.item[0].item[0].answer[0].item[0].item[1].answer[0].valueCoding.code == "1"
     )
     assert (
-        inst.item[1].answer[0].valueCoding.system
+        inst.item[0].item[0].answer[0].item[0].item[1].answer[0].valueCoding.system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://loinc.org"}
+            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
         ).valueUri
     )
-    assert inst.item[1].linkId == "1.2"
-    assert inst.item[2].answer[0].valueCoding.code == "LA6556-0"
-    assert inst.item[2].answer[0].valueCoding.display == "Eyes open spontaneously"
+    assert inst.item[0].item[0].answer[0].item[0].item[1].linkId == "1.1.1.2"
     assert (
-        inst.item[2].answer[0].valueCoding.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/StructureDefinition/itemWeight"}
-        ).valueUri
-    )
-    assert float(inst.item[2].answer[0].valueCoding.extension[0].valueDecimal) == float(
-        4
+        inst.item[0].item[0].answer[0].item[0].item[2].answer[0].valueCoding.code == "0"
     )
     assert (
-        inst.item[2].answer[0].valueCoding.system
+        inst.item[0].item[0].answer[0].item[0].item[2].answer[0].valueCoding.system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://loinc.org"}
+            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
         ).valueUri
     )
-    assert inst.item[2].linkId == "1.3"
+    assert inst.item[0].item[0].answer[0].item[0].item[2].linkId == "1.1.1.3"
+    assert inst.item[0].item[0].answer[0].item[0].linkId == "1.1.1"
+    assert inst.item[0].item[0].answer[0].valueCoding.code == "1"
+    assert inst.item[0].item[0].answer[0].valueCoding.display == "Yes"
+    assert (
+        inst.item[0].item[0].answer[0].valueCoding.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://cancer.questionnaire.org/system/code/yesno"}
+        ).valueUri
+    )
+    assert inst.item[0].item[0].linkId == "1.1"
+    assert inst.item[0].linkId == "1"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -2135,21 +2138,18 @@ def impl_questionnaireresponse_5(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert inst.questionnaire == "http://hl7.org/fhir/Questionnaire/gcs"
-    assert inst.source.reference == "Practitioner/f007"
+    assert inst.partOf[0].reference == "Procedure/f201"
+    assert inst.questionnaire == "urn:uuid:95eaedf7-8a24-478a-8300-39acc44c746b"
     assert inst.status == "completed"
-    assert inst.subject.display == "Peter James Chalmers"
-    assert inst.subject.reference == "Patient/example"
+    assert inst.subject.reference == "#patsub"
     assert inst.text.status == "generated"
 
 
 def test_questionnaireresponse_5(base_settings):
     """No. 5 tests collection for QuestionnaireResponse.
-    Test File: questionnaireresponse-example-gcs.json
+    Test File: questionnaireresponse-example.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "questionnaireresponse-example-gcs.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "questionnaireresponse-example.json"
     inst = questionnaireresponse.QuestionnaireResponse.model_validate_json(
         filename.read_bytes()
     )

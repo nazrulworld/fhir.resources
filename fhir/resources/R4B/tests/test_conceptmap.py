@@ -7,7 +7,7 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import conceptmap
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_conceptmap_1(inst):
@@ -21,46 +21,37 @@ def impl_conceptmap_1(inst):
             {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        'Canonical Mapping for "The lifecycle status of an ' 'artifact."'
-    )
     assert inst.experimental is False
-    assert inst.group[0].element[0].code == "draft"
-    assert inst.group[0].element[0].target[0].code == "draft"
+    assert inst.group[0].element[0].code == "postal"
+    assert inst.group[0].element[0].target[0].code == "PST"
     assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "active"
-    assert inst.group[0].element[1].target[0].code == "active"
+    assert inst.group[0].element[1].code == "physical"
+    assert inst.group[0].element[1].target[0].code == "PHYS"
     assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "retired"
-    assert inst.group[0].element[2].target[0].code == "inactive"
-    assert inst.group[0].element[2].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[3].code == "unknown"
-    assert inst.group[0].element[3].target[0].code == "unknown"
-    assert inst.group[0].element[3].target[0].equivalence == "equivalent"
     assert (
         inst.group[0].source
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/publication-status"}
+            {"valueUri": "http://hl7.org/fhir/address-type"}
         ).valueUri
     )
     assert (
         inst.group[0].target
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-AddressUse"}
         ).valueUri
     )
-    assert inst.id == "sc-publication-status"
-    assert inst.name == "PublicationStatusCanonicalMap"
+    assert inst.id == "cm-address-type-v3"
+    assert inst.name == "v3.AddressType"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/publication-status"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/address-type"
     assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v3-AddressUse"
     assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "PublicationStatus"'
+    assert inst.title == "v3 map for AddressType"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-publication-status"}
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-address-type-v3"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -68,11 +59,9 @@ def impl_conceptmap_1(inst):
 
 def test_conceptmap_1(base_settings):
     """No. 1 tests collection for ConceptMap.
-    Test File: sc-valueset-publication-status.json
+    Test File: cm-address-type-v3.json
     """
-    filename = (
-        base_settings["unittest_data_dir"] / "sc-valueset-publication-status.json"
-    )
+    filename = base_settings["unittest_data_dir"] / "cm-address-type-v3.json"
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -87,6 +76,81 @@ def test_conceptmap_1(base_settings):
 
 
 def impl_conceptmap_2(inst):
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is False
+    assert inst.group[0].element[0].code == "home"
+    assert inst.group[0].element[0].target[0].code == "H"
+    assert inst.group[0].element[0].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[1].code == "work"
+    assert inst.group[0].element[1].target[0].code == "O"
+    assert inst.group[0].element[1].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[2].code == "temp"
+    assert inst.group[0].element[2].target[0].code == "C"
+    assert inst.group[0].element[2].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[3].code == "old"
+    assert inst.group[0].element[3].target[0].code == "BA"
+    assert inst.group[0].element[3].target[0].comment == "unclear about old addresses"
+    assert inst.group[0].element[3].target[0].equivalence == "narrower"
+    assert inst.group[0].element[4].code == "billing"
+    assert inst.group[0].element[4].target[0].code == "BI"
+    assert inst.group[0].element[4].target[0].equivalence == "equivalent"
+    assert (
+        inst.group[0].source
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/address-use"}
+        ).valueUri
+    )
+    assert (
+        inst.group[0].target
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0190"}
+        ).valueUri
+    )
+    assert inst.id == "cm-address-use-v2"
+    assert inst.name == "v2.AddressUse"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/address-use"
+    assert inst.status == "draft"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v2-0190"
+    assert inst.text.status == "extensions"
+    assert inst.title == "v2 map for AddressUse"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-address-use-v2"}
+        ).valueUri
+    )
+    assert inst.version == "4.3.0"
+
+
+def test_conceptmap_2(base_settings):
+    """No. 2 tests collection for ConceptMap.
+    Test File: cm-address-use-v2.json
+    """
+    filename = base_settings["unittest_data_dir"] / "cm-address-use-v2.json"
+    inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
+    assert "ConceptMap" == inst.get_resource_type()
+
+    impl_conceptmap_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "ConceptMap" == data["resourceType"]
+
+    inst2 = conceptmap.ConceptMap(**data)
+    impl_conceptmap_2(inst2)
+
+
+def impl_conceptmap_3(inst):
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -143,77 +207,11 @@ def impl_conceptmap_2(inst):
     assert inst.version == "4.3.0"
 
 
-def test_conceptmap_2(base_settings):
-    """No. 2 tests collection for ConceptMap.
+def test_conceptmap_3(base_settings):
+    """No. 3 tests collection for ConceptMap.
     Test File: cm-address-use-v3.json
     """
     filename = base_settings["unittest_data_dir"] / "cm-address-use-v3.json"
-    inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
-    assert "ConceptMap" == inst.get_resource_type()
-
-    impl_conceptmap_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "ConceptMap" == data["resourceType"]
-
-    inst2 = conceptmap.ConceptMap(**data)
-    impl_conceptmap_2(inst2)
-
-
-def impl_conceptmap_3(inst):
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.description == (
-        'Canonical Mapping for "This value set includes Status ' 'codes."'
-    )
-    assert inst.experimental is False
-    assert inst.group[0].element[0].code == "entered-in-error"
-    assert inst.group[0].element[0].target[0].code == "error"
-    assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "draft"
-    assert inst.group[0].element[1].target[0].code == "draft"
-    assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "active"
-    assert inst.group[0].element[2].target[0].code == "active"
-    assert inst.group[0].element[2].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[3].code == "cancelled"
-    assert inst.group[0].element[3].target[0].code == "abandoned"
-    assert inst.group[0].element[3].target[0].equivalence == "equivalent"
-    assert (
-        inst.group[0].source
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fm-status"}
-        ).valueUri
-    )
-    assert (
-        inst.group[0].target
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
-        ).valueUri
-    )
-    assert inst.id == "sc-fm-status"
-    assert inst.name == "FinancialResourceStatusCodesCanonicalMap"
-    assert inst.publisher == "Financial Management"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/fm-status"
-    assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
-    assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "Financial Resource Status Codes"'
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-fm-status"}
-        ).valueUri
-    )
-    assert inst.version == "4.3.0"
-
-
-def test_conceptmap_3(base_settings):
-    """No. 3 tests collection for ConceptMap.
-    Test File: sc-valueset-fm-status.json
-    """
-    filename = base_settings["unittest_data_dir"] / "sc-valueset-fm-status.json"
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -228,55 +226,51 @@ def test_conceptmap_3(base_settings):
 
 
 def impl_conceptmap_4(inst):
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        'Canonical Mapping for "Indicates whether this flag is '
-        "active and needs to be displayed to a user, or whether it is"
-        ' no longer needed or was entered in error."'
-    )
     assert inst.experimental is False
-    assert inst.group[0].element[0].code == "entered-in-error"
-    assert inst.group[0].element[0].target[0].code == "error"
+    assert inst.group[0].element[0].code == "male"
+    assert inst.group[0].element[0].target[0].code == "M"
     assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "active"
-    assert inst.group[0].element[1].target[0].code == "active"
+    assert inst.group[0].element[1].code == "female"
+    assert inst.group[0].element[1].target[0].code == "F"
     assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "inactive"
-    assert inst.group[0].element[2].target[0].code == "inactive"
-    assert inst.group[0].element[2].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[2].code == "other"
+    assert inst.group[0].element[2].target[0].code == "A"
+    assert inst.group[0].element[2].target[0].equivalence == "narrower"
+    assert inst.group[0].element[2].target[1].code == "O"
+    assert inst.group[0].element[2].target[1].equivalence == "narrower"
+    assert inst.group[0].element[3].code == "unknown"
+    assert inst.group[0].element[3].target[0].code == "U"
+    assert inst.group[0].element[3].target[0].equivalence == "equivalent"
     assert (
         inst.group[0].source
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/flag-status"}
+            {"valueUri": "http://hl7.org/fhir/administrative-gender"}
         ).valueUri
     )
     assert (
         inst.group[0].target
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0001"}
         ).valueUri
     )
-    assert inst.id == "sc-flag-status"
-    assert inst.name == "FlagStatusCanonicalMap"
+    assert inst.id == "cm-administrative-gender-v2"
+    assert inst.name == "v2.AdministrativeGender"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/flag-status"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/administrative-gender"
     assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v2-0001"
     assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "FlagStatus"'
+    assert inst.title == "v2 map for AdministrativeGender"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-flag-status"}
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-administrative-gender-v2"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -284,9 +278,9 @@ def impl_conceptmap_4(inst):
 
 def test_conceptmap_4(base_settings):
     """No. 4 tests collection for ConceptMap.
-    Test File: sc-valueset-flag-status.json
+    Test File: cm-administrative-gender-v2.json
     """
-    filename = base_settings["unittest_data_dir"] / "sc-valueset-flag-status.json"
+    filename = base_settings["unittest_data_dir"] / "cm-administrative-gender-v2.json"
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -301,56 +295,54 @@ def test_conceptmap_4(base_settings):
 
 
 def impl_conceptmap_5(inst):
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        'Canonical Mapping for "The availability status of the ' 'device."'
-    )
     assert inst.experimental is False
-    assert inst.group[0].element[0].code == "entered-in-error"
-    assert inst.group[0].element[0].target[0].code == "error"
+    assert inst.group[0].element[0].code == "male"
+    assert inst.group[0].element[0].target[0].code == "M"
     assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "active"
-    assert inst.group[0].element[1].target[0].code == "active"
+    assert inst.group[0].element[1].code == "female"
+    assert inst.group[0].element[1].target[0].code == "F"
     assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "inactive"
-    assert inst.group[0].element[2].target[0].code == "inactive"
-    assert inst.group[0].element[2].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[2].code == "other"
+    assert inst.group[0].element[2].target[0].code == "UN"
+    assert inst.group[0].element[2].target[0].equivalence == "wider"
     assert inst.group[0].element[3].code == "unknown"
-    assert inst.group[0].element[3].target[0].code == "unknown"
+    assert inst.group[0].element[3].target[0].code == "UNK"
     assert inst.group[0].element[3].target[0].equivalence == "equivalent"
     assert (
         inst.group[0].source
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/device-status"}
+            {"valueUri": "http://hl7.org/fhir/administrative-gender"}
         ).valueUri
     )
     assert (
         inst.group[0].target
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
+            {
+                "valueUri": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender"
+            }
         ).valueUri
     )
-    assert inst.id == "sc-device-status"
-    assert inst.name == "FHIRDeviceStatusCanonicalMap"
+    assert inst.id == "cm-administrative-gender-v3"
+    assert inst.name == "v3.AdministrativeGender"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/device-status"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/administrative-gender"
     assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
+    assert (
+        inst.targetCanonical
+        == "http://terminology.hl7.org/ValueSet/v3-AdministrativeGender"
+    )
     assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "FHIRDeviceStatus"'
+    assert inst.title == "v3 map for AdministrativeGender"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-device-status"}
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-administrative-gender-v3"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -358,9 +350,9 @@ def impl_conceptmap_5(inst):
 
 def test_conceptmap_5(base_settings):
     """No. 5 tests collection for ConceptMap.
-    Test File: sc-valueset-device-status.json
+    Test File: cm-administrative-gender-v3.json
     """
-    filename = base_settings["unittest_data_dir"] / "sc-valueset-device-status.json"
+    filename = base_settings["unittest_data_dir"] / "cm-administrative-gender-v3.json"
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -375,6 +367,84 @@ def test_conceptmap_5(base_settings):
 
 
 def impl_conceptmap_6(inst):
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is False
+    assert inst.group[0].element[0].code == "phone"
+    assert inst.group[0].element[0].target[0].code == "PH"
+    assert inst.group[0].element[0].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[1].code == "fax"
+    assert inst.group[0].element[1].target[0].code == "FX"
+    assert inst.group[0].element[1].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[2].code == "email"
+    assert inst.group[0].element[2].target[0].code == "Internet"
+    assert inst.group[0].element[2].target[0].comment == "for email addresses"
+    assert inst.group[0].element[2].target[0].equivalence == "wider"
+    assert inst.group[0].element[3].code == "pager"
+    assert inst.group[0].element[3].target[0].code == "BP"
+    assert inst.group[0].element[3].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[4].code == "url"
+    assert inst.group[0].element[4].target[0].code == "Internet"
+    assert (
+        inst.group[0].element[4].target[0].comment == "for non-email kinds of addresses"
+    )
+    assert inst.group[0].element[4].target[0].equivalence == "wider"
+    assert (
+        inst.group[0].source
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/contact-point-system"}
+        ).valueUri
+    )
+    assert (
+        inst.group[0].target
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0202"}
+        ).valueUri
+    )
+    assert inst.id == "cm-contact-point-system-v2"
+    assert inst.name == "v2.ContactPointSystem"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/contact-point-system"
+    assert inst.status == "draft"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v2-0202"
+    assert inst.text.status == "extensions"
+    assert inst.title == "v2 map for ContactPointSystem"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-contact-point-system-v2"}
+        ).valueUri
+    )
+    assert inst.version == "4.3.0"
+
+
+def test_conceptmap_6(base_settings):
+    """No. 6 tests collection for ConceptMap.
+    Test File: cm-contact-point-system-v2.json
+    """
+    filename = base_settings["unittest_data_dir"] / "cm-contact-point-system-v2.json"
+    inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
+    assert "ConceptMap" == inst.get_resource_type()
+
+    impl_conceptmap_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "ConceptMap" == data["resourceType"]
+
+    inst2 = conceptmap.ConceptMap(**data)
+    impl_conceptmap_6(inst2)
+
+
+def impl_conceptmap_7(inst):
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
     assert inst.contact[0].telecom[1].system == "email"
@@ -428,87 +498,11 @@ def impl_conceptmap_6(inst):
     assert inst.version == "4.3.0"
 
 
-def test_conceptmap_6(base_settings):
-    """No. 6 tests collection for ConceptMap.
+def test_conceptmap_7(base_settings):
+    """No. 7 tests collection for ConceptMap.
     Test File: cm-contact-point-use-v2.json
     """
     filename = base_settings["unittest_data_dir"] / "cm-contact-point-use-v2.json"
-    inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
-    assert "ConceptMap" == inst.get_resource_type()
-
-    impl_conceptmap_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "ConceptMap" == data["resourceType"]
-
-    inst2 = conceptmap.ConceptMap(**data)
-    impl_conceptmap_6(inst2)
-
-
-def impl_conceptmap_7(inst):
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.description == (
-        'Canonical Mapping for "Preferred value set for '
-        'AllergyIntolerance Clinical Status."'
-    )
-    assert inst.experimental is False
-    assert inst.group[0].element[0].code == "active"
-    assert inst.group[0].element[0].target[0].code == "active"
-    assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "inactive"
-    assert inst.group[0].element[1].target[0].code == "inactive"
-    assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "resolved"
-    assert inst.group[0].element[2].target[0].code == "resolved"
-    assert inst.group[0].element[2].target[0].equivalence == "equivalent"
-    assert (
-        inst.group[0].source
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
-            }
-        ).valueUri
-    )
-    assert (
-        inst.group[0].target
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
-        ).valueUri
-    )
-    assert inst.id == "sc-allergyintolerance-clinical"
-    assert inst.name == "AllergyIntoleranceClinicalStatusCodesCanonicalMap"
-    assert inst.publisher == "FHIR Project team"
-    assert (
-        inst.sourceCanonical
-        == "http://hl7.org/fhir/ValueSet/allergyintolerance-clinical"
-    )
-    assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
-    assert inst.text.status == "extensions"
-    assert inst.title == (
-        'Canonical Mapping for "AllergyIntolerance Clinical Status ' 'Codes"'
-    )
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/ConceptMap/sc-allergyintolerance-clinical"
-            }
-        ).valueUri
-    )
-    assert inst.version == "4.3.0"
-
-
-def test_conceptmap_7(base_settings):
-    """No. 7 tests collection for ConceptMap.
-    Test File: sc-valueset-allergyintolerance-clinical.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "sc-valueset-allergyintolerance-clinical.json"
-    )
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -525,41 +519,58 @@ def test_conceptmap_7(base_settings):
 def impl_conceptmap_8(inst):
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.description == 'Canonical Mapping for "Medication Status Codes"'
+    assert inst.contact[0].telecom[1].system == "email"
+    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
+        ).valueDateTime
+    )
     assert inst.experimental is False
-    assert inst.group[0].element[0].code == "entered-in-error"
-    assert inst.group[0].element[0].target[0].code == "error"
+    assert inst.group[0].element[0].code == "home"
+    assert inst.group[0].element[0].target[0].code == "H"
     assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "active"
-    assert inst.group[0].element[1].target[0].code == "active"
+    assert inst.group[0].element[1].code == "work"
+    assert inst.group[0].element[1].target[0].code == "WP"
     assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "inactive"
-    assert inst.group[0].element[2].target[0].code == "inactive"
+    assert inst.group[0].element[2].code == "temp"
+    assert inst.group[0].element[2].target[0].code == "TMP"
     assert inst.group[0].element[2].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[3].code == "old"
+    assert inst.group[0].element[3].target[0].code == "OLD"
+    assert inst.group[0].element[3].target[0].comment == "Old and Bad"
+    assert inst.group[0].element[3].target[0].equivalence == "narrower"
+    assert inst.group[0].element[3].target[1].code == "BAD"
+    assert inst.group[0].element[3].target[1].comment == "Old and Bad"
+    assert inst.group[0].element[3].target[1].equivalence == "narrower"
+    assert inst.group[0].element[4].code == "mobile"
+    assert inst.group[0].element[4].target[0].code == "MC"
+    assert inst.group[0].element[4].target[0].equivalence == "equivalent"
     assert (
         inst.group[0].source
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/CodeSystem/medication-status"}
+            {"valueUri": "http://hl7.org/fhir/contact-point-use"}
         ).valueUri
     )
     assert (
         inst.group[0].target
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-AddressUse"}
         ).valueUri
     )
-    assert inst.id == "sc-medication-status"
-    assert inst.name == "Medication Status CodesCanonicalMap"
-    assert inst.publisher == "FHIR Project team"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/medication-status"
+    assert inst.id == "cm-contact-point-use-v3"
+    assert inst.name == "v3.ContactPointUse"
+    assert inst.publisher == "HL7 (FHIR Project)"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/contact-point-use"
     assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v3-AddressUse"
     assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "Medication Status Codes"'
+    assert inst.title == "v3 map for ContactPointUse"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-medication-status"}
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-contact-point-use-v3"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -567,9 +578,9 @@ def impl_conceptmap_8(inst):
 
 def test_conceptmap_8(base_settings):
     """No. 8 tests collection for ConceptMap.
-    Test File: sc-valueset-medication-status.json
+    Test File: cm-contact-point-use-v3.json
     """
-    filename = base_settings["unittest_data_dir"] / "sc-valueset-medication-status.json"
+    filename = base_settings["unittest_data_dir"] / "cm-contact-point-use-v3.json"
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -584,53 +595,64 @@ def test_conceptmap_8(base_settings):
 
 
 def impl_conceptmap_9(inst):
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        'Canonical Mapping for "Indicates whether the location is ' 'still in use."'
-    )
     assert inst.experimental is False
-    assert inst.group[0].element[0].code == "active"
-    assert inst.group[0].element[0].target[0].code == "active"
+    assert inst.group[0].element[0].code == "unknown"
+    assert inst.group[0].element[0].target[0].code == "UNK"
     assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "suspended"
-    assert inst.group[0].element[1].target[0].code == "suspended"
+    assert inst.group[0].element[1].code == "asked-unknown"
+    assert inst.group[0].element[1].target[0].code == "ASKU"
     assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "inactive"
-    assert inst.group[0].element[2].target[0].code == "inactive"
+    assert inst.group[0].element[2].code == "temp-unknown"
+    assert inst.group[0].element[2].target[0].code == "NAV"
     assert inst.group[0].element[2].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[3].code == "not-asked"
+    assert inst.group[0].element[3].target[0].code == "NASK"
+    assert inst.group[0].element[3].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[4].code == "masked"
+    assert inst.group[0].element[4].target[0].code == "MSK"
+    assert inst.group[0].element[4].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[5].code == "not-applicable"
+    assert inst.group[0].element[5].target[0].code == "NA"
+    assert inst.group[0].element[5].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[6].code == "negative-infinity"
+    assert inst.group[0].element[6].target[0].code == "NINF"
+    assert inst.group[0].element[6].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[7].code == "positive-infinity"
+    assert inst.group[0].element[7].target[0].code == "PINF"
+    assert inst.group[0].element[7].target[0].equivalence == "equivalent"
+    assert inst.group[0].element[8].code == "not-permitted"
+    assert inst.group[0].element[8].target[0].code == "OTH"
+    assert inst.group[0].element[8].target[0].equivalence == "equivalent"
     assert (
         inst.group[0].source
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/location-status"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/data-absent-reason"}
         ).valueUri
     )
     assert (
         inst.group[0].target
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"}
         ).valueUri
     )
-    assert inst.id == "sc-location-status"
-    assert inst.name == "LocationStatusCanonicalMap"
+    assert inst.id == "cm-data-absent-reason-v3"
+    assert inst.name == "v3.DataAbsentReason"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/location-status"
+    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/data-absent-reason"
     assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v3-NullFlavor"
     assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "LocationStatus"'
+    assert inst.title == "v3 map for DataAbsentReason"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-location-status"}
+            {"valueUri": "http://hl7.org/fhir/ConceptMap/cm-data-absent-reason-v3"}
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -638,9 +660,9 @@ def impl_conceptmap_9(inst):
 
 def test_conceptmap_9(base_settings):
     """No. 9 tests collection for ConceptMap.
-    Test File: sc-valueset-location-status.json
+    Test File: cm-data-absent-reason-v3.json
     """
-    filename = base_settings["unittest_data_dir"] / "sc-valueset-location-status.json"
+    filename = base_settings["unittest_data_dir"] / "cm-data-absent-reason-v3.json"
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()
 
@@ -655,64 +677,50 @@ def test_conceptmap_9(base_settings):
 
 
 def impl_conceptmap_10(inst):
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert inst.contact[0].telecom[1].system == "email"
-    assert inst.contact[0].telecom[1].value == "fhir@lists.hl7.org"
     assert (
         inst.date
         == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2021-01-17T07:06:13+11:00"}
+            {"valueDateTime": "2022-05-28T12:47:40+10:00"}
         ).valueDateTime
     )
-    assert inst.description == (
-        'Canonical Mapping for "The verification status to support '
-        "or decline the clinical status of the condition or "
-        'diagnosis."'
-    )
     assert inst.experimental is False
-    assert inst.group[0].element[0].code == "entered-in-error"
-    assert inst.group[0].element[0].target[0].code == "error"
+    assert inst.group[0].element[0].code == "current"
+    assert inst.group[0].element[0].target[0].code == "active"
     assert inst.group[0].element[0].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[1].code == "unknown"
-    assert inst.group[0].element[1].target[0].code == "unknown"
+    assert inst.group[0].element[1].code == "superseded"
+    assert inst.group[0].element[1].target[0].code == "obsolete"
     assert inst.group[0].element[1].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[2].code == "unconfirmed, provisional"
-    assert inst.group[0].element[2].target[0].code == "unconfirmed"
+    assert inst.group[0].element[2].code == "entered-in-error"
+    assert inst.group[0].element[2].target[0].code == "nullified"
     assert inst.group[0].element[2].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[3].code == "confirmed"
-    assert inst.group[0].element[3].target[0].code == "confirmed"
-    assert inst.group[0].element[3].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[4].code == "refuted"
-    assert inst.group[0].element[4].target[0].code == "refuted"
-    assert inst.group[0].element[4].target[0].equivalence == "equivalent"
-    assert inst.group[0].element[5].code == "differential"
-    assert inst.group[0].element[5].target[0].code == "differential"
-    assert inst.group[0].element[5].target[0].equivalence == "equivalent"
     assert (
         inst.group[0].source
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/condition-ver-status"}
+            {"valueUri": "http://hl7.org/fhir/document-reference-status"}
         ).valueUri
     )
     assert (
         inst.group[0].target
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/resource-status"}
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActStatus"}
         ).valueUri
     )
-    assert inst.id == "sc-condition-ver-status"
-    assert inst.name == "ConditionVerificationStatusCanonicalMap"
+    assert inst.id == "cm-document-reference-status-v3"
+    assert inst.name == "v3.DocumentReferenceStatus"
     assert inst.publisher == "HL7 (FHIR Project)"
-    assert inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/condition-ver-status"
+    assert (
+        inst.sourceCanonical == "http://hl7.org/fhir/ValueSet/document-reference-status"
+    )
     assert inst.status == "draft"
-    assert inst.targetCanonical == "http://hl7.org/fhir/ValueSet/resource-status"
+    assert inst.targetCanonical == "http://terminology.hl7.org/ValueSet/v3-ActStatus"
     assert inst.text.status == "extensions"
-    assert inst.title == 'Canonical Mapping for "ConditionVerificationStatus"'
+    assert inst.title == "v3 map for DocumentReferenceStatus"
     assert (
         inst.url
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/ConceptMap/sc-condition-ver-status"}
+            {
+                "valueUri": "http://hl7.org/fhir/ConceptMap/cm-document-reference-status-v3"
+            }
         ).valueUri
     )
     assert inst.version == "4.3.0"
@@ -720,10 +728,10 @@ def impl_conceptmap_10(inst):
 
 def test_conceptmap_10(base_settings):
     """No. 10 tests collection for ConceptMap.
-    Test File: sc-valueset-condition-ver-status.json
+    Test File: cm-document-reference-status-v3.json
     """
     filename = (
-        base_settings["unittest_data_dir"] / "sc-valueset-condition-ver-status.json"
+        base_settings["unittest_data_dir"] / "cm-document-reference-status-v3.json"
     )
     inst = conceptmap.ConceptMap.model_validate_json(filename.read_bytes())
     assert "ConceptMap" == inst.get_resource_type()

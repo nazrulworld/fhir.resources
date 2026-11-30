@@ -12,506 +12,6 @@ from .conftest import ExternalValidatorModel
 
 def impl_patient_1(inst):
     assert inst.active is True
-    assert inst.address[0].city == "Metropolis"
-    assert inst.address[0].country == "USA"
-    assert inst.address[0].line[0] == "100 Main St"
-    assert inst.address[0].postalCode == "44130"
-    assert inst.address[0].state == "Il"
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1956-05-27"}).valueDate
-    )
-    assert inst.gender == "male"
-    assert inst.id == "xds"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:oid:1.2.3.4.5"}
-        ).valueUri
-    )
-    assert inst.identifier[0].type.coding[0].code == "MR"
-    assert (
-        inst.identifier[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "usual"
-    assert inst.identifier[0].value == "89765a87b"
-    assert inst.managingOrganization.reference == "Organization/2"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name[0].family == "Doe"
-    assert inst.name[0].given[0] == "John"
-    assert inst.text.status == "generated"
-
-
-def test_patient_1(base_settings):
-    """No. 1 tests collection for Patient.
-    Test File: patient-example-xds.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-xds.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_1(inst2)
-
-
-def impl_patient_2(inst):
-    assert inst.active is True
-    assert inst.address[0].city == "Amsterdam"
-    assert inst.address[0].country == "NLD"
-    assert inst.address[0].line[0] == "Van Egmondkade 23"
-    assert inst.address[0].postalCode == "1024 RJ"
-    assert inst.address[0].use == "home"
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1944-11-17"}).valueDate
-    )
-    assert inst.communication[0].language.coding[0].code == "nl"
-    assert inst.communication[0].language.coding[0].display == "Dutch"
-    assert (
-        inst.communication[0].language.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:ietf:bcp:47"}
-        ).valueUri
-    )
-    assert inst.communication[0].language.text == "Nederlands"
-    assert inst.communication[0].preferred is True
-    assert inst.contact[0].name.family == "Abels"
-    assert inst.contact[0].name.given[0] == "Sarah"
-    assert inst.contact[0].name.use == "usual"
-    assert inst.contact[0].relationship[0].coding[0].code == "C"
-    assert (
-        inst.contact[0].relationship[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
-        ).valueUri
-    )
-    assert inst.contact[0].telecom[0].system == "phone"
-    assert inst.contact[0].telecom[0].use == "mobile"
-    assert inst.contact[0].telecom[0].value == "0690383372"
-    assert inst.deceasedBoolean is False
-    assert inst.gender == "male"
-    assert inst.id == "f001"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:oid:2.16.840.1.113883.2.4.6.3"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "usual"
-    assert inst.identifier[0].value == "738472983"
-    assert (
-        inst.identifier[1].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:oid:2.16.840.1.113883.2.4.6.3"}
-        ).valueUri
-    )
-    assert inst.identifier[1].use == "usual"
-    assert inst.managingOrganization.display == "Burgers University Medical Centre"
-    assert inst.managingOrganization.reference == "Organization/f001"
-    assert inst.maritalStatus.coding[0].code == "M"
-    assert inst.maritalStatus.coding[0].display == "Married"
-    assert (
-        inst.maritalStatus.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus"}
-        ).valueUri
-    )
-    assert inst.maritalStatus.text == "Getrouwd"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.multipleBirthBoolean is True
-    assert inst.name[0].family == "van de Heuvel"
-    assert inst.name[0].given[0] == "Pieter"
-    assert inst.name[0].suffix[0] == "MSc"
-    assert inst.name[0].use == "usual"
-    assert inst.telecom[0].system == "phone"
-    assert inst.telecom[0].use == "mobile"
-    assert inst.telecom[0].value == "0648352638"
-    assert inst.telecom[1].system == "email"
-    assert inst.telecom[1].use == "home"
-    assert inst.telecom[1].value == "p.heuvel@gmail.com"
-    assert inst.text.status == "generated"
-
-
-def test_patient_2(base_settings):
-    """No. 2 tests collection for Patient.
-    Test File: patient-example-f001-pieter.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-f001-pieter.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_2(inst2)
-
-
-def impl_patient_3(inst):
-    assert inst.active is True
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1982-08-02"}).valueDate
-    )
-    assert inst.deceasedBoolean is True
-    assert inst.gender == "female"
-    assert inst.id == "pat4"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "urn:oid:0.1.2.3.4.5.6.7"}
-        ).valueUri
-    )
-    assert inst.identifier[0].type.coding[0].code == "MR"
-    assert (
-        inst.identifier[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
-        ).valueUri
-    )
-    assert inst.identifier[0].use == "usual"
-    assert inst.identifier[0].value == "123458"
-    assert inst.managingOrganization.display == "ACME Healthcare, Inc"
-    assert inst.managingOrganization.reference == "Organization/1"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name[0].family == "Notsowell"
-    assert inst.name[0].given[0] == "Sandy"
-    assert inst.name[0].use == "official"
-    assert inst.text.status == "generated"
-
-
-def test_patient_3(base_settings):
-    """No. 3 tests collection for Patient.
-    Test File: patient-example-d.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-d.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_3(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_3(inst2)
-
-
-def impl_patient_4(inst):
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2017-05-15"}).valueDate
-    )
-    assert inst.contact[0].name.family == "Organa"
-    assert inst.contact[0].name.given[0] == "Leia"
-    assert inst.contact[0].name.use == "maiden"
-    assert inst.contact[0].relationship[0].coding[0].code == "72705000"
-    assert inst.contact[0].relationship[0].coding[0].display == "Mother"
-    assert (
-        inst.contact[0].relationship[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.contact[0].relationship[0].coding[1].code == "N"
-    assert (
-        inst.contact[0].relationship[0].coding[1].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
-        ).valueUri
-    )
-    assert inst.contact[0].relationship[0].coding[2].code == "MTH"
-    assert (
-        inst.contact[0].relationship[0].coding[2].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
-        ).valueUri
-    )
-    assert inst.contact[0].telecom[0].system == "phone"
-    assert inst.contact[0].telecom[0].use == "mobile"
-    assert inst.contact[0].telecom[0].value == "+31201234567"
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueString == "Organa"
-    assert inst.gender == "female"
-    assert inst.id == "infant-twin-1"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://coruscanthealth.org/main-hospital/patient-identifier"}
-        ).valueUri
-    )
-    assert inst.identifier[0].type.coding[0].code == "MR"
-    assert (
-        inst.identifier[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "MRN7465737865"
-    assert (
-        inst.identifier[1].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://new-republic.gov/galactic-citizen-identifier"}
-        ).valueUri
-    )
-    assert inst.identifier[1].value == "7465737865"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.multipleBirthInteger == 1
-    assert inst.name[0].family == "Solo"
-    assert inst.name[0].given[0] == "Jaina"
-    assert inst.name[0].use == "official"
-    assert inst.text.status == "generated"
-
-
-def test_patient_4(base_settings):
-    """No. 4 tests collection for Patient.
-    Test File: patient-example-infant-twin-1.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-infant-twin-1.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_4(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_4(inst2)
-
-
-def impl_patient_5(inst):
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1995-10-12"}).valueDate
-    )
-    assert inst.gender == "female"
-    assert inst.generalPractitioner[0].display == "Luigi Maas"
-    assert inst.generalPractitioner[0].reference == "Practitioner/f202"
-    assert inst.id == "infant-mom"
-    assert inst.maritalStatus.coding[0].code == "M"
-    assert inst.maritalStatus.coding[0].display == "Married"
-    assert (
-        inst.maritalStatus.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus"}
-        ).valueUri
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.name[0].family == "Solo"
-    assert inst.name[0].given[0] == "Leia"
-    assert inst.name[0].use == "official"
-    assert inst.name[1].family == "Organa"
-    assert inst.name[1].given[0] == "Leia"
-    assert inst.name[1].use == "maiden"
-    assert inst.text.status == "generated"
-
-
-def test_patient_5(base_settings):
-    """No. 5 tests collection for Patient.
-    Test File: patient-example-infant-mom.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-infant-mom.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_5(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_5(inst2)
-
-
-def impl_patient_6(inst):
-    assert (
-        inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "2017-09-05"}).valueDate
-    )
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueString == "Everywoman"
-    assert inst.gender == "male"
-    assert inst.id == "newborn"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.multipleBirthInteger == 2
-    assert inst.text.status == "generated"
-
-
-def test_patient_6(base_settings):
-    """No. 6 tests collection for Patient.
-    Test File: patient-example-newborn.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-newborn.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_6(inst2)
-
-
-def impl_patient_7(inst):
-    assert inst.contact[0].name.family == "Organa"
-    assert inst.contact[0].name.given[0] == "Leia"
-    assert inst.contact[0].name.use == "maiden"
-    assert inst.contact[0].relationship[0].coding[0].code == "72705000"
-    assert inst.contact[0].relationship[0].coding[0].display == "Mother"
-    assert (
-        inst.contact[0].relationship[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.contact[0].relationship[0].coding[1].code == "N"
-    assert (
-        inst.contact[0].relationship[0].coding[1].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
-        ).valueUri
-    )
-    assert inst.contact[0].relationship[0].coding[2].code == "MTH"
-    assert (
-        inst.contact[0].relationship[0].coding[2].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"}
-        ).valueUri
-    )
-    assert inst.contact[0].telecom[0].system == "phone"
-    assert inst.contact[0].telecom[0].use == "mobile"
-    assert inst.contact[0].telecom[0].value == "+31201234567"
-    assert (
-        inst.extension[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUri": "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName"
-            }
-        ).valueUri
-    )
-    assert inst.extension[0].valueString == "Organa"
-    assert inst.gender == "male"
-    assert inst.id == "infant-fetal"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://coruscanthealth.org/main-hospital/patient-identifier"}
-        ).valueUri
-    )
-    assert inst.identifier[0].type.coding[0].code == "MR"
-    assert (
-        inst.identifier[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "MRN657865757378"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-
-
-def test_patient_7(base_settings):
-    """No. 7 tests collection for Patient.
-    Test File: patient-example-infant-fetal.json
-    """
-    filename = base_settings["unittest_data_dir"] / "patient-example-infant-fetal.json"
-    inst = patient.Patient.model_validate_json(filename.read_bytes())
-    assert "Patient" == inst.get_resource_type()
-
-    impl_patient_7(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Patient" == data["resourceType"]
-
-    inst2 = patient.Patient(**data)
-    impl_patient_7(inst2)
-
-
-def impl_patient_8(inst):
-    assert inst.active is True
     assert (
         inst.birthDate
         == ExternalValidatorModel.model_validate({"valueDate": "2021-01-01"}).valueDate
@@ -561,55 +61,55 @@ def impl_patient_8(inst):
     assert inst.text.status == "generated"
 
 
-def test_patient_8(base_settings):
-    """No. 8 tests collection for Patient.
+def test_patient_1(base_settings):
+    """No. 1 tests collection for Patient.
     Test File: Patient-denovoChild.json
     """
     filename = base_settings["unittest_data_dir"] / "Patient-denovoChild.json"
     inst = patient.Patient.model_validate_json(filename.read_bytes())
     assert "Patient" == inst.get_resource_type()
 
-    impl_patient_8(inst)
+    impl_patient_1(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Patient" == data["resourceType"]
 
     inst2 = patient.Patient(**data)
-    impl_patient_8(inst2)
+    impl_patient_1(inst2)
 
 
-def impl_patient_9(inst):
+def impl_patient_2(inst):
     assert inst.active is True
-    assert inst.address[0].line[0] == "2222 Home Street"
-    assert inst.address[0].use == "home"
     assert (
         inst.birthDate
-        == ExternalValidatorModel.model_validate({"valueDate": "1973-05-31"}).valueDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2000-01-01"}).valueDate
     )
-    assert inst.gender == "female"
-    assert inst.id == "genetics-example1"
+    assert inst.gender == "male"
+    assert inst.id == "denovoFather"
+    assert inst.identifier[0].assigner.display == "Child Hospital"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-01"}
+        ).valueDateTime
+    )
     assert (
         inst.identifier[0].system
         == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/sid/us-ssn"}
+            {"valueUri": "http://www.somesystemabc.net/identifiers/persons"}
         ).valueUri
     )
-    assert inst.identifier[0].type.coding[0].code == "SS"
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert inst.identifier[0].type.coding[0].display == "Medical record number"
     assert (
         inst.identifier[0].type.coding[0].system
         == ExternalValidatorModel.model_validate(
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
         ).valueUri
     )
-    assert inst.identifier[0].value == "444222222"
-    assert inst.managingOrganization.reference == "Organization/hl7"
-    assert (
-        inst.meta.lastUpdated
-        == ExternalValidatorModel.model_validate(
-            {"valueInstant": "2012-05-29T23:45:32Z"}
-        ).valueInstant
-    )
+    assert inst.identifier[0].use == "temp"
+    assert inst.identifier[0].value == "11113"
     assert inst.meta.tag[0].code == "HTEST"
     assert inst.meta.tag[0].display == "test health data"
     assert (
@@ -618,34 +118,541 @@ def impl_patient_9(inst):
             {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
         ).valueUri
     )
-    assert inst.name[0].family == "Everywoman"
-    assert inst.name[0].given[0] == "Eve"
+    assert inst.name[0].family == "Doe"
+    assert inst.name[0].given[0] == "John"
+    assert inst.name[0].given[1] == "Father"
     assert inst.name[0].use == "official"
-    assert inst.telecom[0].system == "phone"
-    assert inst.telecom[0].use == "work"
-    assert inst.telecom[0].value == "555-555-2003"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml"><p><b>John '
+        "Father Doe (OFFICIAL)</b> (no stated gender) 2000-01-01 ( "
+        "Medical record number: 11113 (TEMP))</p></div>"
+    )
     assert inst.text.status == "generated"
 
 
-def test_patient_9(base_settings):
-    """No. 9 tests collection for Patient.
-    Test File: patient-genetics-example1.json
+def test_patient_2(base_settings):
+    """No. 2 tests collection for Patient.
+    Test File: Patient-denovoFather.json
     """
-    filename = base_settings["unittest_data_dir"] / "patient-genetics-example1.json"
+    filename = base_settings["unittest_data_dir"] / "Patient-denovoFather.json"
     inst = patient.Patient.model_validate_json(filename.read_bytes())
     assert "Patient" == inst.get_resource_type()
 
-    impl_patient_9(inst)
+    impl_patient_2(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Patient" == data["resourceType"]
 
     inst2 = patient.Patient(**data)
-    impl_patient_9(inst2)
+    impl_patient_2(inst2)
 
 
-def impl_patient_10(inst):
+def impl_patient_3(inst):
+    assert inst.active is True
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2000-01-01"}).valueDate
+    )
+    assert inst.gender == "female"
+    assert inst.id == "denovoMother"
+    assert inst.identifier[0].assigner.display == "Child Hospital"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-01"}
+        ).valueDateTime
+    )
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.somesystemabc.net/identifiers/persons"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert inst.identifier[0].type.coding[0].display == "Medical record number"
+    assert (
+        inst.identifier[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "temp"
+    assert inst.identifier[0].value == "11112"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].family == "Doe"
+    assert inst.name[0].given[0] == "Jane"
+    assert inst.name[0].given[1] == "Mother"
+    assert inst.name[0].use == "official"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml"><p><b>Jane '
+        "Mother Doe (OFFICIAL)</b> (no stated gender) 2000-01-01 ( "
+        "Medical record number: 11112 (TEMP))</p></div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_patient_3(base_settings):
+    """No. 3 tests collection for Patient.
+    Test File: Patient-denovoMother.json
+    """
+    filename = base_settings["unittest_data_dir"] / "Patient-denovoMother.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_3(inst2)
+
+
+def impl_patient_4(inst):
+    assert inst.active is True
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2001-01-01"}).valueDate
+    )
+    assert inst.gender == "unknown"
+    assert inst.id == "genomicPatient"
+    assert inst.identifier[0].assigner.display == "General Hospital"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2021-01-01"}
+        ).valueDateTime
+    )
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.somesystemabc.net/identifiers/persons"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert inst.identifier[0].type.coding[0].display == "Medical record number"
+    assert (
+        inst.identifier[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "temp"
+    assert inst.identifier[0].value == "11117"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].family == "Doe"
+    assert inst.name[0].given[0] == "John"
+    assert inst.name[0].given[1] == "Junior"
+    assert inst.name[0].use == "official"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml"><p><b>John '
+        "Junior Doe (OFFICIAL)</b> (no stated gender) 2001-01-01 ( "
+        "Medical record number: 11117 (TEMP))</p></div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_patient_4(base_settings):
+    """No. 4 tests collection for Patient.
+    Test File: Patient-genomicPatient.json
+    """
+    filename = base_settings["unittest_data_dir"] / "Patient-genomicPatient.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_4(inst2)
+
+
+def impl_patient_5(inst):
+    assert inst.address[0].city == "PleasantVille"
+    assert inst.address[0].line[0] == "534 Erewhon St"
+    assert inst.address[0].postalCode == "3999"
+    assert inst.address[0].state == "Vic"
+    assert inst.address[0].use == "home"
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "1974-12"}).valueDate
+    )
+    assert inst.contact[0].name.family == "du Marché"
+    assert inst.contact[0].name.given[0] == "Bénédicte"
+    assert inst.contact[0].name.given[1] == "Denise"
+    assert inst.contact[0].name.given[2] == "Marie"
+    assert inst.contact[0].relationship[0].coding[0].code == "partner"
+    assert (
+        inst.contact[0].relationship[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://example.org/fhir/CodeSystem/patient-contact-relationship"
+            }
+        ).valueUri
+    )
+    assert inst.contact[0].telecom[0].system == "phone"
+    assert inst.contact[0].telecom[0].value == "+33 (237) 998327"
+    assert inst.contained[0].id == "pic1"
+    assert inst.contained[1].id == "org3141"
+    assert inst.deceasedBoolean is True
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/StructureDefinition/patientAvatar"}
+        ).valueUri
+    )
+    assert inst.extension[0].valueReference.display == "Duck image"
+    assert inst.extension[0].valueReference.reference == "#pic1"
+    assert (
+        inst.extension[1].extension[0].url
+        == ExternalValidatorModel.model_validate({"valueUri": "nestedA"}).valueUri
+    )
+    assert inst.extension[1].extension[0].valueCoding.code == "AB45"
+    assert (
+        inst.extension[1].extension[0].valueCoding.extension[0].extension[0].url
+        == ExternalValidatorModel.model_validate({"valueUri": "extra1"}).valueUri
+    )
+    assert (
+        inst.extension[1].extension[0].valueCoding.extension[0].extension[0].valueString
+        == "extra info"
+    )
+    assert (
+        inst.extension[1].extension[0].valueCoding.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://example.org/fhir/StructureDefinition/extraforcodingWithExt"
+            }
+        ).valueUri
+    )
+    assert (
+        inst.extension[1].extension[0].valueCoding.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://example.org/fhir/StructureDefinition/extraforcodingWithValue"
+            }
+        ).valueUri
+    )
+    assert inst.extension[1].extension[0].valueCoding.extension[1].valueInteger == 45
+    assert (
+        inst.extension[1].extension[0].valueCoding.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://demo.org/id/4"}
+        ).valueUri
+    )
+    assert (
+        inst.extension[1].extension[1].extension[0].url
+        == ExternalValidatorModel.model_validate({"valueUri": "nestedB1"}).valueUri
+    )
+    assert inst.extension[1].extension[1].extension[0].valueString == "hello"
+    assert inst.extension[1].extension[1].id == "q4"
+    assert (
+        inst.extension[1].extension[1].url
+        == ExternalValidatorModel.model_validate({"valueUri": "nestedB"}).valueUri
+    )
+    assert (
+        inst.extension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://example.org/fhir/StructureDefinition/complexExtensionExample"
+            }
+        ).valueUri
+    )
+    assert inst.gender == "male"
+    assert inst.generalPractitioner[0].reference == "#org3141"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2001-05-06"}
+        ).valueDateTime
+    )
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:oid:1.2.36.146.595.217.0.1"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "usual"
+    assert inst.identifier[0].value == "12345"
+    assert inst.managingOrganization.reference == "Organization/1"
+    assert (
+        inst.maritalStatus.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/StructureDefinition/nullFlavor"}
+        ).valueUri
+    )
+    assert inst.maritalStatus.extension[0].valueCode == "ASKU"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert (
+        inst.modifierExtension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/StructureDefinition/pi"}
+        ).valueUri
+    )
+    assert float(inst.modifierExtension[0].valueDecimal) == float(3.141592653589793)
+    assert (
+        inst.modifierExtension[1].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUri": "http://example.org/fhir/StructureDefinition/max-decimal-precision"
+            }
+        ).valueUri
+    )
+    assert float(inst.modifierExtension[1].valueDecimal) == float(1.0006502214162465)
+    assert inst.multipleBirthInteger == 3
+    assert inst.name[0].family == "Chalmers"
+    assert inst.name[0].given[0] == "Peter"
+    assert inst.name[0].given[1] == "James"
+    assert inst.name[0].use == "official"
+    assert inst.name[1].given[0] == "Jim"
+    assert inst.name[1].use == "usual"
+    assert inst.telecom[0].use == "home"
+    assert inst.telecom[1].system == "phone"
+    assert inst.telecom[1].use == "work"
+    assert inst.telecom[1].value == "(03) 5555 6473"
+    assert inst.text.status == "generated"
+
+
+def test_patient_5(base_settings):
+    """No. 5 tests collection for Patient.
+    Test File: json-edge-cases.json
+    """
+    filename = base_settings["unittest_data_dir"] / "json-edge-cases.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_5(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_5(inst2)
+
+
+def impl_patient_6(inst):
+    assert inst.active is True
+    assert inst.contact[0].organization.display == "Walt Disney Corporation"
+    assert inst.contact[0].organization.reference == "Organization/1"
+    assert inst.contact[0].relationship[0].coding[0].code == "E"
+    assert (
+        inst.contact[0].relationship[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
+        ).valueUri
+    )
+    assert inst.gender == "male"
+    assert inst.id == "pat1"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:oid:0.1.2.3.4.5.6.7"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert (
+        inst.identifier[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "usual"
+    assert inst.identifier[0].value == "654321"
+    assert inst.link[0].other.reference == "Patient/pat2"
+    assert inst.link[0].type == "seealso"
+    assert inst.managingOrganization.display == "ACME Healthcare, Inc"
+    assert inst.managingOrganization.reference == "Organization/1"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].family == "Duck"
+    assert inst.name[0].given[0] == "Donald"
+    assert inst.name[0].use == "official"
+    assert inst.photo[0].contentType == "image/png"
+    assert inst.text.status == "generated"
+
+
+def test_patient_6(base_settings):
+    """No. 6 tests collection for Patient.
+    Test File: patient-example-a.json
+    """
+    filename = base_settings["unittest_data_dir"] / "patient-example-a.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_6(inst2)
+
+
+def impl_patient_7(inst):
+    assert inst.active is True
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "2010-03-23"}).valueDate
+    )
+    assert inst.contact[0].name.family == "Chalmers"
+    assert inst.contact[0].name.given[0] == "Peter"
+    assert inst.contact[0].name.given[1] == "James"
+    assert inst.contact[0].relationship[0].coding[0].code == "C"
+    assert (
+        inst.contact[0].relationship[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0131"}
+        ).valueUri
+    )
+    assert inst.contact[0].telecom[0].system == "phone"
+    assert inst.contact[0].telecom[0].use == "work"
+    assert inst.contact[0].telecom[0].value == "(03) 5555 6473"
+    assert (
+        inst.extension[0].extension[0].url
+        == ExternalValidatorModel.model_validate({"valueUri": "species"}).valueUri
+    )
+    assert (
+        inst.extension[0].extension[0].valueCodeableConcept.coding[0].code == "canislf"
+    )
+    assert (
+        inst.extension[0].extension[0].valueCodeableConcept.coding[0].display == "Dog"
+    )
+    assert (
+        inst.extension[0].extension[0].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/animal-species"}
+        ).valueUri
+    )
+    assert (
+        inst.extension[0].extension[1].url
+        == ExternalValidatorModel.model_validate({"valueUri": "breed"}).valueUri
+    )
+    assert (
+        inst.extension[0].extension[1].valueCodeableConcept.coding[0].code == "58108001"
+    )
+    assert (
+        inst.extension[0].extension[1].valueCodeableConcept.coding[0].display
+        == "Golden retriever"
+    )
+    assert (
+        inst.extension[0].extension[1].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.extension[0].extension[1].valueCodeableConcept.coding[1].code == "gret"
+    assert (
+        inst.extension[0].extension[1].valueCodeableConcept.coding[1].display
+        == "Golden Retriever"
+    )
+    assert (
+        inst.extension[0].extension[1].valueCodeableConcept.coding[1].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/CodeSystem/animal-breed"}
+        ).valueUri
+    )
+    assert (
+        inst.extension[0].extension[2].url
+        == ExternalValidatorModel.model_validate({"valueUri": "genderStatus"}).valueUri
+    )
+    assert (
+        inst.extension[0].extension[2].valueCodeableConcept.coding[0].code == "neutered"
+    )
+    assert (
+        inst.extension[0].extension[2].valueCodeableConcept.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/animal-genderstatus"}
+        ).valueUri
+    )
+    assert (
+        inst.extension[0].url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/StructureDefinition/patient-animal"}
+        ).valueUri
+    )
+    assert inst.gender == "female"
+    assert inst.id == "animal"
+    assert inst.identifier[0].assigner.display == "Maroondah City Council"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2010-05-31"}
+        ).valueDateTime
+    )
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.maroondah.vic.gov.au/AnimalRegFees.aspx"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.text == "Dog Tag"
+    assert inst.identifier[0].value == "1234123"
+    assert inst.managingOrganization.display == "Pete's Vetinary Services"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.name[0].given[0] == "Kenzi"
+    assert inst.name[0].use == "usual"
+    assert inst.text.status == "generated"
+
+
+def test_patient_7(base_settings):
+    """No. 7 tests collection for Patient.
+    Test File: patient-example-animal.json
+    """
+    filename = base_settings["unittest_data_dir"] / "patient-example-animal.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_7(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_7(inst2)
+
+
+def impl_patient_8(inst):
     assert inst.active is True
     assert inst.gender == "other"
     assert inst.id == "pat2"
@@ -684,11 +691,166 @@ def impl_patient_10(inst):
     assert inst.text.status == "generated"
 
 
-def test_patient_10(base_settings):
-    """No. 10 tests collection for Patient.
+def test_patient_8(base_settings):
+    """No. 8 tests collection for Patient.
     Test File: patient-example-b.json
     """
     filename = base_settings["unittest_data_dir"] / "patient-example-b.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_8(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_8(inst2)
+
+
+def impl_patient_9(inst):
+    assert inst.active is True
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "1982-01-23"}).valueDate
+    )
+    assert (
+        inst.deceasedDateTime
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-02-14T13:42:00+10:00"}
+        ).valueDateTime
+    )
+    assert inst.gender == "male"
+    assert inst.id == "pat3"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:oid:0.1.2.3.4.5.6.7"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert (
+        inst.identifier[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "usual"
+    assert inst.identifier[0].value == "123457"
+    assert inst.managingOrganization.display == "ACME Healthcare, Inc"
+    assert inst.managingOrganization.reference == "Organization/1"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.meta.versionId == "1"
+    assert inst.name[0].family == "Notsowell"
+    assert inst.name[0].given[0] == "Simon"
+    assert inst.name[0].id == "n1"
+    assert inst.name[0].use == "official"
+    assert inst.name[1].given[0] == "Jock"
+    assert inst.name[1].id == "n2"
+    assert inst.name[1].use == "nickname"
+    assert inst.text.status == "generated"
+
+
+def test_patient_9(base_settings):
+    """No. 9 tests collection for Patient.
+    Test File: patient-example-c.json
+    """
+    filename = base_settings["unittest_data_dir"] / "patient-example-c.json"
+    inst = patient.Patient.model_validate_json(filename.read_bytes())
+    assert "Patient" == inst.get_resource_type()
+
+    impl_patient_9(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Patient" == data["resourceType"]
+
+    inst2 = patient.Patient(**data)
+    impl_patient_9(inst2)
+
+
+def impl_patient_10(inst):
+    assert inst.active is True
+    assert inst.address[0].city == "上海市"
+    assert inst.address[0].district == "黄埔区"
+    assert inst.address[0].line[0] == "马当路190号"
+    assert (
+        inst.address[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "1974-12-25"}
+        ).valueDateTime
+    )
+    assert inst.address[0].postalCode == "200000"
+    assert inst.address[0].type == "both"
+    assert inst.address[0].use == "home"
+    assert (
+        inst.birthDate
+        == ExternalValidatorModel.model_validate({"valueDate": "1974-12-25"}).valueDate
+    )
+    assert inst.deceasedBoolean is False
+    assert inst.gender == "male"
+    assert inst.id == "ch-example"
+    assert inst.identifier[0].assigner.display == "市卫生局"
+    assert (
+        inst.identifier[0].period.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2001-05-06"}
+        ).valueDateTime
+    )
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "urn:oid:1.2.36.146.595.217.0.1"}
+        ).valueUri
+    )
+    assert inst.identifier[0].type.coding[0].code == "MR"
+    assert (
+        inst.identifier[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v2-0203"}
+        ).valueUri
+    )
+    assert inst.identifier[0].use == "usual"
+    assert inst.identifier[0].value == "3112219680806371X"
+    assert inst.managingOrganization.display == "上海东方医院"
+    assert inst.managingOrganization.reference == "Organization/1"
+    assert (
+        inst.meta.lastUpdated
+        == ExternalValidatorModel.model_validate(
+            {"valueInstant": "2016-05-16T00:55:52Z"}
+        ).valueInstant
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.meta.versionId == "1"
+    assert inst.name[0].text == "张无忌"
+    assert inst.name[0].use == "official"
+    assert inst.telecom[0].use == "home"
+    assert inst.telecom[1].system == "phone"
+    assert inst.telecom[1].use == "work"
+    assert inst.telecom[1].value == "18337177888"
+    assert inst.text.status == "generated"
+
+
+def test_patient_10(base_settings):
+    """No. 10 tests collection for Patient.
+    Test File: patient-example-chinese.json
+    """
+    filename = base_settings["unittest_data_dir"] / "patient-example-chinese.json"
     inst = patient.Patient.model_validate_json(filename.read_bytes())
     assert "Patient" == inst.get_resource_type()
 

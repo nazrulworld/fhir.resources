@@ -1,3 +1,4 @@
+import decimal
 import hashlib
 import io
 import os
@@ -5,6 +6,7 @@ import pathlib
 import shutil
 import sys
 import tempfile
+import typing
 import zipfile
 from os.path import dirname
 
@@ -36,10 +38,10 @@ def download_and_store(url, path):
     try:
         sys.stdout.write("Attempting to download from {0}\n".format(url))
         ret = requests.get(url)
-    except requests.HTTPError as exc:  # pragma: no cover
+    except requests.HTTPError as exc:
         raise LookupError("Failed to download. Full error: {0!s}".format(exc))
     else:
-        if not ret.ok:  # pragma: no cover
+        if not ret.ok:
             raise Exception("Failed to download {0}".format(url))
         with io.open(path, "wb") as handle:
             for chunk in ret.iter_content():
@@ -49,7 +51,7 @@ def download_and_store(url, path):
             )
 
 
-def expand(self, local):  # pragma: no cover
+def expand(self, local):
     """Expand the ZIP file at the given path to the cache directory."""
     path = os.path.join(self.cache, local)
     assert os.path.exists(path)
@@ -61,7 +63,7 @@ def expand(self, local):  # pragma: no cover
 
 @pytest.fixture(scope="session")
 def base_settings():
-    if not os.path.exists(CACHE_PATH):  # pragma: no cover
+    if not os.path.exists(CACHE_PATH):
         os.makedirs(CACHE_PATH)
 
     settings = {}
@@ -94,6 +96,19 @@ def base_settings():
 
     os.environ.pop("FHIR_UNITTEST_DATADIR")
     shutil.rmtree(temp_data_dir)
+
+
+def bytes_validator(v: typing.Any) -> typing.Union[bytes]:
+    if isinstance(v, bytes):
+        return v
+    elif isinstance(v, bytearray):
+        return bytes(v)
+    elif isinstance(v, str):
+        return v.encode()
+    elif isinstance(v, (float, int, decimal.Decimal)):
+        return str(v).encode()
+    else:
+        raise ValueError
 
 
 class ExternalValidatorModel(BaseModel):

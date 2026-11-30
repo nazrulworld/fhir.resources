@@ -7,202 +7,10 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import contract
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_contract_1(inst):
-    assert inst.authority[0].display == "Michigan Health"
-    assert inst.authority[0].reference == "Organization/3"
-    assert inst.domain[0].display == "UK Pharmacies"
-    assert inst.domain[0].reference == "Location/ukp"
-    assert (
-        inst.friendly[0].contentAttachment.title
-        == "The terms of the consent in friendly consumer speak."
-    )
-    assert inst.id == "pcd-example-notOrg"
-    assert (
-        inst.issued
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2015-11-18"}
-        ).valueDateTime
-    )
-    assert (
-        inst.legal[0].contentAttachment.title
-        == "The terms of the consent in lawyer speak."
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.subType[0].coding[0].code == "Opt-In"
-    assert inst.subType[0].coding[0].display == "Default Authorization with exceptions."
-    assert (
-        inst.subType[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.infoway-inforoute.ca.org/Consent-subtype-codes"}
-        ).valueUri
-    )
-    assert inst.subject[0].display == "P. van de Heuvel"
-    assert inst.subject[0].reference == "Patient/f001"
-    assert inst.term[0].offer.text == (
-        "Withhold this order and any results or related objects from " "any provider."
-    )
-    assert inst.term[0].offer.topic.display == "Good Health Clinic"
-    assert inst.term[0].offer.topic.reference == "Organization/2.16.840.1.113883.19.5"
-    assert inst.term[0].type.coding[0].code == "withhold-from"
-    assert (
-        inst.term[0].type.coding[0].display
-        == "Withhold all data from specified actor entity."
-    )
-    assert (
-        inst.term[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/consent-term-type-codes"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-    assert inst.type.coding[0].code == "57016-8"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://loinc.org"}
-        ).valueUri
-    )
-
-
-def test_contract_1(base_settings):
-    """No. 1 tests collection for Contract.
-    Test File: pcd-example-notOrg.json
-    """
-    filename = base_settings["unittest_data_dir"] / "pcd-example-notOrg.json"
-    inst = contract.Contract.model_validate_json(filename.read_bytes())
-    assert "Contract" == inst.get_resource_type()
-
-    impl_contract_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Contract" == data["resourceType"]
-
-    inst2 = contract.Contract(**data)
-    impl_contract_1(inst2)
-
-
-def impl_contract_2(inst):
-    assert (
-        inst.applies.start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-01-01"}
-        ).valueDateTime
-    )
-    assert inst.id == "INS-101"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://xyz-insurance.com/forms"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "YCSCWLN(01-2017)"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.subject[0].reference == "Patient/1"
-    assert (
-        inst.term[0].asset[0].period[0].start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-06-01"}
-        ).valueDateTime
-    )
-    assert inst.term[0].asset[0].subtype[0].text == "sample"
-    assert inst.term[0].asset[0].type[0].coding[0].code == "RicardianContract"
-    assert (
-        inst.term[0].asset[0].type[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://something/something"}
-        ).valueUri
-    )
-    assert (
-        inst.term[0].asset[0].valuedItem[0].effectiveTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "1995"}
-        ).valueDateTime
-    )
-    assert (
-        inst.term[0].asset[0].valuedItem[0].entityCodeableConcept.text == "Ford Bobcat"
-    )
-    assert float(inst.term[0].asset[0].valuedItem[0].factor) == float(1.0)
-    assert (
-        inst.term[0].asset[0].valuedItem[0].identifier.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://somewhere.motor-vehicle.com/vin"}
-        ).valueUri
-    )
-    assert inst.term[0].asset[0].valuedItem[0].identifier.value == "XXSVT34-7665t952236"
-    assert inst.term[0].asset[0].valuedItem[0].net.currency == "CAD"
-    assert float(inst.term[0].asset[0].valuedItem[0].net.value) == float(200.0)
-    assert float(inst.term[0].asset[0].valuedItem[0].points) == float(1.0)
-    assert float(inst.term[0].asset[0].valuedItem[0].quantity.value) == float(1)
-    assert inst.term[0].asset[0].valuedItem[0].unitPrice.currency == "CAD"
-    assert float(inst.term[0].asset[0].valuedItem[0].unitPrice.value) == float(200.0)
-    assert inst.term[0].group[0].offer.text == "Eligible Providers"
-    assert inst.term[0].group[1].offer.text == "Responsibility for Payment"
-    assert inst.term[0].group[2].group[0].group[0].offer.text == "Emergency Room Copay"
-    assert (
-        inst.term[0].group[2].group[0].group[1].offer.text == "Professional Visit Copay"
-    )
-    assert inst.term[0].group[2].group[0].offer.text == "Copays"
-    assert inst.term[0].group[2].group[1].offer.text == "Calendar Year Deductible"
-    assert inst.term[0].group[2].group[2].offer.text == "Out-Of-Pocket Maximum"
-    assert inst.term[0].group[2].group[3].group[0].offer.text == "Ambulance Services"
-    assert inst.term[0].group[2].group[3].group[1].offer.text == "Dental Services"
-    assert inst.term[0].group[2].group[3].group[2].offer.text == "Diagnostic Services"
-    assert (
-        inst.term[0].group[2].group[3].group[3].offer.text == "Emergency Room Services"
-    )
-    assert (
-        inst.term[0].group[2].group[3].group[4].offer.text == "Hospital Inpatient Care"
-    )
-    assert inst.term[0].group[2].group[3].offer.text == "Medical Services"
-    assert inst.term[0].group[2].offer.text == "List of Benefits"
-    assert inst.text.status == "generated"
-    assert inst.type.coding[0].code == "healthinsurance"
-    assert inst.type.coding[0].display == "Health Insurance"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/contract-type"}
-        ).valueUri
-    )
-
-
-def test_contract_2(base_settings):
-    """No. 2 tests collection for Contract.
-    Test File: contract-example-ins-policy.json
-    """
-    filename = base_settings["unittest_data_dir"] / "contract-example-ins-policy.json"
-    inst = contract.Contract.model_validate_json(filename.read_bytes())
-    assert "Contract" == inst.get_resource_type()
-
-    impl_contract_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Contract" == data["resourceType"]
-
-    inst2 = contract.Contract(**data)
-    impl_contract_2(inst2)
-
-
-def impl_contract_3(inst):
     assert (
         inst.applies.start
         == ExternalValidatorModel.model_validate(
@@ -373,11 +181,215 @@ def impl_contract_3(inst):
     assert inst.type.text == "Opt-in consent directive"
 
 
-def test_contract_3(base_settings):
-    """No. 3 tests collection for Contract.
+def test_contract_1(base_settings):
+    """No. 1 tests collection for Contract.
     Test File: contract-example-42cfr-part2.json
     """
     filename = base_settings["unittest_data_dir"] / "contract-example-42cfr-part2.json"
+    inst = contract.Contract.model_validate_json(filename.read_bytes())
+    assert "Contract" == inst.get_resource_type()
+
+    impl_contract_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Contract" == data["resourceType"]
+
+    inst2 = contract.Contract(**data)
+    impl_contract_1(inst2)
+
+
+def impl_contract_2(inst):
+    assert (
+        inst.applies.start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2017-01-01"}
+        ).valueDateTime
+    )
+    assert inst.id == "INS-101"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://xyz-insurance.com/forms"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "YCSCWLN(01-2017)"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.subject[0].reference == "Patient/1"
+    assert (
+        inst.term[0].asset[0].period[0].start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2017-06-01"}
+        ).valueDateTime
+    )
+    assert inst.term[0].asset[0].subtype[0].text == "sample"
+    assert inst.term[0].asset[0].type[0].coding[0].code == "RicardianContract"
+    assert (
+        inst.term[0].asset[0].type[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://something/something"}
+        ).valueUri
+    )
+    assert (
+        inst.term[0].asset[0].valuedItem[0].effectiveTime
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "1995"}
+        ).valueDateTime
+    )
+    assert (
+        inst.term[0].asset[0].valuedItem[0].entityCodeableConcept.text == "Ford Bobcat"
+    )
+    assert float(inst.term[0].asset[0].valuedItem[0].factor) == float(1.0)
+    assert (
+        inst.term[0].asset[0].valuedItem[0].identifier.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://somewhere.motor-vehicle.com/vin"}
+        ).valueUri
+    )
+    assert inst.term[0].asset[0].valuedItem[0].identifier.value == "XXSVT34-7665t952236"
+    assert inst.term[0].asset[0].valuedItem[0].net.currency == "CAD"
+    assert float(inst.term[0].asset[0].valuedItem[0].net.value) == float(200.0)
+    assert float(inst.term[0].asset[0].valuedItem[0].points) == float(1.0)
+    assert float(inst.term[0].asset[0].valuedItem[0].quantity.value) == float(1)
+    assert inst.term[0].asset[0].valuedItem[0].unitPrice.currency == "CAD"
+    assert float(inst.term[0].asset[0].valuedItem[0].unitPrice.value) == float(200.0)
+    assert inst.term[0].group[0].offer.text == "Eligible Providers"
+    assert inst.term[0].group[1].offer.text == "Responsibility for Payment"
+    assert inst.term[0].group[2].group[0].group[0].offer.text == "Emergency Room Copay"
+    assert (
+        inst.term[0].group[2].group[0].group[1].offer.text == "Professional Visit Copay"
+    )
+    assert inst.term[0].group[2].group[0].offer.text == "Copays"
+    assert inst.term[0].group[2].group[1].offer.text == "Calendar Year Deductible"
+    assert inst.term[0].group[2].group[2].offer.text == "Out-Of-Pocket Maximum"
+    assert inst.term[0].group[2].group[3].group[0].offer.text == "Ambulance Services"
+    assert inst.term[0].group[2].group[3].group[1].offer.text == "Dental Services"
+    assert inst.term[0].group[2].group[3].group[2].offer.text == "Diagnostic Services"
+    assert (
+        inst.term[0].group[2].group[3].group[3].offer.text == "Emergency Room Services"
+    )
+    assert (
+        inst.term[0].group[2].group[3].group[4].offer.text == "Hospital Inpatient Care"
+    )
+    assert inst.term[0].group[2].group[3].offer.text == "Medical Services"
+    assert inst.term[0].group[2].offer.text == "List of Benefits"
+    assert inst.text.status == "generated"
+    assert inst.type.coding[0].code == "healthinsurance"
+    assert inst.type.coding[0].display == "Health Insurance"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/contract-type"}
+        ).valueUri
+    )
+
+
+def test_contract_2(base_settings):
+    """No. 2 tests collection for Contract.
+    Test File: contract-example-ins-policy.json
+    """
+    filename = base_settings["unittest_data_dir"] / "contract-example-ins-policy.json"
+    inst = contract.Contract.model_validate_json(filename.read_bytes())
+    assert "Contract" == inst.get_resource_type()
+
+    impl_contract_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Contract" == data["resourceType"]
+
+    inst2 = contract.Contract(**data)
+    impl_contract_2(inst2)
+
+
+def impl_contract_3(inst):
+    assert inst.id == "C-123"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://happyvalley.com/contract"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "12347"
+    assert inst.legallyBindingAttachment.contentType == "application/pdf"
+    assert (
+        inst.legallyBindingAttachment.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "http://www.aws3.com/storage/doc.pdf"}
+        ).valueUrl
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.rule[0].contentAttachment.contentType == "application/txt"
+    assert (
+        inst.rule[0].contentAttachment.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUrl": "http://www.rfc-editor.org/bcp/bcp13.txt"}
+        ).valueUrl
+    )
+    assert (
+        inst.term[0].asset[0].period[0].start
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2017-06-01"}
+        ).valueDateTime
+    )
+    assert inst.term[0].asset[0].subtype[0].text == "sample"
+    assert inst.term[0].asset[0].type[0].coding[0].code == "RicardianContract"
+    assert (
+        inst.term[0].asset[0].type[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://something/something"}
+        ).valueUri
+    )
+    assert (
+        inst.term[0].asset[0].valuedItem[0].effectiveTime
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "1995"}
+        ).valueDateTime
+    )
+    assert (
+        inst.term[0].asset[0].valuedItem[0].entityCodeableConcept.text == "Ford Bobcat"
+    )
+    assert float(inst.term[0].asset[0].valuedItem[0].factor) == float(1.0)
+    assert (
+        inst.term[0].asset[0].valuedItem[0].identifier.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://somewhere.motor-vehicle.com/vin"}
+        ).valueUri
+    )
+    assert inst.term[0].asset[0].valuedItem[0].identifier.value == "XXSVT34-7665t952236"
+    assert inst.term[0].asset[0].valuedItem[0].net.currency == "CAD"
+    assert float(inst.term[0].asset[0].valuedItem[0].net.value) == float(200.0)
+    assert float(inst.term[0].asset[0].valuedItem[0].points) == float(1.0)
+    assert float(inst.term[0].asset[0].valuedItem[0].quantity.value) == float(1)
+    assert inst.term[0].asset[0].valuedItem[0].unitPrice.currency == "CAD"
+    assert float(inst.term[0].asset[0].valuedItem[0].unitPrice.value) == float(200.0)
+    assert inst.term[0].offer.text == "Can't refuse"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
+        " rendering of the contract</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_contract_3(base_settings):
+    """No. 3 tests collection for Contract.
+    Test File: contract-example.json
+    """
+    filename = base_settings["unittest_data_dir"] / "contract-example.json"
     inst = contract.Contract.model_validate_json(filename.read_bytes())
     assert "Contract" == inst.get_resource_type()
 
@@ -392,6 +404,88 @@ def test_contract_3(base_settings):
 
 
 def impl_contract_4(inst):
+    assert inst.authority[0].display == "Michigan Health"
+    assert inst.authority[0].reference == "Organization/3"
+    assert inst.domain[0].display == "UK Pharmacies"
+    assert inst.domain[0].reference == "Location/ukp"
+    assert (
+        inst.friendly[0].contentAttachment.title
+        == "The terms of the consent in friendly consumer speak."
+    )
+    assert inst.id == "pcd-example-notAuthor"
+    assert (
+        inst.issued
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-11-18"}
+        ).valueDateTime
+    )
+    assert (
+        inst.legal[0].contentAttachment.title
+        == "The terms of the consent in lawyer speak."
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.subType[0].coding[0].code == "Opt-In"
+    assert inst.subType[0].coding[0].display == "Default Authorization with exceptions."
+    assert (
+        inst.subType[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.infoway-inforoute.ca.org/Consent-subtype-codes"}
+        ).valueUri
+    )
+    assert inst.subject[0].display == "P. van de Heuvel"
+    assert inst.subject[0].reference == "Patient/f001"
+    assert (
+        inst.term[0].offer.text == "Withhold all data authored by Good Health provider."
+    )
+    assert inst.term[0].offer.topic.display == "Good Health Clinic"
+    assert inst.term[0].offer.topic.reference == "Organization/2.16.840.1.113883.19.5"
+    assert inst.term[0].type.coding[0].code == "withhold-authored-by"
+    assert (
+        inst.term[0].type.coding[0].display
+        == "Withhold all data authored by specified actor entity."
+    )
+    assert (
+        inst.term[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/consent-term-type-codes"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+    assert inst.type.coding[0].code == "57016-8"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://loinc.org"}
+        ).valueUri
+    )
+
+
+def test_contract_4(base_settings):
+    """No. 4 tests collection for Contract.
+    Test File: pcd-example-notAuthor.json
+    """
+    filename = base_settings["unittest_data_dir"] / "pcd-example-notAuthor.json"
+    inst = contract.Contract.model_validate_json(filename.read_bytes())
+    assert "Contract" == inst.get_resource_type()
+
+    impl_contract_4(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Contract" == data["resourceType"]
+
+    inst2 = contract.Contract(**data)
+    impl_contract_4(inst2)
+
+
+def impl_contract_5(inst):
     assert inst.authority[0].display == "Michigan Health"
     assert inst.authority[0].reference == "Organization/3"
     assert inst.domain[0].display == "UK Pharmacies"
@@ -472,25 +566,107 @@ def impl_contract_4(inst):
     )
 
 
-def test_contract_4(base_settings):
-    """No. 4 tests collection for Contract.
+def test_contract_5(base_settings):
+    """No. 5 tests collection for Contract.
     Test File: pcd-example-notLabs.json
     """
     filename = base_settings["unittest_data_dir"] / "pcd-example-notLabs.json"
     inst = contract.Contract.model_validate_json(filename.read_bytes())
     assert "Contract" == inst.get_resource_type()
 
-    impl_contract_4(inst)
+    impl_contract_5(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "Contract" == data["resourceType"]
 
     inst2 = contract.Contract(**data)
-    impl_contract_4(inst2)
+    impl_contract_5(inst2)
 
 
-def impl_contract_5(inst):
+def impl_contract_6(inst):
+    assert inst.authority[0].display == "Michigan Health"
+    assert inst.authority[0].reference == "Organization/3"
+    assert inst.domain[0].display == "UK Pharmacies"
+    assert inst.domain[0].reference == "Location/ukp"
+    assert (
+        inst.friendly[0].contentAttachment.title
+        == "The terms of the consent in friendly consumer speak."
+    )
+    assert inst.id == "pcd-example-notOrg"
+    assert (
+        inst.issued
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2015-11-18"}
+        ).valueDateTime
+    )
+    assert (
+        inst.legal[0].contentAttachment.title
+        == "The terms of the consent in lawyer speak."
+    )
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.subType[0].coding[0].code == "Opt-In"
+    assert inst.subType[0].coding[0].display == "Default Authorization with exceptions."
+    assert (
+        inst.subType[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.infoway-inforoute.ca.org/Consent-subtype-codes"}
+        ).valueUri
+    )
+    assert inst.subject[0].display == "P. van de Heuvel"
+    assert inst.subject[0].reference == "Patient/f001"
+    assert inst.term[0].offer.text == (
+        "Withhold this order and any results or related objects from " "any provider."
+    )
+    assert inst.term[0].offer.topic.display == "Good Health Clinic"
+    assert inst.term[0].offer.topic.reference == "Organization/2.16.840.1.113883.19.5"
+    assert inst.term[0].type.coding[0].code == "withhold-from"
+    assert (
+        inst.term[0].type.coding[0].display
+        == "Withhold all data from specified actor entity."
+    )
+    assert (
+        inst.term[0].type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://example.org/fhir/consent-term-type-codes"}
+        ).valueUri
+    )
+    assert inst.text.status == "generated"
+    assert inst.type.coding[0].code == "57016-8"
+    assert (
+        inst.type.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://loinc.org"}
+        ).valueUri
+    )
+
+
+def test_contract_6(base_settings):
+    """No. 6 tests collection for Contract.
+    Test File: pcd-example-notOrg.json
+    """
+    filename = base_settings["unittest_data_dir"] / "pcd-example-notOrg.json"
+    inst = contract.Contract.model_validate_json(filename.read_bytes())
+    assert "Contract" == inst.get_resource_type()
+
+    impl_contract_6(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "Contract" == data["resourceType"]
+
+    inst2 = contract.Contract(**data)
+    impl_contract_6(inst2)
+
+
+def impl_contract_7(inst):
     assert inst.authority[0].display == "Michigan Health"
     assert inst.authority[0].reference == "Organization/3"
     assert inst.domain[0].display == "UK Pharmacies"
@@ -579,187 +755,11 @@ def impl_contract_5(inst):
     )
 
 
-def test_contract_5(base_settings):
-    """No. 5 tests collection for Contract.
+def test_contract_7(base_settings):
+    """No. 7 tests collection for Contract.
     Test File: pcd-example-notThem.json
     """
     filename = base_settings["unittest_data_dir"] / "pcd-example-notThem.json"
-    inst = contract.Contract.model_validate_json(filename.read_bytes())
-    assert "Contract" == inst.get_resource_type()
-
-    impl_contract_5(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Contract" == data["resourceType"]
-
-    inst2 = contract.Contract(**data)
-    impl_contract_5(inst2)
-
-
-def impl_contract_6(inst):
-    assert inst.authority[0].display == "Michigan Health"
-    assert inst.authority[0].reference == "Organization/3"
-    assert inst.domain[0].display == "UK Pharmacies"
-    assert inst.domain[0].reference == "Location/ukp"
-    assert (
-        inst.friendly[0].contentAttachment.title
-        == "The terms of the consent in friendly consumer speak."
-    )
-    assert inst.id == "pcd-example-notAuthor"
-    assert (
-        inst.issued
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2015-11-18"}
-        ).valueDateTime
-    )
-    assert (
-        inst.legal[0].contentAttachment.title
-        == "The terms of the consent in lawyer speak."
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.subType[0].coding[0].code == "Opt-In"
-    assert inst.subType[0].coding[0].display == "Default Authorization with exceptions."
-    assert (
-        inst.subType[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.infoway-inforoute.ca.org/Consent-subtype-codes"}
-        ).valueUri
-    )
-    assert inst.subject[0].display == "P. van de Heuvel"
-    assert inst.subject[0].reference == "Patient/f001"
-    assert (
-        inst.term[0].offer.text == "Withhold all data authored by Good Health provider."
-    )
-    assert inst.term[0].offer.topic.display == "Good Health Clinic"
-    assert inst.term[0].offer.topic.reference == "Organization/2.16.840.1.113883.19.5"
-    assert inst.term[0].type.coding[0].code == "withhold-authored-by"
-    assert (
-        inst.term[0].type.coding[0].display
-        == "Withhold all data authored by specified actor entity."
-    )
-    assert (
-        inst.term[0].type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://example.org/fhir/consent-term-type-codes"}
-        ).valueUri
-    )
-    assert inst.text.status == "generated"
-    assert inst.type.coding[0].code == "57016-8"
-    assert (
-        inst.type.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://loinc.org"}
-        ).valueUri
-    )
-
-
-def test_contract_6(base_settings):
-    """No. 6 tests collection for Contract.
-    Test File: pcd-example-notAuthor.json
-    """
-    filename = base_settings["unittest_data_dir"] / "pcd-example-notAuthor.json"
-    inst = contract.Contract.model_validate_json(filename.read_bytes())
-    assert "Contract" == inst.get_resource_type()
-
-    impl_contract_6(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "Contract" == data["resourceType"]
-
-    inst2 = contract.Contract(**data)
-    impl_contract_6(inst2)
-
-
-def impl_contract_7(inst):
-    assert inst.id == "C-123"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://happyvalley.com/contract"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "12347"
-    assert inst.legallyBindingAttachment.contentType == "application/pdf"
-    assert (
-        inst.legallyBindingAttachment.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.aws3.com/storage/doc.pdf"}
-        ).valueUrl
-    )
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.rule[0].contentAttachment.contentType == "application/txt"
-    assert (
-        inst.rule[0].contentAttachment.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUrl": "http://www.rfc-editor.org/bcp/bcp13.txt"}
-        ).valueUrl
-    )
-    assert (
-        inst.term[0].asset[0].period[0].start
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2017-06-01"}
-        ).valueDateTime
-    )
-    assert inst.term[0].asset[0].subtype[0].text == "sample"
-    assert inst.term[0].asset[0].type[0].coding[0].code == "RicardianContract"
-    assert (
-        inst.term[0].asset[0].type[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://something/something"}
-        ).valueUri
-    )
-    assert (
-        inst.term[0].asset[0].valuedItem[0].effectiveTime
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "1995"}
-        ).valueDateTime
-    )
-    assert (
-        inst.term[0].asset[0].valuedItem[0].entityCodeableConcept.text == "Ford Bobcat"
-    )
-    assert float(inst.term[0].asset[0].valuedItem[0].factor) == float(1.0)
-    assert (
-        inst.term[0].asset[0].valuedItem[0].identifier.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://somewhere.motor-vehicle.com/vin"}
-        ).valueUri
-    )
-    assert inst.term[0].asset[0].valuedItem[0].identifier.value == "XXSVT34-7665t952236"
-    assert inst.term[0].asset[0].valuedItem[0].net.currency == "CAD"
-    assert float(inst.term[0].asset[0].valuedItem[0].net.value) == float(200.0)
-    assert float(inst.term[0].asset[0].valuedItem[0].points) == float(1.0)
-    assert float(inst.term[0].asset[0].valuedItem[0].quantity.value) == float(1)
-    assert inst.term[0].asset[0].valuedItem[0].unitPrice.currency == "CAD"
-    assert float(inst.term[0].asset[0].valuedItem[0].unitPrice.value) == float(200.0)
-    assert inst.term[0].offer.text == "Can't refuse"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
-        " rendering of the contract</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_contract_7(base_settings):
-    """No. 7 tests collection for Contract.
-    Test File: contract-example.json
-    """
-    filename = base_settings["unittest_data_dir"] / "contract-example.json"
     inst = contract.Contract.model_validate_json(filename.read_bytes())
     assert "Contract" == inst.get_resource_type()
 

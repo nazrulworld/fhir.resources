@@ -1,90 +1,46 @@
-image:
-    - Visual Studio 2022
+image: Visual Studio 2022
 
-matrix:
-  allow_failures:
-    - PYTHON: "C:\\Python312-x64"
+build: off   # pure-Python package, nothing to compile
 
 environment:
   matrix:
     - PYTHON: "C:\\Python38-x64"
-      PYTHON_VERSION: "3.8.x" # currently 3.8.6
-      PYTHON_ARCH: "64"
-
     - PYTHON: "C:\\Python39-x64"
-      PYTHON_VERSION: "3.9.x" # currently 3.9.0
-      PYTHON_ARCH: "64"
-
     - PYTHON: "C:\\Python310-x64"
-      PYTHON_VERSION: "3.10.x" # currently 3.10.13
-      PYTHON_ARCH: "64"
-
     - PYTHON: "C:\\Python311-x64"
-      PYTHON_VERSION: "3.11.x" # currently 3.11.9
-      PYTHON_ARCH: "64"
-
     - PYTHON: "C:\\Python312-x64"
-      PYTHON_VERSION: "3.12.x" # currently 3.12.3
-      PYTHON_ARCH: "64"
+      BUILD_WHEEL: "true"
+    - PYTHON: "C:\\Python313-x64"
+    - PYTHON: "C:\\Python314-x64"
+
+matrix:
+  fast_finish: true
+  allow_failures:
+    - PYTHON: "C:\\Python314-x64"
+
+cache:
+  - '%LOCALAPPDATA%\pip\Cache'
 
 install:
-  # If there is a newer build queued for the same PR, cancel this one.
-  # The AppVeyor 'rollout builds' option is supposed to serve the same
-  # purpose but it is problematic because it tends to cancel builds pushed
-  # directly to master instead of just PR builds (or the converse).
-  # credits: JuliaLang developers.
+  # Fail early if a newer build is queued for the same PR (credits: JuliaLang).
   - ps: if ($env:APPVEYOR_PULL_REQUEST_NUMBER -and $env:APPVEYOR_BUILD_NUMBER -ne ((Invoke-RestMethod `
         https://ci.appveyor.com/api/projects/$env:APPVEYOR_ACCOUNT_NAME/$env:APPVEYOR_PROJECT_SLUG/history?recordsNumber=50).builds | `
         Where-Object pullRequestId -eq $env:APPVEYOR_PULL_REQUEST_NUMBER)[0].buildNumber) { `
           throw "There are newer queued builds for this pull request, failing early." }
-  - ECHO "Filesystem root:"
-  - ps: "ls \"C:/\""
-
-  - ECHO "Installed SDKs:"
-  - ps: "ls \"C:/Program Files/Microsoft SDKs/Azure\""
-
-  # Prepend newly installed Python to the PATH of this build (this cannot be
-  # done from inside the powershell script as it would require to restart
-  # the parent CMD process).
   - "SET PATH=%PYTHON%;%PYTHON%\\Scripts;%PATH%"
-
-  # Check that we have the expected version and architecture for Python
   - "python --version"
-  - "python -c \"import struct; print(struct.calcsize('P') * 8)\""
-
-  # Upgrade to the latest version of pip to avoid it displaying warnings
-  # about it being out of date.
-  - "python -m pip install --upgrade pip wheel"
-
-  # Install the build dependencies of the project. If some dependencies contain
-  # compiled extensions and are not provided as pre-built wheel packages,
-  # pip will build them from source using the MSVC compiler matching the
-  # target Python version and architecture
-  - "pip install -e .[test]"
-  - "pip install codecov"
-
-build_script:
-  # Build the compiled extension
-  - "python setup.py build"
+  # Image-bundled setuptools is too old for Python 3.12+ (pkgutil.ImpImporter removed).
+  - "python -m pip install --upgrade pip setuptools wheel build"
+  - "python -m pip install -e .[test]"
 
 test_script:
-  # Run the project tests and store results in .xml log
-  - "pytest fhir/resources/STU3/tests"
-  - "pytest fhir/resources/R4B/tests"
-  - "pytest fhir/resources/tests"
+  - "python -m pytest tests"
+  - "python -m pytest fhir/resources/STU3/tests"
+  - "python -m pytest fhir/resources/R4B/tests"
+  - "python -m pytest fhir/resources/tests"
 
 after_test:
-  # If tests are successful, create binary packages for the project.
-  - "python setup.py bdist_wheel"
-  - ps: "ls dist"
+  - ps: if ($env:BUILD_WHEEL -eq "true") { python -m build --wheel; ls dist }
 
 artifacts:
-  # Archive the generated packages in the ci.appveyor.com build report.
-  - path: dist\*
-
-#on_success:
-#  - TODO: upload the content of dist/*.whl to a public wheelhouse
-#
-
-# on_finish:
-  # Upload test results to AppVeyor
+  - path: dist\*.whl

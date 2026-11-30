@@ -11,82 +11,6 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_capabilitystatement_1(inst):
-    assert inst.acceptUnknown == "no"
-    assert inst.contact[0].telecom[0].system == "url"
-    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
-    assert (
-        inst.date
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2019-10-24T11:53:00+11:00"}
-        ).valueDateTime
-    )
-    assert inst.experimental is True
-    assert inst.fhirVersion == "3.0.2"
-    assert inst.format[0] == "xml"
-    assert inst.format[1] == "json"
-    assert inst.id == "base2"
-    assert inst.kind == "capability"
-    assert inst.name == "Base FHIR Capability Statement (Empty)"
-    assert inst.publisher == "FHIR Project Team"
-    assert inst.rest[0].documentation == "An empty Capability Statement"
-    assert inst.rest[0].mode == "server"
-    assert inst.rest[0].resource[0].interaction[0].code == "read"
-    assert (
-        inst.rest[0].resource[0].interaction[0].documentation
-        == "Read CapabilityStatement Resource"
-    )
-    assert inst.rest[0].resource[0].type == "CapabilityStatement"
-    assert inst.rest[0].security.cors is True
-    assert inst.rest[0].security.description == (
-        "This is the Capability Statement to declare that the server "
-        "supports SMART-on-FHIR. See the SMART-on-FHIR docs for the "
-        "extension that would go with such a server"
-    )
-    assert inst.rest[0].security.service[0].coding[0].code == "SMART-on-FHIR"
-    assert inst.rest[0].security.service[0].coding[0].display == "SMART-on-FHIR"
-    assert (
-        inst.rest[0].security.service[0].coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/restful-security-service"}
-        ).valueUri
-    )
-    assert inst.rest[0].security.service[0].text == "See http://docs.smarthealthit.org/"
-    assert inst.software.name == "Insert your softwware name here..."
-    assert inst.status == "draft"
-    assert inst.text.status == "generated"
-    assert (
-        inst.url
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/CapabilityStatement/base2"}
-        ).valueUri
-    )
-    assert inst.version == "3.0.2-11200"
-
-
-def test_capabilitystatement_1(base_settings):
-    """No. 1 tests collection for CapabilityStatement.
-    Test File: capabilitystatement-capabilitystatement-base2(base2).json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "capabilitystatement-capabilitystatement-base2(base2).json"
-    )
-    inst = capabilitystatement.CapabilityStatement.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "CapabilityStatement" == inst.get_resource_type()
-
-    impl_capabilitystatement_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CapabilityStatement" == data["resourceType"]
-
-    inst2 = capabilitystatement.CapabilityStatement(**data)
-    impl_capabilitystatement_1(inst2)
-
-
-def impl_capabilitystatement_2(inst):
     assert inst.acceptUnknown == "both"
     assert inst.contact[0].telecom[0].system == "url"
     assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
@@ -1689,13 +1613,89 @@ def impl_capabilitystatement_2(inst):
     assert inst.version == "3.0.2-11200"
 
 
-def test_capabilitystatement_2(base_settings):
-    """No. 2 tests collection for CapabilityStatement.
+def test_capabilitystatement_1(base_settings):
+    """No. 1 tests collection for CapabilityStatement.
     Test File: capabilitystatement-capabilitystatement-base(base).json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "capabilitystatement-capabilitystatement-base(base).json"
+    )
+    inst = capabilitystatement.CapabilityStatement.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "CapabilityStatement" == inst.get_resource_type()
+
+    impl_capabilitystatement_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CapabilityStatement" == data["resourceType"]
+
+    inst2 = capabilitystatement.CapabilityStatement(**data)
+    impl_capabilitystatement_1(inst2)
+
+
+def impl_capabilitystatement_2(inst):
+    assert inst.acceptUnknown == "no"
+    assert inst.contact[0].telecom[0].system == "url"
+    assert inst.contact[0].telecom[0].value == "http://hl7.org/fhir"
+    assert (
+        inst.date
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2019-10-24T11:53:00+11:00"}
+        ).valueDateTime
+    )
+    assert inst.experimental is True
+    assert inst.fhirVersion == "3.0.2"
+    assert inst.format[0] == "xml"
+    assert inst.format[1] == "json"
+    assert inst.id == "base2"
+    assert inst.kind == "capability"
+    assert inst.name == "Base FHIR Capability Statement (Empty)"
+    assert inst.publisher == "FHIR Project Team"
+    assert inst.rest[0].documentation == "An empty Capability Statement"
+    assert inst.rest[0].mode == "server"
+    assert inst.rest[0].resource[0].interaction[0].code == "read"
+    assert (
+        inst.rest[0].resource[0].interaction[0].documentation
+        == "Read CapabilityStatement Resource"
+    )
+    assert inst.rest[0].resource[0].type == "CapabilityStatement"
+    assert inst.rest[0].security.cors is True
+    assert inst.rest[0].security.description == (
+        "This is the Capability Statement to declare that the server "
+        "supports SMART-on-FHIR. See the SMART-on-FHIR docs for the "
+        "extension that would go with such a server"
+    )
+    assert inst.rest[0].security.service[0].coding[0].code == "SMART-on-FHIR"
+    assert inst.rest[0].security.service[0].coding[0].display == "SMART-on-FHIR"
+    assert (
+        inst.rest[0].security.service[0].coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/restful-security-service"}
+        ).valueUri
+    )
+    assert inst.rest[0].security.service[0].text == "See http://docs.smarthealthit.org/"
+    assert inst.software.name == "Insert your softwware name here..."
+    assert inst.status == "draft"
+    assert inst.text.status == "generated"
+    assert (
+        inst.url
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/CapabilityStatement/base2"}
+        ).valueUri
+    )
+    assert inst.version == "3.0.2-11200"
+
+
+def test_capabilitystatement_2(base_settings):
+    """No. 2 tests collection for CapabilityStatement.
+    Test File: capabilitystatement-capabilitystatement-base2(base2).json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "capabilitystatement-capabilitystatement-base2(base2).json"
     )
     inst = capabilitystatement.CapabilityStatement.model_validate_json(
         filename.read_bytes()

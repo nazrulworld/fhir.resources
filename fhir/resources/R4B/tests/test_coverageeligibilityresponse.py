@@ -7,159 +7,10 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import coverageeligibilityresponse
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_coverageeligibilityresponse_1(inst):
-    assert (
-        inst.created
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2014-08-16"}
-        ).valueDateTime
-    )
-    assert inst.disposition == "Policy is currently in-force."
-    assert inst.id == "E2500"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.BenefitsInc.com/fhir/coverageeligibilityresponse"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "881234"
-    assert inst.insurance[0].coverage.reference == "Coverage/9876B1"
-    assert inst.insurance[0].inforce is True
-    assert inst.insurer.reference == "Organization/2"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.outcome == "complete"
-    assert inst.patient.reference == "Patient/pat1"
-    assert inst.purpose[0] == "validation"
-    assert inst.request.reference == (
-        "http://www.BenefitsInc.com/fhir/coverageeligibilityrequest/2" "25476332402"
-    )
-    assert inst.status == "active"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
-        " rendering of the CoverageEligibilityResponse.</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_coverageeligibilityresponse_1(base_settings):
-    """No. 1 tests collection for CoverageEligibilityResponse.
-    Test File: coverageeligibilityresponse-example.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"] / "coverageeligibilityresponse-example.json"
-    )
-    inst = coverageeligibilityresponse.CoverageEligibilityResponse.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "CoverageEligibilityResponse" == inst.get_resource_type()
-
-    impl_coverageeligibilityresponse_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CoverageEligibilityResponse" == data["resourceType"]
-
-    inst2 = coverageeligibilityresponse.CoverageEligibilityResponse(**data)
-    impl_coverageeligibilityresponse_1(inst2)
-
-
-def impl_coverageeligibilityresponse_2(inst):
-    assert (
-        inst.created
-        == ExternalValidatorModel.model_validate(
-            {"valueDateTime": "2014-09-16"}
-        ).valueDateTime
-    )
-    assert inst.disposition == (
-        "Eligibiliy request could not be processed, please address "
-        "errors before submitting."
-    )
-    assert inst.error[0].code.coding[0].code == "a001"
-    assert (
-        inst.error[0].code.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/adjudication-error"}
-        ).valueUri
-    )
-    assert inst.form.coding[0].code == "ELRSP/2017/01"
-    assert (
-        inst.form.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://national.org/form"}
-        ).valueUri
-    )
-    assert inst.id == "E2503"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://www.BenefitsInc.com/fhir/coverageeligibilityresponse"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "8812343"
-    assert inst.insurer.reference == "Organization/2"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.outcome == "error"
-    assert inst.patient.reference == "Patient/f201"
-    assert inst.purpose[0] == "validation"
-    assert inst.request.reference == (
-        "http://www.BenefitsInc.com/fhir/coverageeligibilityresponse/" "225476332406"
-    )
-    assert (
-        inst.requestor.identifier.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://national.org/clinic"}
-        ).valueUri
-    )
-    assert inst.requestor.identifier.value == "OR1234"
-    assert inst.status == "active"
-    assert inst.text.div == (
-        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
-        " rendering of the CoverageEligibilityResponse.</div>"
-    )
-    assert inst.text.status == "generated"
-
-
-def test_coverageeligibilityresponse_2(base_settings):
-    """No. 2 tests collection for CoverageEligibilityResponse.
-    Test File: coverageeligibilityresponse-example-error.json
-    """
-    filename = (
-        base_settings["unittest_data_dir"]
-        / "coverageeligibilityresponse-example-error.json"
-    )
-    inst = coverageeligibilityresponse.CoverageEligibilityResponse.model_validate_json(
-        filename.read_bytes()
-    )
-    assert "CoverageEligibilityResponse" == inst.get_resource_type()
-
-    impl_coverageeligibilityresponse_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "CoverageEligibilityResponse" == data["resourceType"]
-
-    inst2 = coverageeligibilityresponse.CoverageEligibilityResponse(**data)
-    impl_coverageeligibilityresponse_2(inst2)
-
-
-def impl_coverageeligibilityresponse_3(inst):
     assert inst.contained[0].id == "coverage-1"
     assert (
         inst.created
@@ -339,8 +190,8 @@ def impl_coverageeligibilityresponse_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_coverageeligibilityresponse_3(base_settings):
-    """No. 3 tests collection for CoverageEligibilityResponse.
+def test_coverageeligibilityresponse_1(base_settings):
+    """No. 1 tests collection for CoverageEligibilityResponse.
     Test File: coverageeligibilityresponse-example-benefits-2.json
     """
     filename = (
@@ -352,17 +203,17 @@ def test_coverageeligibilityresponse_3(base_settings):
     )
     assert "CoverageEligibilityResponse" == inst.get_resource_type()
 
-    impl_coverageeligibilityresponse_3(inst)
+    impl_coverageeligibilityresponse_1(inst)
 
     # testing reverse by generating data from itself and create again.
     data = inst.model_dump()
     assert "CoverageEligibilityResponse" == data["resourceType"]
 
     inst2 = coverageeligibilityresponse.CoverageEligibilityResponse(**data)
-    impl_coverageeligibilityresponse_3(inst2)
+    impl_coverageeligibilityresponse_1(inst2)
 
 
-def impl_coverageeligibilityresponse_4(inst):
+def impl_coverageeligibilityresponse_2(inst):
     assert (
         inst.created
         == ExternalValidatorModel.model_validate(
@@ -585,13 +436,162 @@ def impl_coverageeligibilityresponse_4(inst):
     assert inst.text.status == "generated"
 
 
-def test_coverageeligibilityresponse_4(base_settings):
-    """No. 4 tests collection for CoverageEligibilityResponse.
+def test_coverageeligibilityresponse_2(base_settings):
+    """No. 2 tests collection for CoverageEligibilityResponse.
     Test File: coverageeligibilityresponse-example-benefits.json
     """
     filename = (
         base_settings["unittest_data_dir"]
         / "coverageeligibilityresponse-example-benefits.json"
+    )
+    inst = coverageeligibilityresponse.CoverageEligibilityResponse.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "CoverageEligibilityResponse" == inst.get_resource_type()
+
+    impl_coverageeligibilityresponse_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CoverageEligibilityResponse" == data["resourceType"]
+
+    inst2 = coverageeligibilityresponse.CoverageEligibilityResponse(**data)
+    impl_coverageeligibilityresponse_2(inst2)
+
+
+def impl_coverageeligibilityresponse_3(inst):
+    assert (
+        inst.created
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2014-09-16"}
+        ).valueDateTime
+    )
+    assert inst.disposition == (
+        "Eligibiliy request could not be processed, please address "
+        "errors before submitting."
+    )
+    assert inst.error[0].code.coding[0].code == "a001"
+    assert (
+        inst.error[0].code.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/adjudication-error"}
+        ).valueUri
+    )
+    assert inst.form.coding[0].code == "ELRSP/2017/01"
+    assert (
+        inst.form.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://national.org/form"}
+        ).valueUri
+    )
+    assert inst.id == "E2503"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.BenefitsInc.com/fhir/coverageeligibilityresponse"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "8812343"
+    assert inst.insurer.reference == "Organization/2"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.outcome == "error"
+    assert inst.patient.reference == "Patient/f201"
+    assert inst.purpose[0] == "validation"
+    assert inst.request.reference == (
+        "http://www.BenefitsInc.com/fhir/coverageeligibilityresponse/" "225476332406"
+    )
+    assert (
+        inst.requestor.identifier.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://national.org/clinic"}
+        ).valueUri
+    )
+    assert inst.requestor.identifier.value == "OR1234"
+    assert inst.status == "active"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
+        " rendering of the CoverageEligibilityResponse.</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_coverageeligibilityresponse_3(base_settings):
+    """No. 3 tests collection for CoverageEligibilityResponse.
+    Test File: coverageeligibilityresponse-example-error.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"]
+        / "coverageeligibilityresponse-example-error.json"
+    )
+    inst = coverageeligibilityresponse.CoverageEligibilityResponse.model_validate_json(
+        filename.read_bytes()
+    )
+    assert "CoverageEligibilityResponse" == inst.get_resource_type()
+
+    impl_coverageeligibilityresponse_3(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "CoverageEligibilityResponse" == data["resourceType"]
+
+    inst2 = coverageeligibilityresponse.CoverageEligibilityResponse(**data)
+    impl_coverageeligibilityresponse_3(inst2)
+
+
+def impl_coverageeligibilityresponse_4(inst):
+    assert (
+        inst.created
+        == ExternalValidatorModel.model_validate(
+            {"valueDateTime": "2014-08-16"}
+        ).valueDateTime
+    )
+    assert inst.disposition == "Policy is currently in-force."
+    assert inst.id == "E2500"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://www.BenefitsInc.com/fhir/coverageeligibilityresponse"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "881234"
+    assert inst.insurance[0].coverage.reference == "Coverage/9876B1"
+    assert inst.insurance[0].inforce is True
+    assert inst.insurer.reference == "Organization/2"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.outcome == "complete"
+    assert inst.patient.reference == "Patient/pat1"
+    assert inst.purpose[0] == "validation"
+    assert inst.request.reference == (
+        "http://www.BenefitsInc.com/fhir/coverageeligibilityrequest/2" "25476332402"
+    )
+    assert inst.status == "active"
+    assert inst.text.div == (
+        '<div xmlns="http://www.w3.org/1999/xhtml">A human-readable'
+        " rendering of the CoverageEligibilityResponse.</div>"
+    )
+    assert inst.text.status == "generated"
+
+
+def test_coverageeligibilityresponse_4(base_settings):
+    """No. 4 tests collection for CoverageEligibilityResponse.
+    Test File: coverageeligibilityresponse-example.json
+    """
+    filename = (
+        base_settings["unittest_data_dir"] / "coverageeligibilityresponse-example.json"
     )
     inst = coverageeligibilityresponse.CoverageEligibilityResponse.model_validate_json(
         filename.read_bytes()

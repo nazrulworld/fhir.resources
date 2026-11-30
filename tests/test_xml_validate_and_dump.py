@@ -1,4 +1,5 @@
 import logging
+import ssl
 import sys
 import uuid
 from http import client
@@ -17,6 +18,7 @@ __email__ = "email2nazrul@gmail.com"
 
 logger = logging.getLogger(__name__)
 
+
 def test_xml_node_patient_resource():
     """Accept-Charset: utf-8
     Accept: application/fhir+xml;q=1.0, application/xml+fhir;q=0.9
@@ -29,7 +31,7 @@ def test_xml_node_patient_resource():
     )
     patient_fhir.id = str(uuid.uuid4())
     patient_node = xml_utils.Node.from_fhir_obj(patient_fhir)
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "patient.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     try:
         patient_node.validate(patient_node, xmlparser=xmlparser)
@@ -40,7 +42,9 @@ def test_xml_node_patient_resource():
         return
     conn = None
     try:
-        conn = client.HTTPConnection("hapi.fhir.org", 80)
+        conn = conn = client.HTTPSConnection(
+            "hapi.fhir.org", 443, context=ssl.create_default_context(), timeout=30
+        )
         response = post_xml_resource(conn, patient_fhir)
         if response.status != 500:
             assert response is not None
@@ -63,7 +67,7 @@ def test_xml_node_observation_resource():
     observation_fhir.id = str(uuid.uuid4())
     observation_node = xml_utils.Node.from_fhir_obj(observation_fhir)
 
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "observation.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "observation.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     try:
         observation_node.validate(observation_node, xmlparser=xmlparser)
@@ -74,7 +78,9 @@ def test_xml_node_observation_resource():
         return
     conn = None
     try:
-        conn = client.HTTPConnection("hapi.fhir.org", 80)
+        conn = client.HTTPSConnection(
+            "hapi.fhir.org", 443, context=ssl.create_default_context(), timeout=30
+        )
         response = post_xml_resource(conn, observation_fhir)
         if response.status != 500:
             assert response is not None
@@ -99,7 +105,7 @@ def test_element_to_node():
     )
     observation_node = xml_utils.Node.from_fhir_obj(observation_fhir)
 
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "patient.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     element = lxml.etree.fromstring(
         (STATIC_PATH / "R4B" / "Patient-with-ext.xml").read_bytes(),
@@ -120,7 +126,7 @@ def test_model_obj_xml_file():
         (STATIC_PATH / "R4B" / "Patient-with-ext.xml").read_bytes()
     )
     # with parser parameter
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "patient.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     patient2 = Patient.model_validate_xml(
         (

@@ -7,7 +7,7 @@ Build ID: c475c22
 Last updated: 2022-05-28T12:47:40.239+10:00
 """
 from .. import bodystructure
-from .conftest import ExternalValidatorModel  # noqa: F401
+from .conftest import ExternalValidatorModel
 
 
 def impl_bodystructure_1(inst):
@@ -60,73 +60,6 @@ def test_bodystructure_1(base_settings):
 
 
 def impl_bodystructure_2(inst):
-    assert inst.description == "7 cm maximum diameter"
-    assert inst.id == "tumor"
-    assert (
-        inst.identifier[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://goodhealth.org/bodystructure/identifiers"}
-        ).valueUri
-    )
-    assert inst.identifier[0].value == "12345"
-    assert inst.image[0].contentType == "application/dicom"
-    assert (
-        inst.image[0].url
-        == ExternalValidatorModel.model_validate(
-            {
-                "valueUrl": "http://imaging.acme.com/wado/server?requestType=WADO&amp;wado_details"
-            }
-        ).valueUrl
-    )
-    assert inst.location.coding[0].code == "78961009"
-    assert inst.location.coding[0].display == "Splenic structure (body structure)"
-    assert (
-        inst.location.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.location.text == "Spleen"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.morphology.coding[0].code == "4147007"
-    assert inst.morphology.coding[0].display == "Mass (morphologic abnormality)"
-    assert (
-        inst.morphology.coding[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://snomed.info/sct"}
-        ).valueUri
-    )
-    assert inst.morphology.text == "Splenic mass"
-    assert inst.patient.reference == "Patient/example"
-    assert inst.text.status == "generated"
-
-
-def test_bodystructure_2(base_settings):
-    """No. 2 tests collection for BodyStructure.
-    Test File: bodystructure-example-tumor.json
-    """
-    filename = base_settings["unittest_data_dir"] / "bodystructure-example-tumor.json"
-    inst = bodystructure.BodyStructure.model_validate_json(filename.read_bytes())
-    assert "BodyStructure" == inst.get_resource_type()
-
-    impl_bodystructure_2(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "BodyStructure" == data["resourceType"]
-
-    inst2 = bodystructure.BodyStructure(**data)
-    impl_bodystructure_2(inst2)
-
-
-def impl_bodystructure_3(inst):
     assert inst.active is False
     assert inst.description == "inner surface (volar) of the left forearm"
     assert inst.id == "skin-patch"
@@ -177,13 +110,80 @@ def impl_bodystructure_3(inst):
     assert inst.text.status == "generated"
 
 
-def test_bodystructure_3(base_settings):
-    """No. 3 tests collection for BodyStructure.
+def test_bodystructure_2(base_settings):
+    """No. 2 tests collection for BodyStructure.
     Test File: bodystructure-example-skin-patch.json
     """
     filename = (
         base_settings["unittest_data_dir"] / "bodystructure-example-skin-patch.json"
     )
+    inst = bodystructure.BodyStructure.model_validate_json(filename.read_bytes())
+    assert "BodyStructure" == inst.get_resource_type()
+
+    impl_bodystructure_2(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "BodyStructure" == data["resourceType"]
+
+    inst2 = bodystructure.BodyStructure(**data)
+    impl_bodystructure_2(inst2)
+
+
+def impl_bodystructure_3(inst):
+    assert inst.description == "7 cm maximum diameter"
+    assert inst.id == "tumor"
+    assert (
+        inst.identifier[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://goodhealth.org/bodystructure/identifiers"}
+        ).valueUri
+    )
+    assert inst.identifier[0].value == "12345"
+    assert inst.image[0].contentType == "application/dicom"
+    assert (
+        inst.image[0].url
+        == ExternalValidatorModel.model_validate(
+            {
+                "valueUrl": "http://imaging.acme.com/wado/server?requestType=WADO&amp;wado_details"
+            }
+        ).valueUrl
+    )
+    assert inst.location.coding[0].code == "78961009"
+    assert inst.location.coding[0].display == "Splenic structure (body structure)"
+    assert (
+        inst.location.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.location.text == "Spleen"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.morphology.coding[0].code == "4147007"
+    assert inst.morphology.coding[0].display == "Mass (morphologic abnormality)"
+    assert (
+        inst.morphology.coding[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://snomed.info/sct"}
+        ).valueUri
+    )
+    assert inst.morphology.text == "Splenic mass"
+    assert inst.patient.reference == "Patient/example"
+    assert inst.text.status == "generated"
+
+
+def test_bodystructure_3(base_settings):
+    """No. 3 tests collection for BodyStructure.
+    Test File: bodystructure-example-tumor.json
+    """
+    filename = base_settings["unittest_data_dir"] / "bodystructure-example-tumor.json"
     inst = bodystructure.BodyStructure.model_validate_json(filename.read_bytes())
     assert "BodyStructure" == inst.get_resource_type()
 

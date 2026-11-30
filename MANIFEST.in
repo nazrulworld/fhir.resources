@@ -6,6 +6,7 @@ prune script
 prune tests
 prune .github
 prune fhir-parser
+prune docs
 include AUTHORS.rst
 include CONTRIBUTING.rst
 include HISTORY.rst

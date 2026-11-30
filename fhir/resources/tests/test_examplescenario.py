@@ -11,284 +11,6 @@ from .conftest import ExternalValidatorModel
 
 
 def impl_examplescenario_1(inst):
-    assert inst.actor[0].description == "The Nurse"
-    assert inst.actor[0].key == "Nurse"
-    assert inst.actor[0].title == "Nurse"
-    assert inst.actor[0].type == "person"
-    assert inst.actor[1].description == (
-        "The entity that receives the Administration Requests to show"
-        " the nurse to perform them"
-    )
-    assert inst.actor[1].key == "MAP"
-    assert inst.actor[1].title == "Nurse's Tablet"
-    assert inst.actor[1].type == "system"
-    assert inst.actor[2].description == "The Medication Administration Order Placer"
-    assert inst.actor[2].key == "OP"
-    assert inst.actor[2].title == "MAR / Scheduler"
-    assert inst.actor[2].type == "system"
-    assert inst.actor[3].description == (
-        "The entity that receives the Medication Administration " "reports"
-    )
-    assert inst.actor[3].key == "MAC"
-    assert inst.actor[3].title == "MAR / EHR"
-    assert inst.actor[3].type == "system"
-    assert inst.id == "example"
-    assert inst.instance[0].description == (
-        'The initial prescription which describes "medication X, 3 '
-        'times per day" - the exact scheduling is not   in the '
-        "initial prescription (it is left for the care teams to "
-        "decide on the schedule)."
-    )
-    assert inst.instance[0].key == "iherx001"
-    assert inst.instance[0].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[0].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[0].title == "Initial Prescription"
-    assert (
-        inst.instance[1].description == "The administration request for day 1, morning"
-    )
-    assert inst.instance[1].key == "iherx001.001"
-    assert inst.instance[1].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[1].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[1].title == "Request for day 1, morning"
-    assert inst.instance[2].description == "The administration request for day 1, lunch"
-    assert inst.instance[2].key == "iherx001.002"
-    assert inst.instance[2].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[2].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[2].title == "Request for day 1, lunch"
-    assert (
-        inst.instance[3].description == "The administration request for day 1, evening"
-    )
-    assert inst.instance[3].key == "iherx001.003"
-    assert inst.instance[3].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[3].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[3].title == "Request for day 1, evening"
-    assert (
-        inst.instance[4].description == "The administration request for day 2, morning"
-    )
-    assert inst.instance[4].key == "iherx001.004"
-    assert inst.instance[4].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[4].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[4].title == "Request for day 2, morning"
-    assert inst.instance[5].description == "The administration request for day 2, lunch"
-    assert inst.instance[5].key == "iherx001.005"
-    assert inst.instance[5].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[5].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[5].title == "Request for day 2, lunch"
-    assert (
-        inst.instance[6].description == "The administration request for day 2, evening"
-    )
-    assert inst.instance[6].key == "iherx001.006"
-    assert inst.instance[6].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[6].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[6].title == "Request for day 2, evening"
-    assert (
-        inst.instance[7].description
-        == "Administration report for day 1, morning: Taken"
-    )
-    assert inst.instance[7].key == "iheadm001a"
-    assert inst.instance[7].structureType.code == "MedicationAdministration"
-    assert (
-        inst.instance[7].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[7].title == "Morning meds - taken"
-    assert (
-        inst.instance[8].description
-        == "Administration report for day 1, morning: NOT Taken"
-    )
-    assert inst.instance[8].key == "iheadm001b"
-    assert inst.instance[8].structureType.code == "MedicationAdministration"
-    assert (
-        inst.instance[8].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[8].title == "Morning meds - not taken"
-    assert inst.instance[9].containedInstance[0].instanceReference == "iherx001.001"
-    assert inst.instance[9].containedInstance[1].instanceReference == "iherx001.002"
-    assert inst.instance[9].containedInstance[2].instanceReference == "iherx001.003"
-    assert inst.instance[9].containedInstance[3].instanceReference == "iherx001.004"
-    assert inst.instance[9].containedInstance[4].instanceReference == "iherx001.005"
-    assert inst.instance[9].containedInstance[5].instanceReference == "iherx001.006"
-    assert inst.instance[9].description == "All the medication Requests for Day 1"
-    assert inst.instance[9].key == "iherx001bundle"
-    assert inst.instance[9].structureType.code == "MedicationRequest"
-    assert (
-        inst.instance[9].structureType.system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://hl7.org/fhir/fhir-types"}
-        ).valueUri
-    )
-    assert inst.instance[9].title == "Bundle of Medication Requests"
-    assert inst.meta.tag[0].code == "HTEST"
-    assert inst.meta.tag[0].display == "test health data"
-    assert (
-        inst.meta.tag[0].system
-        == ExternalValidatorModel.model_validate(
-            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
-        ).valueUri
-    )
-    assert inst.process[0].postConditions == (
-        "Medication administration Reports are submitted, EHR is " "updated."
-    )
-    assert inst.process[0].preConditions == (
-        "Medication administration requests are in the EHR / MAR, "
-        "scheduled for each individual intake."
-    )
-    assert inst.process[0].step[0].number == "1"
-    assert inst.process[0].step[0].operation.initiator == "Nurse"
-    assert inst.process[0].step[0].operation.receiver == "MAP"
-    assert inst.process[0].step[0].operation.title == "Get today's schedule"
-    assert inst.process[0].step[1].number == "2"
-    assert inst.process[0].step[1].operation.description == (
-        "Query for medication administration orders,\\n- For today's "
-        "shifts\\n- For today's patients"
-    )
-    assert inst.process[0].step[1].operation.initiator == "MAP"
-    assert inst.process[0].step[1].operation.receiver == "OP"
-    assert inst.process[0].step[1].operation.request.instanceReference == "iherxqry"
-    assert (
-        inst.process[0].step[1].operation.response.instanceReference == "iherx001bundle"
-    )
-    assert inst.process[0].step[1].operation.title == "Query administration orders"
-    assert inst.process[0].step[1].pause is True
-    assert inst.process[0].step[2].number == "3"
-    assert inst.process[0].step[2].operation.initiator == "MAP"
-    assert inst.process[0].step[2].operation.receiver == "Nurse"
-    assert inst.process[0].step[2].operation.title == "Notify (alert)"
-    assert inst.process[0].step[3].number == "4"
-    assert inst.process[0].step[3].operation.initiator == "Nurse"
-    assert inst.process[0].step[3].operation.receiver == "MAP"
-    assert inst.process[0].step[3].operation.title == "Read orders"
-    assert inst.process[0].step[3].pause is True
-    assert inst.process[0].step[4].number == "5"
-    assert inst.process[0].step[4].operation.initiator == "Nurse"
-    assert inst.process[0].step[4].operation.receiver == "Nurse"
-    assert inst.process[0].step[4].operation.title == "Ask if patient took meds"
-    assert (
-        inst.process[0].step[5].alternative[0].description
-        == "Invoke if patient took medications"
-    )
-    assert inst.process[0].step[5].alternative[0].step[0].number == "6a"
-    assert inst.process[0].step[5].alternative[0].step[0].operation.initiator == "Nurse"
-    assert (
-        inst.process[0].step[5].alternative[0].step[0].operation.initiatorActive is True
-    )
-    assert inst.process[0].step[5].alternative[0].step[0].operation.receiver == "MAP"
-    assert (
-        inst.process[0].step[5].alternative[0].step[0].operation.title
-        == "Register meds taken"
-    )
-    assert inst.process[0].step[5].alternative[0].title == "Patient took meds"
-    assert (
-        inst.process[0].step[5].alternative[1].description
-        == "No, patient did not take meds"
-    )
-    assert inst.process[0].step[5].alternative[1].step[0].number == "6b"
-    assert inst.process[0].step[5].alternative[1].step[0].operation.initiator == "Nurse"
-    assert (
-        inst.process[0].step[5].alternative[1].step[0].operation.initiatorActive is True
-    )
-    assert inst.process[0].step[5].alternative[1].step[0].operation.receiver == "MAP"
-    assert (
-        inst.process[0].step[5].alternative[1].step[0].operation.title
-        == "Register meds NOT taken"
-    )
-    assert inst.process[0].step[5].alternative[1].title == "No drugs"
-    assert (
-        inst.process[0].step[5].alternative[2].description
-        == "Unknown whether patient took medications or not"
-    )
-    assert inst.process[0].step[5].alternative[2].title == "Not clear"
-    assert inst.process[0].step[5].pause is True
-    assert inst.process[0].step[6].number == "7"
-    assert inst.process[0].step[6].operation.initiator == "Nurse"
-    assert inst.process[0].step[6].operation.receiver == "Nurse"
-    assert inst.process[0].step[6].operation.title == "Administer drug"
-    assert inst.process[0].step[7].number == "8"
-    assert inst.process[0].step[7].operation.initiator == "Nurse"
-    assert inst.process[0].step[7].operation.initiatorActive is True
-    assert inst.process[0].step[7].operation.receiver == "MAP"
-    assert inst.process[0].step[7].operation.title == "Record administration"
-    assert inst.process[0].step[7].pause is True
-    assert inst.process[0].step[8].number == "9"
-    assert inst.process[0].step[8].operation.initiator == "Nurse"
-    assert inst.process[0].step[8].operation.initiatorActive is True
-    assert inst.process[0].step[8].operation.receiver == "MAP"
-    assert inst.process[0].step[8].operation.request.instanceReference == "iheadm002"
-    assert inst.process[0].step[8].operation.request.versionReference == "iheadm002v1"
-    assert inst.process[0].step[8].operation.title == "Upload administration reports"
-    assert inst.process[0].step[8].pause is True
-    assert inst.process[0].step[9].number == "10"
-    assert inst.process[0].step[9].operation.description == (
-        "The nurse's system uploads the administration results to the" " server"
-    )
-    assert inst.process[0].step[9].operation.initiator == "MAP"
-    assert inst.process[0].step[9].operation.receiver == "MAC"
-    assert inst.process[0].step[9].operation.request.instanceReference == "iheadm001a"
-    assert inst.process[0].step[9].operation.title == "Upload administration reports"
-    assert inst.process[0].title == "Mobile Medication Administration"
-    assert inst.status == "draft"
-    assert inst.text.status == "additional"
-
-
-def test_examplescenario_1(base_settings):
-    """No. 1 tests collection for ExampleScenario.
-    Test File: examplescenario-example.json
-    """
-    filename = base_settings["unittest_data_dir"] / "examplescenario-example.json"
-    inst = examplescenario.ExampleScenario.model_validate_json(filename.read_bytes())
-    assert "ExampleScenario" == inst.get_resource_type()
-
-    impl_examplescenario_1(inst)
-
-    # testing reverse by generating data from itself and create again.
-    data = inst.model_dump()
-    assert "ExampleScenario" == data["resourceType"]
-
-    inst2 = examplescenario.ExampleScenario(**data)
-    impl_examplescenario_1(inst2)
-
-
-def impl_examplescenario_2(inst):
     assert inst.actor[0].description == "Clinician"
     assert inst.actor[0].key == "Clin"
     assert inst.actor[0].title == "Clinician"
@@ -686,13 +408,291 @@ def impl_examplescenario_2(inst):
     assert inst.title == "Lab order tracking with Task"
 
 
-def test_examplescenario_2(base_settings):
-    """No. 2 tests collection for ExampleScenario.
+def test_examplescenario_1(base_settings):
+    """No. 1 tests collection for ExampleScenario.
     Test File: examplescenario-example-laborder.json
     """
     filename = (
         base_settings["unittest_data_dir"] / "examplescenario-example-laborder.json"
     )
+    inst = examplescenario.ExampleScenario.model_validate_json(filename.read_bytes())
+    assert "ExampleScenario" == inst.get_resource_type()
+
+    impl_examplescenario_1(inst)
+
+    # testing reverse by generating data from itself and create again.
+    data = inst.model_dump()
+    assert "ExampleScenario" == data["resourceType"]
+
+    inst2 = examplescenario.ExampleScenario(**data)
+    impl_examplescenario_1(inst2)
+
+
+def impl_examplescenario_2(inst):
+    assert inst.actor[0].description == "The Nurse"
+    assert inst.actor[0].key == "Nurse"
+    assert inst.actor[0].title == "Nurse"
+    assert inst.actor[0].type == "person"
+    assert inst.actor[1].description == (
+        "The entity that receives the Administration Requests to show"
+        " the nurse to perform them"
+    )
+    assert inst.actor[1].key == "MAP"
+    assert inst.actor[1].title == "Nurse's Tablet"
+    assert inst.actor[1].type == "system"
+    assert inst.actor[2].description == "The Medication Administration Order Placer"
+    assert inst.actor[2].key == "OP"
+    assert inst.actor[2].title == "MAR / Scheduler"
+    assert inst.actor[2].type == "system"
+    assert inst.actor[3].description == (
+        "The entity that receives the Medication Administration " "reports"
+    )
+    assert inst.actor[3].key == "MAC"
+    assert inst.actor[3].title == "MAR / EHR"
+    assert inst.actor[3].type == "system"
+    assert inst.id == "example"
+    assert inst.instance[0].description == (
+        'The initial prescription which describes "medication X, 3 '
+        'times per day" - the exact scheduling is not   in the '
+        "initial prescription (it is left for the care teams to "
+        "decide on the schedule)."
+    )
+    assert inst.instance[0].key == "iherx001"
+    assert inst.instance[0].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[0].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[0].title == "Initial Prescription"
+    assert (
+        inst.instance[1].description == "The administration request for day 1, morning"
+    )
+    assert inst.instance[1].key == "iherx001.001"
+    assert inst.instance[1].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[1].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[1].title == "Request for day 1, morning"
+    assert inst.instance[2].description == "The administration request for day 1, lunch"
+    assert inst.instance[2].key == "iherx001.002"
+    assert inst.instance[2].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[2].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[2].title == "Request for day 1, lunch"
+    assert (
+        inst.instance[3].description == "The administration request for day 1, evening"
+    )
+    assert inst.instance[3].key == "iherx001.003"
+    assert inst.instance[3].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[3].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[3].title == "Request for day 1, evening"
+    assert (
+        inst.instance[4].description == "The administration request for day 2, morning"
+    )
+    assert inst.instance[4].key == "iherx001.004"
+    assert inst.instance[4].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[4].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[4].title == "Request for day 2, morning"
+    assert inst.instance[5].description == "The administration request for day 2, lunch"
+    assert inst.instance[5].key == "iherx001.005"
+    assert inst.instance[5].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[5].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[5].title == "Request for day 2, lunch"
+    assert (
+        inst.instance[6].description == "The administration request for day 2, evening"
+    )
+    assert inst.instance[6].key == "iherx001.006"
+    assert inst.instance[6].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[6].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[6].title == "Request for day 2, evening"
+    assert (
+        inst.instance[7].description
+        == "Administration report for day 1, morning: Taken"
+    )
+    assert inst.instance[7].key == "iheadm001a"
+    assert inst.instance[7].structureType.code == "MedicationAdministration"
+    assert (
+        inst.instance[7].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[7].title == "Morning meds - taken"
+    assert (
+        inst.instance[8].description
+        == "Administration report for day 1, morning: NOT Taken"
+    )
+    assert inst.instance[8].key == "iheadm001b"
+    assert inst.instance[8].structureType.code == "MedicationAdministration"
+    assert (
+        inst.instance[8].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[8].title == "Morning meds - not taken"
+    assert inst.instance[9].containedInstance[0].instanceReference == "iherx001.001"
+    assert inst.instance[9].containedInstance[1].instanceReference == "iherx001.002"
+    assert inst.instance[9].containedInstance[2].instanceReference == "iherx001.003"
+    assert inst.instance[9].containedInstance[3].instanceReference == "iherx001.004"
+    assert inst.instance[9].containedInstance[4].instanceReference == "iherx001.005"
+    assert inst.instance[9].containedInstance[5].instanceReference == "iherx001.006"
+    assert inst.instance[9].description == "All the medication Requests for Day 1"
+    assert inst.instance[9].key == "iherx001bundle"
+    assert inst.instance[9].structureType.code == "MedicationRequest"
+    assert (
+        inst.instance[9].structureType.system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://hl7.org/fhir/fhir-types"}
+        ).valueUri
+    )
+    assert inst.instance[9].title == "Bundle of Medication Requests"
+    assert inst.meta.tag[0].code == "HTEST"
+    assert inst.meta.tag[0].display == "test health data"
+    assert (
+        inst.meta.tag[0].system
+        == ExternalValidatorModel.model_validate(
+            {"valueUri": "http://terminology.hl7.org/CodeSystem/v3-ActReason"}
+        ).valueUri
+    )
+    assert inst.process[0].postConditions == (
+        "Medication administration Reports are submitted, EHR is " "updated."
+    )
+    assert inst.process[0].preConditions == (
+        "Medication administration requests are in the EHR / MAR, "
+        "scheduled for each individual intake."
+    )
+    assert inst.process[0].step[0].number == "1"
+    assert inst.process[0].step[0].operation.initiator == "Nurse"
+    assert inst.process[0].step[0].operation.receiver == "MAP"
+    assert inst.process[0].step[0].operation.title == "Get today's schedule"
+    assert inst.process[0].step[1].number == "2"
+    assert inst.process[0].step[1].operation.description == (
+        "Query for medication administration orders,\\n- For today's "
+        "shifts\\n- For today's patients"
+    )
+    assert inst.process[0].step[1].operation.initiator == "MAP"
+    assert inst.process[0].step[1].operation.receiver == "OP"
+    assert inst.process[0].step[1].operation.request.instanceReference == "iherxqry"
+    assert (
+        inst.process[0].step[1].operation.response.instanceReference == "iherx001bundle"
+    )
+    assert inst.process[0].step[1].operation.title == "Query administration orders"
+    assert inst.process[0].step[1].pause is True
+    assert inst.process[0].step[2].number == "3"
+    assert inst.process[0].step[2].operation.initiator == "MAP"
+    assert inst.process[0].step[2].operation.receiver == "Nurse"
+    assert inst.process[0].step[2].operation.title == "Notify (alert)"
+    assert inst.process[0].step[3].number == "4"
+    assert inst.process[0].step[3].operation.initiator == "Nurse"
+    assert inst.process[0].step[3].operation.receiver == "MAP"
+    assert inst.process[0].step[3].operation.title == "Read orders"
+    assert inst.process[0].step[3].pause is True
+    assert inst.process[0].step[4].number == "5"
+    assert inst.process[0].step[4].operation.initiator == "Nurse"
+    assert inst.process[0].step[4].operation.receiver == "Nurse"
+    assert inst.process[0].step[4].operation.title == "Ask if patient took meds"
+    assert (
+        inst.process[0].step[5].alternative[0].description
+        == "Invoke if patient took medications"
+    )
+    assert inst.process[0].step[5].alternative[0].step[0].number == "6a"
+    assert inst.process[0].step[5].alternative[0].step[0].operation.initiator == "Nurse"
+    assert (
+        inst.process[0].step[5].alternative[0].step[0].operation.initiatorActive is True
+    )
+    assert inst.process[0].step[5].alternative[0].step[0].operation.receiver == "MAP"
+    assert (
+        inst.process[0].step[5].alternative[0].step[0].operation.title
+        == "Register meds taken"
+    )
+    assert inst.process[0].step[5].alternative[0].title == "Patient took meds"
+    assert (
+        inst.process[0].step[5].alternative[1].description
+        == "No, patient did not take meds"
+    )
+    assert inst.process[0].step[5].alternative[1].step[0].number == "6b"
+    assert inst.process[0].step[5].alternative[1].step[0].operation.initiator == "Nurse"
+    assert (
+        inst.process[0].step[5].alternative[1].step[0].operation.initiatorActive is True
+    )
+    assert inst.process[0].step[5].alternative[1].step[0].operation.receiver == "MAP"
+    assert (
+        inst.process[0].step[5].alternative[1].step[0].operation.title
+        == "Register meds NOT taken"
+    )
+    assert inst.process[0].step[5].alternative[1].title == "No drugs"
+    assert (
+        inst.process[0].step[5].alternative[2].description
+        == "Unknown whether patient took medications or not"
+    )
+    assert inst.process[0].step[5].alternative[2].title == "Not clear"
+    assert inst.process[0].step[5].pause is True
+    assert inst.process[0].step[6].number == "7"
+    assert inst.process[0].step[6].operation.initiator == "Nurse"
+    assert inst.process[0].step[6].operation.receiver == "Nurse"
+    assert inst.process[0].step[6].operation.title == "Administer drug"
+    assert inst.process[0].step[7].number == "8"
+    assert inst.process[0].step[7].operation.initiator == "Nurse"
+    assert inst.process[0].step[7].operation.initiatorActive is True
+    assert inst.process[0].step[7].operation.receiver == "MAP"
+    assert inst.process[0].step[7].operation.title == "Record administration"
+    assert inst.process[0].step[7].pause is True
+    assert inst.process[0].step[8].number == "9"
+    assert inst.process[0].step[8].operation.initiator == "Nurse"
+    assert inst.process[0].step[8].operation.initiatorActive is True
+    assert inst.process[0].step[8].operation.receiver == "MAP"
+    assert inst.process[0].step[8].operation.request.instanceReference == "iheadm002"
+    assert inst.process[0].step[8].operation.request.versionReference == "iheadm002v1"
+    assert inst.process[0].step[8].operation.title == "Upload administration reports"
+    assert inst.process[0].step[8].pause is True
+    assert inst.process[0].step[9].number == "10"
+    assert inst.process[0].step[9].operation.description == (
+        "The nurse's system uploads the administration results to the" " server"
+    )
+    assert inst.process[0].step[9].operation.initiator == "MAP"
+    assert inst.process[0].step[9].operation.receiver == "MAC"
+    assert inst.process[0].step[9].operation.request.instanceReference == "iheadm001a"
+    assert inst.process[0].step[9].operation.title == "Upload administration reports"
+    assert inst.process[0].title == "Mobile Medication Administration"
+    assert inst.status == "draft"
+    assert inst.text.status == "additional"
+
+
+def test_examplescenario_2(base_settings):
+    """No. 2 tests collection for ExampleScenario.
+    Test File: examplescenario-example.json
+    """
+    filename = base_settings["unittest_data_dir"] / "examplescenario-example.json"
     inst = examplescenario.ExampleScenario.model_validate_json(filename.read_bytes())
     assert "ExampleScenario" == inst.get_resource_type()
 

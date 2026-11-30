@@ -124,9 +124,10 @@ setup(
     zip_safe=False,
     python_requires=">=3.8",
     project_urls={
+        "Homepage": "https://nazrulworld.github.io/fhir.resources/",
+        "Source": "https://github.com/nazrulworld/fhir.resources",
         "CI: Travis": "https://travis-ci.org/github/nazrulworld/fhir.resources",
         "Coverage: codecov": "https://codecov.io/gh/nazrulworld/fhir.resources",
-        "GitHub: issues": "https://github.com/nazrulworld/fhir.resources/issues",
-        "GitHub: repo": "https://github.com/nazrulworld/fhir.resources",
+        "GitHub: issues": "https://github.com/nazrulworld/fhir.resources/issues"
     },
 )

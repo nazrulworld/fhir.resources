@@ -16,7 +16,7 @@ FHIR® Resources (R5, R4B, STU3)
         :target: https://ci.appveyor.com/project/nazrulworld/fhir-resources
         :alt: Windows Build
 
-.. image:: https://codecov.io/gh/nazrulworld/fhir.resources/branch/master/graph/badge.svg
+.. image:: https://codecov.io/gh/nazrulworld/fhir.resources/branch/main/graph/badge.svg
         :target: https://codecov.io/gh/nazrulworld/fhir.resources
 
 .. image:: https://img.shields.io/badge/code%20style-black-000000.svg

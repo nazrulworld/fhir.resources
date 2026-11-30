@@ -387,67 +387,11 @@ Custom Validators
 ~~~~~~~~~~~~~~~~~
 
 For application-specific validation, subclass a generated FHIR model and use
-Pydantic's `field and model validators <https://docs.pydantic.dev/latest/concepts/validators/>`_.
-Use the subclass when calling ``model_validate`` or ``model_validate_json``.
+Pydantic's field or model validators.
 The ``add_root_validator`` method was removed in ``fhir.resources`` 7.1.0.
 
-For example, an application can require a patient ID with an after model
-validator. The validator sees the parsed model, including the default
-``None`` when the optional ``id`` field is omitted.
-
-.. code-block:: python
-
-    from fhir.resources.patient import Patient
-    from pydantic import model_validator
-
-    class PatientWithId(Patient):
-        @model_validator(mode="after")
-        def require_id(self):
-            if self.id is None:
-                raise ValueError("Patient ID is required by this application")
-            return self
-
-    patient = PatientWithId.model_validate({"id": "example"})
-    patient = PatientWithId.model_validate_json(patient.model_dump_json())
-
-Enum Validator
-~~~~~~~~~~~~~~
-
-Generated models expose allowed codes in ``enum_values`` field metadata.
-The models do not use that metadata to reject unknown codes by default.
-An application that needs this constraint can add a field validator to its
-subclass.
-
-.. code-block:: python
-
-    from fhir.resources.patient import Patient
-    from pydantic import field_validator
-
-    class PatientWithGenderEnum(Patient):
-        @field_validator("gender")
-        @classmethod
-        def validate_gender(cls, value):
-            allowed_codes = cls.model_fields["gender"].json_schema_extra["enum_values"]
-            if value is not None and value not in allowed_codes:
-                raise ValueError("Invalid administrative gender code")
-            return value
-
-    patient = PatientWithGenderEnum.model_validate({"gender": "unknown"})
-
-Reference Type Metadata
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Where available, ``enum_reference_types`` field metadata lists the target
-resource types declared for a reference. A custom field validator can use
-this metadata to enforce reference types. For example, the metadata for
-``Patient.managingOrganization`` lists ``Organization``.
-
-.. code-block:: python
-
-    from fhir.resources.patient import Patient
-
-    field = Patient.model_fields["managingOrganization"]
-    resource_types = field.json_schema_extra["enum_reference_types"]
+See the `validation guide <https://nazrulworld.github.io/fhir.resources/guide/validation.html#custom-validators>`_
+for examples of custom validators, enum enforcement and reference type checks.
 
 
 pydantic_ Field Type Support

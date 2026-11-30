@@ -29,7 +29,8 @@ install:
           throw "There are newer queued builds for this pull request, failing early." }
   - "SET PATH=%PYTHON%;%PYTHON%\\Scripts;%PATH%"
   - "python --version"
-  - "python -m pip install --upgrade pip wheel build"
+  # Image-bundled setuptools is too old for Python 3.12+ (pkgutil.ImpImporter removed).
+  - "python -m pip install --upgrade pip setuptools wheel build"
   - "python -m pip install -e .[test]"
 
 test_script:

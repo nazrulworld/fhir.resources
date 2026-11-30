@@ -31,7 +31,7 @@ def test_xml_node_patient_resource():
     )
     patient_fhir.id = str(uuid.uuid4())
     patient_node = xml_utils.Node.from_fhir_obj(patient_fhir)
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "patient.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     try:
         patient_node.validate(patient_node, xmlparser=xmlparser)
@@ -67,7 +67,7 @@ def test_xml_node_observation_resource():
     observation_fhir.id = str(uuid.uuid4())
     observation_node = xml_utils.Node.from_fhir_obj(observation_fhir)
 
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "observation.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "observation.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     try:
         observation_node.validate(observation_node, xmlparser=xmlparser)
@@ -105,7 +105,7 @@ def test_element_to_node():
     )
     observation_node = xml_utils.Node.from_fhir_obj(observation_fhir)
 
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "patient.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     element = lxml.etree.fromstring(
         (STATIC_PATH / "R4B" / "Patient-with-ext.xml").read_bytes(),
@@ -126,7 +126,7 @@ def test_model_obj_xml_file():
         (STATIC_PATH / "R4B" / "Patient-with-ext.xml").read_bytes()
     )
     # with parser parameter
-    schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
+    schema = lxml.etree.XMLSchema(file=(FHIR_XSD_DIR / "patient.xsd").as_uri())
     xmlparser = lxml.etree.XMLParser(schema=schema)
     patient2 = Patient.model_validate_xml(
         (

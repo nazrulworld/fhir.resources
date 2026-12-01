@@ -385,92 +385,13 @@ Example (required ``intent`` element is missing but still valid because of exten
 
 Custom Validators
 ~~~~~~~~~~~~~~~~~
-**This feature is not available**
 
-``fhir.resources`` is providing the extensive API to create and attach custom validator into any model. See more `about root validator <https://pydantic-docs.helpmanual.io/usage/validators/#root-validators>`_
-Some convention you have to follow though, while creating a root validator.
+For application-specific validation, subclass a generated FHIR model and use
+Pydantic's field or model validators.
+The ``add_root_validator`` method was removed in ``fhir.resources`` 7.1.0.
 
-1. Number of arguments are fixed, as well as names are also. i.e ``(cls, values)``.
-2. Should return ``values``, unless any exception need to be raised.
-3. Validator should be attached only one time for individual Model. Update [from now, it's not possible to attach multiple time same name validator on same class]
-
-Example 1: Validator for Patient::
-
-    from typing import Dict
-    from fhir.resources.patient import Patient
-
-    import datetime
-
-    def validate_birthdate(cls, values: Dict):
-        if not values:
-            return values
-        if "birthDate" not in values:
-            raise ValueError("Patient's ``birthDate`` is required.")
-
-        minimum_date = datetime.date(2002, 1, 1)
-        if values["birthDate"] > minimum_date:
-            raise ValueError("Minimum 18 years patient is allowed to use this system.")
-        return values
-    # we want this validator to execute after data evaluating by individual field validators.
-    Patient.add_root_validator(validate_gender, pre=False)
-
-
-Example 2: Validator for Patient from Validator Class::
-
-    from typing import Dict
-    from fhir.resources.patient import Patient
-
-    import datetime
-
-    class MyValidator:
-        @classmethod
-        def validate_birthdate(cls, values: Dict):
-            if not values:
-                return values
-            if "birthDate" not in values:
-                raise ValueError("Patient's ``birthDate`` is required.")
-
-            minimum_date = datetime.date(2002, 1, 1)
-            if values["birthDate"] > minimum_date:
-                raise ValueError("Minimum 18 years patient is allowed to use this system.")
-            return values
-    # we want this validator to execute after data evaluating by individual field validators.
-    Patient.add_root_validator(MyValidator.validate_gender, pre=False)
-
-
-**important notes** It is possible add root validator into any base class like ``DomainResource``.
-In this case you have to make sure root validator is attached before any import of derived class, other
-than validator will not trigger for successor class (if imported before) by nature.
-
-ENUM Validator
-~~~~~~~~~~~~~~
-
-``fhir.resources`` is providing API for enum constraint for each field (where applicable), but it-self doesn't
-enforce enum based validation! see `discussion here <https://github.com/nazrulworld/fhir.resources/issues/23>`_.
-If you want to enforce enum constraint, you have to create a validator for that.
-
-Example: Gender Enum::
-
-    from typing import Dict
-    from fhir.resources.patient import Patient
-
-    def validate_gender(cls, values: Dict):
-        if not values:
-            return values
-        enums = cls.model_fields["gender"].json_schema_extra["enum_values"]
-        if "gender" in values and values["gender"] not in enums:
-            raise ValueError("write your message")
-        return values
-
-    Patient.add_root_validator(validate_gender, pre=True)
-
-
-Reference Validator
-~~~~~~~~~~~~~~~~~~~
-
-``fhir.resources`` is also providing enum like list of permitted resource types through json_schema_extra ``enum_reference_types``.
-You can get that list by following above (Enum) approaches  ``resource_types = cls.model_fields["managingOrganization"].json_schema_extra["enum_reference_types"]``
-
+See the `validation guide <https://nazrulworld.github.io/fhir.resources/guide/validation.html#custom-validators>`_
+for examples of custom validators, enum enforcement and reference type checks.
 
 
 pydantic_ Field Type Support

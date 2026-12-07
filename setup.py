@@ -3,14 +3,7 @@
 
 """The setup script."""
 
-import platform
-
 from setuptools import find_namespace_packages, setup
-
-PY_VERSION_TUPLE = platform.python_version_tuple()
-PY_VERSION_9_OR_EARLIER = PY_VERSION_TUPLE[0] == "3" and int(PY_VERSION_TUPLE[1]) <= 9
-PY_VERSION_10_OR_LATER = PY_VERSION_TUPLE[0] == "3" and int(PY_VERSION_TUPLE[1]) >= 10
-PY_VERSION_11_OR_LATER = PY_VERSION_10_OR_LATER and int(PY_VERSION_TUPLE[1]) >= 11
 
 with open("README.rst") as readme_file:
     readme = readme_file.read()
@@ -19,8 +12,6 @@ with open("HISTORY.rst") as history_file:
     history = history_file.read()
 
 requirements = ["fhir-core>=1.1.12"]
-if PY_VERSION_9_OR_EARLIER:
-    requirements.append("eval-type-backport")
 
 setup_requirements = ["pytest-runner"]
 
@@ -30,24 +21,21 @@ xml_requirements = ["lxml"]
 
 test_requirements = [
     "coverage",
-    "pytest>5.4.0;python_version>='3.6'",
-    "pytest-cov>=2.10.0;python_version>='3.6'",
-    "flake8" + (PY_VERSION_10_OR_LATER and "==7.3.0" or "==5.0.4;python_version<'3.10'"),
-    "flake8-isort"
-    + (PY_VERSION_10_OR_LATER and ">=6.0.0" or "==4.2.0;python_version<'3.10'"),
-    "flake8-bugbear"
-    + (PY_VERSION_10_OR_LATER and ">=22.12.6" or "==20.1.4;python_version<'3.10'"),
+    "pytest>5.4.0",
+    "pytest-cov>=2.10.0",
+    "flake8==7.3.0",
+    "flake8-isort>=6.0.0",
+    "flake8-bugbear>=22.12.6",
     "requests==2.32.4",
-    "isort" + (PY_VERSION_10_OR_LATER and ">=5.11.4" or "==4.3.21"),
-    "black>=23.0,<24.0; python_version >= '3.7'",
+    "isort>=5.11.4",
+    "black>=23.0,<24.0",
     "mypy",
     "types-PyYAML",
     "types-simplejson",
     "types-requests",
-    "setuptools==65.6.3;python_version>='3.7'",
+    "setuptools==65.6.3",
+    "importlib-metadata>=5.2.0",
 ]
-if PY_VERSION_10_OR_LATER:
-    test_requirements.append("importlib-metadata>=5.2.0")
 
 development_requirements = [
     "Jinja2==3.1.6",
@@ -69,8 +57,6 @@ setup(
         "Natural Language :: English",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3 :: Only",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
@@ -122,7 +108,7 @@ setup(
     url="https://github.com/nazrulworld/fhir.resources",
     version="8.4.1.dev0",
     zip_safe=False,
-    python_requires=">=3.8",
+    python_requires=">=3.10",
     project_urls={
         "Homepage": "https://nazrulworld.github.io/fhir.resources/",
         "Source": "https://github.com/nazrulworld/fhir.resources",

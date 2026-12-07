@@ -5,7 +5,9 @@ History
 8.4.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+Breaking
+
+- Python 3.8 and 3.9 are no longer supported (both are end-of-life). The minimum Python version is now 3.10. #199, #189
 
 
 8.4.0 (2026-11-30)

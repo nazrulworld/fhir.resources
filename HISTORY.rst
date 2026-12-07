@@ -9,6 +9,10 @@ Breaking
 
 - Python 3.8 and 3.9 are no longer supported (both are end-of-life). The minimum Python version is now 3.10. #199, #189
 
+Improvements
+
+- Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
+
 
 8.4.0 (2026-11-30)
 ------------------

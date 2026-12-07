@@ -76,7 +76,7 @@ version, just clone from https://github.com/nazrulworld/fhir.resources and ``pip
 Usages
 ------
 
-**Example: 1**: This example creates a new Organization resource with some of its attributes (id, active, name, address)::
+**Example: 1**: This example creates a new Organization resource with some of its attributes (id, active, name, contact address)::
 
     >>> from fhir.resources.organization import Organization
     >>> from fhir.resources.address import Address
@@ -84,14 +84,14 @@ Usages
     ...     "id": "f001",
     ...     "active": True,
     ...     "name": "Acme Corporation",
-    ...     "address": [{"country": "Switzerland"}]
+    ...     "contact": [{"address": {"country": "Switzerland"}}]
     ... }
     >>> org = Organization(**data)
     >>> org.get_resource_type() == "Organization"
     True
-    >>> isinstance(org.address[0], Address)
+    >>> isinstance(org.contact[0].address, Address)
     True
-    >>> org.address[0].country == "Switzerland"
+    >>> org.contact[0].address.country == "Switzerland"
     True
     >>> org.model_dump()['active'] is True
     True
@@ -102,16 +102,16 @@ Usages
     >>> from fhir.resources.address import Address
     >>> json_str = '''{"resourceType": "Organization",
     ...     "id": "f001",
-    ...     "active": True,
+    ...     "active": true,
     ...     "name": "Acme Corporation",
-    ...     "address": [{"country": "Switzerland"}]
+    ...     "contact": [{"address": {"country": "Switzerland"}}]
     ... }'''
     >>> org = Organization.model_validate_json(json_str)
-    >>> isinstance(org.address[0], Address)
+    >>> isinstance(org.contact[0].address, Address)
     True
-    >>> org.address[0].country == "Switzerland"
+    >>> org.contact[0].address.country == "Switzerland"
     True
-    >>> org.dict()['active'] is True
+    >>> org.model_dump()['active'] is True
     True
 
 
@@ -151,22 +151,25 @@ Usages
 **Example: 5**: This example creates a new Organization resource in python way::
 
     >>> from fhir.resources.organization import Organization
+    >>> from fhir.resources.extendedcontactdetail import ExtendedContactDetail
     >>> from fhir.resources.address import Address
     >>> json_obj = {"resourceType": "Organization",
     ...     "id": "f001",
     ...     "active": True,
     ...     "name": "Acme Corporation",
-    ...     "address": [{"country": "Switzerland"}]
+    ...     "contact": [{"address": {"country": "Switzerland"}}]
     ... }
 
     >>> org = Organization.model_construct()
     >>> org.id = "f001"
     >>> org.active = True
     >>> org.name = "Acme Corporation"
-    >>> org.address = list()
+    >>> org.contact = list()
+    >>> contact = ExtendedContactDetail.model_construct()
     >>> address = Address.model_construct()
     >>> address.country = "Switzerland"
-    >>> org.address.append(address)
+    >>> contact.address = address
+    >>> org.contact.append(contact)
     >>> org.model_dump() == json_obj
     True
 
@@ -178,7 +181,7 @@ Usages
 **Example: 5**: Auto validation while providing wrong datatype::
 
     >>> try:
-    ...     org = Organization({"id": "fmk", "address": ["i am wrong type"]})
+    ...     org = Organization.model_validate({"id": "fmk", "contact": ["i am wrong type"]})
     ...     raise AssertionError("Code should not come here")
     ... except ValueError:
     ...     pass
@@ -198,7 +201,7 @@ Also it is possible to generate json string output without comments.
 
 Examples::
 
-    >>> observation_str = b"""{
+    >>> observation_str = rb"""{
     ...  "resourceType": "Observation",
     ...  "id": "f001",
     ...    "fhir_comments": [
@@ -286,8 +289,10 @@ Examples::
     >>> from fhir.resources.observation import Observation
     >>> obj = Observation.model_validate_json(observation_str)
     >>> "fhir_comments" in obj.model_dump_json()
+    True
     >>> # Test comments filtering
     >>> "fhir_comments" not in obj.model_dump_json(exclude_comments=True)
+    True
 
 
 Special Case: Missing data
@@ -323,9 +328,11 @@ Example (required ``intent`` element is missing but still valid because of exten
     ...            }
     ...        ]
     ...    },
-    ...    "medicationReference": {
-    ...        "reference": "Medication/1620516",
-    ...        "display": "Erythromycin 250 MG Oral Tablet"
+    ...    "medication": {
+    ...        "reference": {
+    ...            "reference": "Medication/1620516",
+    ...            "display": "Erythromycin 250 MG Oral Tablet"
+    ...        }
     ...    },
     ...    "subject": {
     ...        "reference": "Patient/1620472"
@@ -339,10 +346,12 @@ Example (required ``intent`` element is missing but still valid because of exten
     ...        "reference": "Practitioner/1620502",
     ...        "display": "Dr. Harold Hippocrates"
     ...    },
-    ...    "reasonReference": [
+    ...    "reason": [
     ...        {
-    ...            "reference": "Condition/1620514",
-    ...            "display": "Otitis Media"
+    ...            "reference": {
+    ...                "reference": "Condition/1620514",
+    ...                "display": "Otitis Media"
+    ...            }
     ...        }
     ...    ],
     ...    "dosageInstruction": [
@@ -381,6 +390,7 @@ Example (required ``intent`` element is missing but still valid because of exten
     >>> from fhir.resources.medicationrequest import MedicationRequest
     >>> obj = MedicationRequest.model_validate_json(json_str)
     >>> "intent" not in obj.model_dump()
+    True
 
 
 Custom Validators
@@ -434,7 +444,7 @@ Example-1 Export::
     >>> data = {"active": True, "gender": "male", "birthDate": "2000-09-18", "name": [{"text": "Primal Kons"}]}
     >>> patient_obj = Patient(**data)
     >>> xml_str = patient_obj.model_dump_xml(pretty_print=True)
-    >>> print(xml_str)
+    >>> print(xml_str.decode())
     <?xml version='1.0' encoding='utf-8'?>
     <Patient xmlns="http://hl7.org/fhir">
       <active value="true"/>
@@ -451,7 +461,6 @@ Example-2 Import from string::
     >>> data = {"active": True, "gender": "male", "birthDate": "2000-09-18", "name": [{"text": "Primal Kons"}]}
     >>> patient_obj = Patient(**data)
     >>> xml_str = patient_obj.model_dump_xml(pretty_print=True)
-    >>> print(xml_str)
     >>> data = b"""<?xml version='1.0' encoding='utf-8'?>
     ... <Patient xmlns="http://hl7.org/fhir">
     ...   <active value="true"/>
@@ -468,20 +477,18 @@ Example-2 Import from string::
       "active": true,
       "name": [
         {
-          "text": "Primal Kons",
-          "family": "Kons",
-          "given": [
-            "Primal"
-          ]
+          "text": "Primal Kons"
         }
       ],
       "gender": "male",
       "birthDate": "2000-09-18"
     }
 
-    >>> with xml parser
-    >>> import lxml
+    >>> # with xml parser
+    >>> import pathlib
+    >>> import lxml.etree
     >>> from fhir_core.xml_utils import xml_loads
+    >>> FHIR_XSD_DIR = pathlib.Path("fhir-all-xsd")  # FHIR XML schema files, see https://hl7.org/fhir/R5/downloads.html
     >>> schema = lxml.etree.XMLSchema(file=str(FHIR_XSD_DIR / "patient.xsd"))
     >>> xmlparser = lxml.etree.XMLParser(schema=schema)
     >>> patient2 = xml_loads(Patient, data, xmlparser=xmlparser)
@@ -536,8 +543,8 @@ Example-2 Import from YAML string::
     ...   family: Kons
     ...   given:
     ...   - Primal
-    ...  gender: male
-    ...  birthDate: 2000-09-18
+    ... gender: male
+    ... birthDate: 2000-09-18
     ... """
     >>> patient_obj = Patient.model_validate_yaml(data)
     >>> json_str = patient_obj.model_dump_json(indent=2)
@@ -612,9 +619,9 @@ Example::
 
     >>> from fhir.resources.organization import Organization
     >>> json_str = '''{"resourceType": "Organization",
-    ...     "text": {"status": "generated", "div": "<p>summary example</p>"}
+    ...     "text": {"status": "generated", "div": "<p>summary example</p>"},
     ...     "id": "f001",
-    ...     "active": True,
+    ...     "active": true,
     ...     "name": "Acme Corporation"
     ... }'''
     >>> org = Organization.model_validate_json(json_str)
@@ -624,6 +631,7 @@ Example::
     >>> "active" in summary_dict
     True
     >>> "name" in summary_dict
+    True
 
 FHIR release R4B over R4
 ------------------------
@@ -655,6 +663,7 @@ Replacements and/or new functions.
 Breaking: removed attributes and/or functions/methods.
 
 - The attribute ``resource_type`` has been removed from base FHIR class. For example no more ``Resource.resource_type`` attribute. Now you have to use Resource.get_resource_type() instead. Although "resource_type" key is available when you will serialize as json or python dict.
+- The function ``fhir.resources.construct_fhir_element`` has been removed. Use ``fhir.resources.get_fhir_model_class(name).model_validate(data)`` instead, or ``model_validate_json`` for a JSON string or bytes.
 
 Migration (from ``6.X.X`` to ``7.0.X``)
 ---------------------------------------
@@ -678,12 +687,11 @@ This migration guide states some underlying changes of ``API`` and replacement, 
 ``fhir.resources.fhirelementfactory.FHIRElementFactory::instantiate``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Replacement:** ``fhir.resources.construct_fhir_element``
+**Replacement:** ``fhir.resources.get_fhir_model_class(name).model_validate(data)``
 
 - First parameter value is same as previous, the Resource name.
 
-- Second parameter is more flexible than previous! it is possible to provide not only json ``dict`` but also
-  json string or json file path.
+- Pass a json ``dict`` to ``model_validate``, or a json string to ``model_validate_json``.
 
 - No third parameter, what was in previous version.
 

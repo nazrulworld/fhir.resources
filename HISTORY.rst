@@ -5,7 +5,7 @@ History
 8.4.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
 
 
 8.4.0 (2026-11-30)

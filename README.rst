@@ -663,6 +663,7 @@ Replacements and/or new functions.
 Breaking: removed attributes and/or functions/methods.
 
 - The attribute ``resource_type`` has been removed from base FHIR class. For example no more ``Resource.resource_type`` attribute. Now you have to use Resource.get_resource_type() instead. Although "resource_type" key is available when you will serialize as json or python dict.
+- The function ``fhir.resources.construct_fhir_element`` has been removed. Use ``fhir.resources.get_fhir_model_class(name).model_validate(data)`` instead, or ``model_validate_json`` for a JSON string or bytes.
 
 Migration (from ``6.X.X`` to ``7.0.X``)
 ---------------------------------------
@@ -686,12 +687,11 @@ This migration guide states some underlying changes of ``API`` and replacement, 
 ``fhir.resources.fhirelementfactory.FHIRElementFactory::instantiate``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Replacement:** ``fhir.resources.construct_fhir_element``
+**Replacement:** ``fhir.resources.get_fhir_model_class(name).model_validate(data)``
 
 - First parameter value is same as previous, the Resource name.
 
-- Second parameter is more flexible than previous! it is possible to provide not only json ``dict`` but also
-  json string or json file path.
+- Pass a json ``dict`` to ``model_validate``, or a json string to ``model_validate_json``.
 
 - No third parameter, what was in previous version.
 

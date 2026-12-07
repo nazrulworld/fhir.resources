@@ -46,6 +46,17 @@ output.
    >>> Patient().get_resource_type()
    'Patient'
 
+**Breaking:** ``fhir.resources.construct_fhir_element`` was removed in 8.0.0.
+Look the model class up with ``get_fhir_model_class`` and validate the data
+with it. Use ``model_validate_json`` for a JSON string or bytes, and pass
+``pathlib.Path(path).read_bytes()`` to it for a file.
+
+.. doctest::
+
+   >>> from fhir.resources import get_fhir_model_class
+   >>> get_fhir_model_class("Patient").model_validate({"resourceType": "Patient", "id": "p1"}).id
+   'p1'
+
 Field metadata such as ``enum_values`` and ``enum_reference_types`` moved to
 ``Model.model_fields[name].json_schema_extra``.
 

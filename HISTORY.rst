@@ -7,6 +7,8 @@ History
 
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
 
+- Add round-trip tests (JSON, YAML, XML) for repeating primitives split between values and ``_element`` extensions, with non-ASCII text - #97
+
 
 8.4.0 (2026-11-30)
 ------------------

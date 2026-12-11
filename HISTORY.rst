@@ -7,6 +7,8 @@ History
 
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
 
+- Read ``README.rst`` and ``HISTORY.rst`` as UTF-8 in ``setup.py``, so installing from source no longer fails with ``UnicodeDecodeError`` on systems whose default encoding is not UTF-8 (for example Windows with a cp950, cp936 or cp932 locale).
+
 
 8.4.0 (2026-11-30)
 ------------------

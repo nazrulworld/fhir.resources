@@ -5,6 +5,12 @@ History
 8.4.1 (unreleased)
 ------------------
 
+Breaking
+
+- Python 3.8 and 3.9 are no longer supported (both are end-of-life). The minimum Python version is now 3.10. #199, #189
+
+Improvements
+
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
 
 - Read ``README.rst`` and ``HISTORY.rst`` as UTF-8 in ``setup.py``, so installing from source no longer fails with ``UnicodeDecodeError`` on systems whose default encoding is not UTF-8 (for example Windows with a cp950, cp936 or cp932 locale).

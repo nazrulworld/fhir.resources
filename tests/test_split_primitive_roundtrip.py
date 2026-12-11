@@ -66,7 +66,7 @@ PATIENT = {
     "resourceType": "Patient",
     "id": "pat-unicode",
     "name": [
-        {"text": "測試 病人", "family": "測試", "given": ["病人"]},
+        {"text": "範例 測試", "family": "範例", "given": ["測試"]},
         {"text": "Zoë Müller", "family": "Müller", "given": ["Zoë"]},
     ],
     "address": [
@@ -85,7 +85,7 @@ PATIENTS = [R4BPatient, R5Patient]
 
 
 def _assert_patient(patient):
-    assert patient.name[0].family == "測試"
+    assert patient.name[0].family == "範例"
     assert patient.name[1].given == ["Zoë"]
     address = patient.address[0]
     assert address.text == "示範市示範區示範路1號"

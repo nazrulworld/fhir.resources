@@ -2,20 +2,6 @@
 language: python
 jobs:
   include:
-    - name: "Python 3.8 on Linux (dist:jammy)"
-      os: linux
-      dist: jammy
-      language: python
-      python: 3.8
-      env: python_version=3.8
-
-    - name: "Python 3.9 on Linux (dist:jammy)"
-      os: linux
-      dist: jammy
-      language: python
-      python: 3.9
-      env: python_version=3.9
-
     - name: "Python 3.10 on Linux (dist:jammy)"
       os: linux
       dist: jammy

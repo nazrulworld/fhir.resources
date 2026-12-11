@@ -13,6 +13,8 @@ Improvements
 
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
 
+- Add regression tests for using STU3, R4B and R5 models in the same process, in every import order - #202
+
 - Read ``README.rst`` and ``HISTORY.rst`` as UTF-8 in ``setup.py``, so installing from source no longer fails with ``UnicodeDecodeError`` on systems whose default encoding is not UTF-8 (for example Windows with a cp950, cp936 or cp932 locale).
 
 

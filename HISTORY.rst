@@ -7,6 +7,8 @@ History
 
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
 
+- Add regression tests for using STU3, R4B and R5 models in the same process, in every import order - #202
+
 
 8.4.0 (2026-11-30)
 ------------------

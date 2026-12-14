@@ -5,7 +5,17 @@ History
 8.4.1 (unreleased)
 ------------------
 
+Breaking
+
+- Python 3.8 and 3.9 are no longer supported (both are end-of-life). The minimum Python version is now 3.10. #199, #189
+
+Improvements
+
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
+
+- Add regression tests for using STU3, R4B and R5 models in the same process, in every import order - #202
+
+- Read ``README.rst`` and ``HISTORY.rst`` as UTF-8 in ``setup.py``, so installing from source no longer fails with ``UnicodeDecodeError`` on systems whose default encoding is not UTF-8 (for example Windows with a cp950, cp936 or cp932 locale).
 
 - Add round-trip tests (JSON, YAML, XML) for repeating primitives split between values and ``_element`` extensions, with non-ASCII text - #97
 

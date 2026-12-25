@@ -11,7 +11,7 @@ with open("README.rst", encoding="utf-8") as readme_file:
 with open("HISTORY.rst", encoding="utf-8") as history_file:
     history = history_file.read()
 
-requirements = ["fhir-core>=1.1.12"]
+requirements = ["fhir-core>=1.1.14"]
 
 setup_requirements = ["pytest-runner"]
 

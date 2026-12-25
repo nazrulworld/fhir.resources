@@ -21,6 +21,8 @@ Improvements
 
 - Add round-trip tests (JSON, YAML, XML) for repeating primitives split between values and ``_element`` extensions, with non-ASCII text - #97
 
+- Require ``fhir-core`` 1.1.14 or newer, which can load XML in which a repeating primitive has only extensions - #97
+
 
 8.4.0 (2026-11-30)
 ------------------

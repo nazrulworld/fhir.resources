@@ -9,9 +9,6 @@ ADXP extensions, as several national implementation guides do, look like this.
 All data below is synthetic.
 """
 
-import importlib.metadata
-import re
-
 import lxml.etree
 import pytest
 
@@ -25,19 +22,6 @@ from .conftest import FHIR_XSD_DIR
 __author__ = "onepunchmed"
 
 ADXP = "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-"
-
-
-def _fhir_core_version():
-    raw = importlib.metadata.version("fhir-core")
-    return tuple(int(part) for part in re.findall(r"\d+", raw)[:3])
-
-
-# Loading XML in which a repeating primitive has only extensions was fixed in
-# fhir-core after 1.1.13 (nazrulworld/fhir-core#40).
-needs_xml_fix = pytest.mark.skipif(
-    _fhir_core_version() <= (1, 1, 13),
-    reason="needs fhir-core newer than 1.1.13 (fhir-core#40)",
-)
 
 
 def _street_ext(street, number):
@@ -155,7 +139,6 @@ def test_split_line_xml_is_schema_valid():
     schema.assertValid(lxml.etree.fromstring(xml))
 
 
-@needs_xml_fix
 @pytest.mark.parametrize("klass", PATIENTS, ids=["R4B", "R5"])
 def test_split_line_xml_roundtrip(klass):
     patient = klass.model_validate(PATIENT)
@@ -164,7 +147,6 @@ def test_split_line_xml_roundtrip(klass):
     assert again == patient
 
 
-@needs_xml_fix
 def test_issue_97_extension_only_line_xml_roundtrip():
     org = R4BOrganization.model_validate(ISSUE_97_ORGANIZATION)
     again = R4BOrganization.model_validate_xml(org.model_dump_xml())

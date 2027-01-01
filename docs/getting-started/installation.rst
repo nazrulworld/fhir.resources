@@ -5,7 +5,7 @@ Requirements
 ------------
 
 * Python 3.10 or newer (tested up to 3.14).
-* `fhir-core <https://pypi.org/project/fhir-core/>`_ ≥ 1.1.12 and
+* `fhir-core <https://pypi.org/project/fhir-core/>`_ ≥ 1.1.14 and
   `pydantic <https://docs.pydantic.dev/>`_ V2 — installed automatically.
 
 Install from PyPI

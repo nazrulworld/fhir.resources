@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+"""Test-only: do not require ``SearchParameter.base``.
+
+FHIR defines ``base`` as mandatory (1..*), and the installed package
+correctly enforces that. However, some official HL7 example files used by
+the test suite omit both ``base`` and ``_base``, for example
+``codesystem-extensions-CodeSystem-workflow.json``. Those files are invalid,
+but they must load for the generated tests to pass.
+
+This is not the FHIR "Special Case: Missing data" rule, which still requires
+the element to be present with an extension explaining the missing value.
+
+Do not apply this patch in production code.
+"""
 import typing
 
 __author__ = "Md Nazrul Islam<>"

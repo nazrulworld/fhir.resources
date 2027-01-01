@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+"""Test-only: do not require ``Questionnaire.item.linkId``.
+
+FHIR STU3 defines ``linkId`` as mandatory (1..1), and the installed package
+correctly enforces that. However, many official HL7 example files used by
+the test suite contain items with neither ``linkId`` nor ``_linkId``, for
+example ``questionnaire-account-questionnaire(qs1).json``. Those files are
+invalid, but they must load for the generated tests to pass.
+
+This is not the FHIR "Special Case: Missing data" rule, which still requires
+the element to be present with an extension explaining the missing value.
+
+Do not apply this patch in production code.
+"""
 import typing
 
 __author__ = "Md Nazrul Islam<>"

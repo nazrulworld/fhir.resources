@@ -1,5 +1,6 @@
 from __future__ import annotations as _annotations
 
+import functools
 import typing
 
 from fhir_core import fhirabstractmodel
@@ -38,17 +39,17 @@ class FHIRPrimitiveExtension(fhirabstractmodel.FHIRAbstractModel):
 
     @model_validator(mode="before")
     def validate_extension_or_fhir_comment_required(
-        cls, values: typing.Dict[str, typing.Any]
-    ) -> typing.Dict[str, typing.Any]:
+        cls, values: typing.Any
+    ) -> typing.Any:
         """Conditional Required Validation"""
-        extension = values.get("extension", None)
-        fhir_comments = values.get("fhir_comments", None)
+        # A "before" validator gets the raw input, which may be no dict at all.
+        get = getattr(values, "get", None)
+        if get is None:
+            get = functools.partial(getattr, values)
+        extension = get("extension", None)
+        fhir_comments = get("fhir_comments", None)
 
-        if (
-            values.get("id", None) is None
-            and extension is None
-            and fhir_comments is None
-        ):
+        if get("id", None) is None and extension is None and fhir_comments is None:
             raise PydanticCustomError(
                 "model_validation_format",
                 "One of field value is required.",

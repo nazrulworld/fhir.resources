@@ -9,6 +9,10 @@ Breaking
 
 - Python 3.8 and 3.9 are no longer supported (both are end-of-life). The minimum Python version is now 3.10. #199, #189
 
+Fixes
+
+- ``FHIRPrimitiveExtension`` raises ``ValidationError`` instead of ``AttributeError`` for invalid input such as a string, ``None`` or a list - #226
+
 Improvements
 
 - Document that ``construct_fhir_element`` was removed in 8.0.0 and how to replace it - #171
